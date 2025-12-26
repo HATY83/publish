@@ -1,0 +1,126 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.Discount</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="DiscountTypeName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Discount</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DiscountTypeName" name="DiscountTypeName" value="@DiscountTypeName" class="form-control input-sm" />
+                            <input id="DiscountTypeID" type="hidden" name="DiscountTypeID" value="@DiscountTypeID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Amount" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.AmountPrice</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Amount" name="Amount" value="@Amount" class="percent monetary validate[custom[integer]] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="InstallmentPayDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Date</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="InstallmentPayDate" name="InstallmentPayDate" value="@InstallmentPayDate" class="form-control input-sm dateSelect" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="DesiredDocNo" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DesiredDocNo</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DesiredDocNo" name="DesiredDocNo" value="@DesiredDocNo" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Comments</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <textarea id="Comments" name="Comments" rows="3" class="form-control">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="DiscountFor" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DiscountFor</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="DiscountFor" name="DiscountFor" v="@DiscountFor" class="chosen-select chosen-rtl">
+                                <option value="0">Lang.PersonnelGroup</option>
+                                <option value="1">Lang.Person</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <label for="DiscountAmount" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DiscountAmount</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <span id="DiscountAmount" class="label label-info blackColor" style="font-size:10px">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div id="tabPersonGroup" class="tab_content">
+                    <h5 class="dashed-bottom yekan-family padding-10-bottom">Lang.PersonnelGroup</h5>
+                    <div class="yscroll compact max-height-230">
+                        <table id="tablePersonGroup" class="full-width table-with-border awesome-table zebra">
+                            <tr class="th">
+                                <td class="row-cell">
+                                    Lang.Row
+                                </td>
+                                <td>
+                                    Lang.Name
+                                </td>
+                                <td class="action-cell">
+                                    <img src="img/add.gif" id="addPersonGroup" class="add" />
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top col-without-padding">
+                        <a class="btn btn-primary btn-xs btn-block addPersonGroup">
+                            <span>Lang.AddNewRow</span>
+                            <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                        </a>
+                    </div>
+                </div>
+                <div id="tabPerson" class="tab_content">
+                    <h5 class="dashed-bottom yekan-family padding-10-bottom">Lang.Person</h5>
+                    <div class="yscroll compact max-height-230">
+                        <table id="tablePerson" class="full-width table-with-border awesome-table zebra">
+                            <tr class="th">
+                                <td class="row-cell">
+                                    Lang.Row
+                                </td>
+                                <td>
+                                    Lang.Name
+                                </td>
+                                <td class="action-cell">
+                                    <img src="img/add.gif" id="addPerson" class="add" />
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top col-without-padding">
+                        <a class="btn btn-primary btn-xs btn-block addPerson">
+                            <span>Lang.AddNewRow</span>
+                            <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,300 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.CombinedBOM</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+                        <input type="hidden" id="Type" name="Type" value="2" />
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Title" name="Title" value="@Title" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Code</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Code" name="Code" value="@Code" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 form-group-container" hidden>
+                    <div class="form-group">
+                        <label for="ServiceName" class="left-aligned-label control-label col-xs-12 col-sm-2">Lang.ProductName</label>
+                        <div class="col-xs-12 col-sm-10 form-col-without-padding">
+                            <input type="text" id="ServiceName" name="ServiceName" value="@ServiceName" class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="ServicePriceID" name="ServicePriceID" value="@ServicePriceID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StartDate" class="left-aligned-label col-xs-12 col-sm-4">Lang.StartDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="StartDate" name="StartDate" value="@StartDate" class="validate[required] dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="EndDate" class="left-aligned-label col-xs-12 col-sm-4">Lang.EndDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="EndDate" name="EndDate" value="@EndDate" class="validate[required] dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StoreName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.ProductionLine</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="ProductionLineName" name="ProductionLineName" value="@ProductionLineName" class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="ProductionLineID" name="ProductionLineID" value="@ProductionLineID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StoreName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Store</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="StoreName" name="StoreName" value="@StoreName" class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="StoreID" name="StoreID" value="@StoreID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StoreName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.StoreDraft</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="StoreDraftWorkflowTaskName" name="StoreDraftWorkflowTaskName" value="@StoreDraftWorkflowTaskName" class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="StoreDraftWorkflowTaskID" name="StoreDraftWorkflowTaskID" value="@StoreDraftWorkflowTaskID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StoreName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Purchase</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="PurchaseWorkflowTaskName" name="PurchaseWorkflowTaskName" value="@PurchaseWorkflowTaskName" class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="PurchaseWorkflowTaskID" name="PurchaseWorkflowTaskID" value="@PurchaseWorkflowTaskID" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for="Comment" class="left-aligned-label control-label col-xs-12 col-one">Lang.Comments</label>
+                        <div class="col-xs-12 col-eleven form-col-without-padding">
+                            <textarea id="Comment" name="Comment" class="form-control" rows="1">@Comment</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--<div class="row">
+        <div class="col-xs-12">
+            <div class="yscroll max-height-280 compact">
+                <table id="tableItems" class="awesome-table full-width table-with-border zebra">
+                    <tr class="th">
+                        <td class="row-cell">Lang.Row</td>
+                        <td>Lang.CommodityName</td>
+                        <td class="width-100 align-center">Lang.Units</td>
+                        <td class="width-150 align-center">Lang.Num</td>
+                        <td class="width-100 align-center">Lang.Price</td>
+                        <td class="width-100 align-center">Lang.TotalPrice</td>
+                        <td class="width-100 align-center">Lang.Type</td>
+                        <td class="width-200 align-center">Lang.Comments</td>
+                        <td class="action-cell">
+                            <img src="img/add.gif" class="add" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+            <a class="btn btn-primary btn-xs btn-block add">
+                <span>Lang.AddNewRow</span>
+                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+            </a>
+        </div>
+
+    </div>-->
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <ul class="tabs">
+                        <li><a href="#tabBOMItem" id="tBOMItem">Lang.DirectMaterial</a></li>
+                        <li><a href="#tabBOMSalaryAndOverhead" id="tBOMSalaryAndOverhead">Lang.DirectSalary</a></li>
+                        <li><a href="#tabBOMOverhead" id="tBOMOverhead">Lang.Overhead</a></li>
+                    </ul>
+                    <div id="tabBOMItem" class="tab_content">
+                        <div class="yscroll compact" style="max-height: 280px;">
+                            <table id="tableItems" class="full-width awesome-table table-with-border zebra">
+                                <tr class='th'>
+                                    <td class="width-40 align-center"><div>Lang.Row</div></td>
+                                    <td><div>Lang.CommodityName</div></td>
+                                    <td class="width-100 align-center"><div>Lang.Units</div></td>
+                                    <td class="width-150 align-center"><div>Lang.Num</div></td>
+                                    <td class="width-100 align-center"><div>Lang.Price</div></td>
+                                    <td class="width-100 align-center"><div>Lang.TotalPrice</div></td>
+                                    <!--<td class="width-100 align-center"><div>Lang.Type</div></td>-->
+                                    <td class="width-100 align-center"><div>Lang.RawMaterialType</div></td>
+                                    <td class="width-200 align-center"><div>Lang.Comments</div></td>
+                                    <td class="action-cell">
+                                        <img src="img/add.gif" class="add addbomitem" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addbomitem">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div id="tabBOMSalaryAndOverhead" class="tab_content">
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id="tableBOMSalaryAndOverhead" class="full-width table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="width-40 align-center"><div>Lang.Row</div></td>
+                                    <td><div>Lang.SalaryAndOverhead</div></td>
+                                    <td class="width-150 align-center"><div>Lang.Value</div></td>
+                                    <td class="width-100 align-center"><div>Lang.Price</div></td>
+                                    <td class="width-300 align-center treepathnaetd"><div>Lang.TopicName</div></td>
+                                    <td class="width-200 align-center"><div>Lang.Comments</div></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="tabBOMOverhead" class="tab_content">
+                        <ul class="tabs">
+                            <li><a href="#tabIndirectMaterial" id="tIndirectMaterial">Lang.IndirectMaterial</a></li>
+                            <li><a href="#tabOverhead" id="tOverhead">Lang.Overhead</a></li>
+                        </ul>
+                        <div id="tabIndirectMaterial" class="tab_content">
+                            <div class="yscroll compact" style="max-height: 280px;">
+                                <table id="tableIndirectMaterial" class="full-width awesome-table table-with-border zebra">
+                                    <tr class='th'>
+                                        <td class="width-40 align-center"><div>Lang.Row</div></td>
+                                        <td><div>Lang.CommodityName</div></td>
+                                        <td class="width-100 align-center"><div>Lang.Units</div></td>
+                                        <td class="width-150 align-center"><div>Lang.Num</div></td>
+                                        <td class="width-100 align-center"><div>Lang.Price</div></td>
+                                        <td class="width-100 align-center"><div>Lang.TotalPrice</div></td>
+                                        <td class="width-100 align-center"><div>Lang.RawMaterialType</div></td>
+                                        <td class="width-200 align-center"><div>Lang.Comments</div></td>
+                                        <td class="action-cell">
+                                            <img src="img/add.gif" class="add addindirectmaterial" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                                <a class="btn btn-primary btn-xs btn-block addindirectmaterial">
+                                    <span>Lang.AddNewRow</span>
+                                    <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div id="tabOverhead" class="tab_content">
+                            <div class="yscroll compact" style="max-height: 230px;">
+                                <table id="tableOverhead" class="full-width table-with-border awesome-table zebra">
+                                    <tr class='th'>
+                                        <td class="width-40 align-center"><div>Lang.Row</div></td>
+                                        <td><div>Lang.Overhead</div></td>
+                                        <td class="width-150 align-center"><div>Lang.Value</div></td>
+                                        <td class="width-100 align-center"><div>Lang.Price</div></td>
+                                        <td class="width-300 align-center treepathnaetd"><div>Lang.TopicName</div></td>
+                                        <td class="width-200 align-center"><div>Lang.Comments</div></td>
+                                        <td class="width-40 align-center">
+                                            <img src="img/add.gif" class="addoverhead add" />
+                                        </td>
+                                    </tr>
+                                </table>
+                                <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                                    <a class="btn btn-primary btn-xs btn-block addoverhead">
+                                        <span>Lang.AddNewRow</span>
+                                        <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <ul class="tabs">
+                        <li><a href="#tabBOMProductItem" id="tBOMProductItem">Lang.Product2</a></li>
+                    </ul>
+                    <div id="tabBOMProductItem" class="tab_content">
+                        <div class="yscroll compact" style="max-height: 280px;">
+                            <table id="tableProductItems" class="full-width awesome-table table-with-border zebra">
+                                <tr class='th'>
+                                    <td class="width-40 align-center"><div>Lang.Row</div></td>
+                                    <td><div>Lang.CommodityName</div></td>
+                                    <td class="width-100 align-center"><div>Lang.Units</div></td>
+                                    <td class="width-150 align-center"><div>Lang.Num</div></td>
+                                    <td class="width-100 align-center"><div>Lang.Price</div></td>
+                                    <!--<td class="width-100 align-center"><div>Lang.TotalPrice</div></td>-->
+                                    <td class="width-200 align-center"><div>Lang.Comments</div></td>
+                                    <td class="action-cell">
+                                        <img src="img/add.gif" class="add addbomproductitem" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addbomproductitem">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <div class="row margin-5-top" hidden>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TotalAmount" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TotalAmount</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TotalAmount" name="TotalAmount" value="@TotalAmount" readonly="readonly" class="validate[custom[number]] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TotalPrice" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TotalS</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TotalPrice" name="TotalPrice" value="@TotalPrice" readonly="readonly" class="monetary validate[custom[integer]] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

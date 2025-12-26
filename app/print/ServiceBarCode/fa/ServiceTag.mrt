@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="0" />
+    <DataSources isList="true" count="1">
+      <ServiceTags Ref="2" type="DataTableSource" isKey="true">
+        <Alias>ServiceTags</Alias>
+        <Columns isList="true" count="35">
+          <value>ID,System.Int32</value>
+          <value>ServiceID,System.Int32</value>
+          <value>Model,System.Int32</value>
+          <value>Description,System.String</value>
+          <value>StartDatesp,System.DateTime</value>
+          <value>FreeBase,System.Decimal</value>
+          <value>ProfitPercent,System.Decimal</value>
+          <value>SalesManCommission,System.Decimal</value>
+          <value>TheLPBP,System.Decimal</value>
+          <value>TheLPSP,System.Decimal</value>
+          <value>Length,System.Decimal</value>
+          <value>Width,System.Decimal</value>
+          <value>Height,System.Decimal</value>
+          <value>Volume,System.Decimal</value>
+          <value>Weight,System.Decimal</value>
+          <value>SCoding,System.String</value>
+          <value>SIdentify,System.String</value>
+          <value>SyncVer,System.Int64</value>
+          <value>TabletUniqueID,System.Int32</value>
+          <value>TabletSyncVer,System.Int32</value>
+          <value>TabletID,System.Int32</value>
+          <value>DefaultDiscount,System.Decimal</value>
+          <value>AppAvailable,System.Double</value>
+          <value>ConsumerPrice,System.Decimal</value>
+          <value>WebBuyPrice,System.Decimal</value>
+          <value>ModelName,System.String</value>
+          <value>ServiceName,System.String</value>
+          <value>Pricing,System.Int32</value>
+          <value>ServiceFullName,System.String</value>
+          <value>ServiceUnitID,System.Int32</value>
+          <value>UnitCode,System.String</value>
+          <value>ServiceCode,System.String</value>
+          <value>Active,System.Boolean</value>
+          <value>UnitTitle,System.String</value>
+          <value>ServiceComments,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>ServiceTags</Name>
+        <NameInSource>Tables.ServiceTags</NameInSource>
+      </ServiceTags>
+    </DataSources>
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Variables isList="true" count="5">
+      <value>,ActualRemain,ActualRemain,System.Decimal,_x0039_000000.00,False,False</value>
+      <value>,ReportTitle,ReportTitle,System.String,فاکتور_x0020_فروش,False,False</value>
+      <value>,Logo,Logo,System.String,http:_x002F__x002F_localhost:2030_x002F__x002F_files_x002F_config_x002F_,False,False</value>
+      <value>,Comment,Comment,System.String,,False,False</value>
+      <value>,Today,Today,System.String,_x0031_399_x002F_1_x002F_17,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="1">
+    <Page1 Ref="3" type="Page" isKey="true">
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="1">
+        <DataBand1 Ref="4" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,0.2,2.99,1.1</ClientRectangle>
+          <Components isList="true" count="7">
+            <Text8 Ref="5" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.4,0.4,1.6,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,14.26415,Regular,Point,False,178</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text8</Name>
+              <Page isRef="3" />
+              <Parent isRef="4" />
+              <Text>: قیمت مصرف کننده</Text>
+              <TextBrush>Black</TextBrush>
+            </Text8>
+            <Text9 Ref="6" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.4,0.6,1.6,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,14.26415,Regular,Point,False,178</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text9</Name>
+              <Page isRef="3" />
+              <Parent isRef="4" />
+              <Text> : قیمت فروش</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+            </Text9>
+            <Text10 Ref="7" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.4,0.8,1.6,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,14.26415,Regular,Point,False,178</Font>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text10</Name>
+              <Page isRef="3" />
+              <Parent isRef="4" />
+              <Text>: قیمت خرید</Text>
+              <TextBrush>Black</TextBrush>
+            </Text10>
+            <Text11 Ref="8" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.4,1.4,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,16.30189,Regular,Point,False,178</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text11</Name>
+              <Page isRef="3" />
+              <Parent isRef="4" />
+              <Text>{ServiceTags.ConsumerPrice}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="9" type="CustomFormat" isKey="true">
+                <StringFormat>###,###.####</StringFormat>
+              </TextFormat>
+            </Text11>
+            <Text12 Ref="10" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.6,1.4,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,16.30189,Regular,Point,False,178</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text12</Name>
+              <Page isRef="3" />
+              <Parent isRef="4" />
+              <Text>{(Switch(ServiceTags.ProfitPercent &gt; 0 ,ServiceTags.FreeBase + ServiceTags.FreeBase * ServiceTags.ProfitPercent / 100 ,
+ServiceTags.ProfitPercent &lt;= 0 ,  ServiceTags.TheLPSP))}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="11" type="CustomFormat" isKey="true">
+                <StringFormat>###,###.####</StringFormat>
+              </TextFormat>
+              <Type>Expression</Type>
+            </Text12>
+            <Text13 Ref="12" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.8,1.4,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,16.30189,Regular,Point,False,178</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text13</Name>
+              <Page isRef="3" />
+              <Parent isRef="4" />
+              <Text>{(Switch(ServiceTags.ProfitPercent &gt; 0 , ServiceTags.FreeBase  ,
+ServiceTags.ProfitPercent &lt;= 0 ,  ServiceTags.TheLPBP))}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="13" type="CustomFormat" isKey="true">
+                <StringFormat>###,###.####</StringFormat>
+              </TextFormat>
+            </Text13>
+            <Text1 Ref="14" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.1,3,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,18.33962,Regular,Point,False,178</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="3" />
+              <Parent isRef="4" />
+              <Text>{ServiceTags.ServiceFullName}</Text>
+              <TextBrush>Black</TextBrush>
+            </Text1>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataSourceName>ServiceTags</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Name>DataBand1</Name>
+          <NewColumnAfter>True</NewColumnAfter>
+          <Page isRef="3" />
+          <Parent isRef="3" />
+          <Sort isList="true" count="0" />
+        </DataBand1>
+      </Components>
+      <ComponentStyle>Mitra</ComponentStyle>
+      <Conditions isList="true" count="0" />
+      <Guid>9ba2de40c5bc4d3782b6f0690c669420</Guid>
+      <Margins>0,0,0,0</Margins>
+      <Name>Page1</Name>
+      <PageHeight>1.3</PageHeight>
+      <PageWidth>2.99</PageWidth>
+      <Report isRef="0" />
+      <RightToLeft>True</RightToLeft>
+      <Watermark Ref="15" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+  </Pages>
+  <PrinterSettings Ref="16" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>4/6/2020 8:09:48 AM</ReportChanged>
+  <ReportCreated>12/20/2014 12:47:41 PM</ReportCreated>
+  <ReportFile>D:\projects\P_Prints\safa\ServiceTag.mrt</ReportFile>
+  <ReportGuid>d1af2ab4c85147e4a1a766315355c715</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Inches</ReportUnit>
+  <ReportVersion>2012.2.1304</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="7">
+    <Mitra Ref="17" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12</Font>
+      <Name>Mitra</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra>
+    <Mitra_x0020_bold Ref="18" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12,Bold</Font>
+      <Name>Mitra bold</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra_x0020_bold>
+    <CellHeader Ref="19" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellHeader</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellHeader>
+    <First_x0020_cell_x0020_Header Ref="20" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>First cell Header</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </First_x0020_cell_x0020_Header>
+    <CellData Ref="21" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellData>
+    <FirstCellData Ref="22" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Right</HorAlignment>
+      <Name>FirstCellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </FirstCellData>
+    <Sum Ref="23" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Left, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,14,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>Sum</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Sum>
+  </Styles>
+</StiSerializer>

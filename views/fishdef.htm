@@ -1,0 +1,93 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.FishDef</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Title" name="Title" value="@Title" class="form-control input-sm validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="FormName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.FormName</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="FormName" name="FormName" value="@FormName" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="ReportName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.ReportName</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="ReportName" name="ReportName" value="@ReportName" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="yscroll max-height-400 compact">
+                        <div class="dummyth"><div></div></div>
+                        <table id="tableItems" class="awesome-table full-width table-with-border zebra headerfixed">
+                            <tr class="th">
+                                <td class="row-cell">
+                                    <div>Lang.Row</div>
+                                </td>
+                                <td class="width-120 align-center">
+                                    <div>Lang.Field</div>
+                                </td>
+                                <!--<td class="width-100 align-center">Lang.DefaultValue</td>
+    <td>Lang.Formula</td>
+    <td class="width-120 align-center">Lang.MinValue</td>
+    <td class="width-100 align-center">Lang.MaxValue</td>-->
+                                <td class="width-80 align-center">
+                                    <div>Lang.OweTreePath</div>
+                                </td>
+                                <td class="width-80 align-center">
+                                    <div>Lang.DueTreePath</div>
+                                </td>
+                                <td class="width-40 align-center">
+                                    <div>Lang.Owe</div>
+                                </td>
+                                <td class="width-60 align-center">
+                                    <div>Lang.BasedOnPerson</div>
+                                </td>
+                                <td class="width-80 align-center">
+                                    <div>Lang.Person</div>
+                                </td>
+                                <td class="width-30 action-cell">
+                                    <div>
+                                        <img src="img/add.gif" class="add" />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr style="height:30px"></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                    <a class="btn btn-primary btn-xs btn-block add">
+                        <span>Lang.AddNewRow</span>
+                        <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                    </a>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</body>
+</html>

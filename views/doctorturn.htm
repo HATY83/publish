@@ -1,0 +1,280 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class='popupTitle'>Lang.DoctorTurns</div>
+    <form id="subDetailForm">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label col-xs-12 col-sm-4">Lang.Code</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="hidden" id="ID" name="ID" value="@ID" />
+                            <input type="hidden" id="UserID" name="UserID" value="@UserID"/>
+                            <input type="hidden" id="MainHour" name="MainHour" value="@MainHour"/>
+                            <input type="hidden" id="StoreUserWorkScheduleDayName" name="StoreUserWorkScheduleDayName" value="@StoreUserWorkScheduleDayName"/>
+                            <input type="hidden" id="VendorName" name="VendorName" value="@VendorName" />
+                            <input type="hidden" id="StoreUserWorkScheduleDayID" name="StoreUserWorkScheduleDayID" value="@StoreUserWorkScheduleDayID"/>
+                            <input type="hidden" id="StoreUserWorkScheduleDayHourID" name="StoreUserWorkScheduleDayHourID" value="@StoreUserWorkScheduleDayHourID" />
+                            <input type="text" id="Code" name="Code" value="@Code" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="RegisterDateTime" class="left-aligned-label col-xs-12 col-sm-4">Lang.RegisterDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="RegisterDateTime" readonly="readonly" value="@RegisterDateTime" class="form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="VisitDate" class="left-aligned-label col-xs-12 col-sm-4">Lang.TurnDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="VisitDate" value="@VisitDate" readonly="readonly" class="form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="NationalCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.NationalCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="NationalCode" name="NationalCode" value="@NationalCode" class="validate[required] form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Name" class="left-aligned-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Name" name="Name" value="@NameAndLastName" class="validate[required] form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="LastName" class="left-aligned-label col-xs-12 col-sm-4">Lang.Surname</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="LastName" name="LastName" value="@LastName" class="validate[required] form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>-->
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Gender" class="left-aligned-label col-xs-12 col-sm-4">Lang.Gender</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select id="Gender" name="Gender" v="@Gender" class="chosen-select chosen-rtl">
+                                <option value="1">Lang.Male</option>
+                                <option value="2">Lang.Female</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="InsuranceType" class="left-aligned-label col-xs-12 col-sm-4">Lang.InsuranceType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select id="InsuranceType" name="InsuranceType" v="@InsuranceType" class="chosen-select chosen-rtl">
+                                <option value="0"></option>
+                                <option value="1">Lang.FreeInsurance</option>
+                                <option value="2">Lang.taminejtemaeiInsurance</option>
+                                <option value="3">Lang.salamatInsurance</option>
+                                <option value="4">Lang.niromosalahInsurance</option>
+                                <option value="5">Lang.sedavasinamabazneshastehInsurance</option>
+                                <option value="6">Lang.karafarinInsurance</option>
+                                <option value="7">Lang.atabaekharejiInsurance</option>
+                                <option value="8">Lang.BankMelli</option>
+                                <option value="9">Lang.banktejaratInsurance</option>
+                                <option value="10">Lang.banksaderatInsurance</option>
+                                <option value="11">Lang.BankMellat</option>
+                                <option value="12">Lang.bankmelishghelInsurance</option>
+                                <option value="13">Lang.komytehemdadInsurance</option>
+                                <option value="14">Lang.sedavasinamashaghelInsurance</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="InsuranceCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.InsuranceCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="InsuranceCode" name="InsuranceCode" value="@InsuranceCode" class="form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Tel" class="left-aligned-label col-xs-12 col-sm-4">Lang.Mobile</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Tel" name="Tel" value="@Mobile" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Hour" class="left-aligned-label col-xs-12 col-sm-4">Lang.Shift</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Hour" name="Hour" value="@HourTitle" readonly="readonly" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Status" class="left-aligned-label col-xs-12 col-sm-4">Lang.Status</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select id="Status" name="Status" v="@Status" class="chosen-select chosen-rtl">
+                                <option value="1">Lang.Pending</option>
+                                <option value="2">Lang.PrePayment</option>
+                                <option value="3">Lang.Canceled</option>
+                                <option value="4">Lang.Confirmed</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PrePrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.PrePayment</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="PrePrice" name="PrePrice" value="@PrePrice" class="validate[custom[integer]] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Price" class="left-aligned-label col-xs-12 col-sm-4">Lang.MainPrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Price" name="Price" value="@Price" class="validate[custom[integer]] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DiseaseDescription" class="left-aligned-label col-xs-12 col-sm-4">Lang.DiseaseDescription</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="DiseaseDescription" name="DiseaseDescription" value="@DiseaseDescription" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TurnTime" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TurnTime</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TurnTime" name="TurnTime" value="@TurnTime" class="validate[required] form-control input-sm" style="width: 50% !important; display: inline-block" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TheLastTimeOfShift" class="left-aligned-label control-label col-xs-12 col-sm-8">Lang.TheLastTimeOfShift</label>
+                        <div class="col-xs-12 col-sm-4 form-col-without-padding">
+                            <input type="text" id="TheLastTimeOfShift" name="TheLastTimeOfShift" value="@TheLastTimeOfShift" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-11 col-lg-11 form-group-container">
+                <div class="form-group">
+                    <label for="SmsBody" class="left-aligned-label control-label col-xs-12 col-sm-1">Lang.SmsMsg</label>
+                    <div class="col-xs-12 col-sm-11 form-col-without-padding">
+                        <textarea id="SmsBody" name="SmsBody" class="form-control input-sm" rows="1">@SmsBody</textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-1 col-lg-1 form-group-container">
+                <div class="form-group">
+                    <div class="col-xs-12 col-eleven form-col-without-padding">
+                        <button type="button" class="defsmsbtn" id="DefSms">Lang.InsertDefSms</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="row">
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label col-xs-12 col-one">Lang.Comments</label>
+                        <div class="col-xs-12 col-eleven form-col-without-padding">
+                            <textarea id="Comments" name="Comments" class="form-control input-sm" rows="1">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="row" id="app" align="center">
+                <div class="col-lg-3 col-md-4 col-sm-3 col-xs-1"></div>
+                <div class="col-lg-6 col-md-4 col-sm-6 col-xs-10">
+                    <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                        <!-- Indicators -->
+                        <ol class="carousel-indicators" v-if="dataArry.length">
+                            <li data-target="#myCarousel" v-for="(item, index) in dataArry" :data-slide-to="index + 1"></li>
+                        </ol>
+                        <ol class="carousel-indicators" v-else=v-else>
+                            <li data-target="#myCarousel" data-slide-to="0"></li>
+                        </ol>
+
+                        <!-- Wrapper for slides -->
+                        <div class="carousel-inner mycarousel" role="listbox" v-if="dataArry.length">
+                            <div class="item" align="center" v-for="(item, index) in dataArry">
+                                <img class="imageslideshow" :src="'../' + item.MainImage" />
+                            </div>
+                        </div>
+                        <div class="carousel-inner mycarousel" role="listbox" v-else=v-else>
+                            <div class="item active">
+                                <img class="imageslideshow" src="../img/no-pic360.png" />
+                            </div>
+                        </div>
+                        <!-- Left and right controls -->
+                        <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+                            <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+                            <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-3 col-xs-1"></div>
+            </div>
+        </div>
+    </form>
+    <script type="text/javascript">
+        $(document)
+            .ready(function () {
+                var wm = new Vue({
+                    el: '#app',
+                    data: {
+                        dataArry: []
+                    },
+                    created: function () {
+                        this.getData();
+                    },
+                    methods: {
+                        getData: function () {
+                            var autourl =
+                                'get.aspx?op=json&table=DoctorTurnImage&qd=getalldoctorturnimage&DoctorTurnID=' + $('#ID').val();
+                            this.$http.get(autourl)
+                                .then(function (response) {
+                                    this.dataArry = response.data;
+                                });
+                        }
+                    }
+                });
+            });
+    </script>
+</body>
+</html>

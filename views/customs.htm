@@ -1,0 +1,287 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle  customsinput">Lang.SampleRegistration</div>
+    <div class="container full-width bg-light">
+        <form id="detailForm" class="form-style modern-form">
+            <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+            <input type="hidden" id="Output" name="Output" value="@Output" />
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for='ConvoyName' class="left-aligned-label">Lang.ConvoyName</label>
+                        <div class="d-flex flex-row align-items-center">
+                            <div class="w-75">
+                                <input type="text" id="ConvoyName" name="ConvoyName" value="@ConvoyName" class='validate[required] customsinput form-control input-sm' />
+                            </div>
+                            <div class="w-25 acc">
+                                <label title="Lang.MultiCar" class="checkButton">
+                                    <span></span>
+                                    <input type="checkbox" id="MultiCar" name="MultiCar" v="@MultiCar" class="ios-switch" />
+                                    <div class="switch"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container hidden">
+                    <div class="form-group">
+                        <label for="LoadNo" class="left-aligned-label control-label customslable">Lang.LoadNo</label>
+                        <div class="w-100">
+                            <input type="text" id="LoadNo" name="LoadNo" value="@LoadNo" class="form-control input-sm customsinput" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container income">
+                    <div class="form-group">
+                        <label for="SampleNo" class="left-aligned-label control-label customslable">Lang.SampleNo</label>
+                        <div class="w-100">
+                            <input type="text" id="SampleNo" name="SampleNo" value="@SampleNo" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container">
+                     <div class="form-group">
+                        <label for="Date" class="left-aligned-label control-label customslable">Lang.Date</label>
+                        <div class="w-100">
+                            <input type="text" id="Date" name="Date" value="@Date" class="dateSelect validate[required] form-control input-sm customsinput" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container">
+                    <!-- <label for="DayOfWeek">Lang.Weekday</label> -->
+                    <div class="form-group">
+                        <div class="w-100 customsselect">
+                            <select id="DayOfWeek" name="DayOfWeek" v="@DayOfWeek" class="chosen-select chosen-rtl">
+                                <option value="6">Lang.Saturday</option>
+                                <option value="0">Lang.Sunday</option>
+                                <option value="1">Lang.Monday</option>
+                                <option value="2">Lang.Tuesday</option>
+                                <option value="3">Lang.Wednesday</option>
+                                <option value="4">Lang.Thursday</option>
+                                <option value="5">Lang.Friday</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container income">
+                    <div class="form-group">
+                        <label for="ProducingCountry" class="left-aligned-label control-label customslable">Lang.ProducingCountry</label>
+                        <div class="w-100">
+                            <input type="text" id="ProducingCountry" name="ProducingCountry" value="@ProducingCountry" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container noonmulticar">
+                    <div class="form-group">
+                        <label for="DriverName" class="left-aligned-label control-label customslable">Lang.DriverName</label>
+                        <div class="w-100">
+                            <input type="text" id="DriverName" name="DriverName" value="@DriverName" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container noonmulticar">
+                    <div class="form-group">
+                        <label for="CarNo" class="left-aligned-label control-label customslable">Lang.CarNo</label>
+                        <div class="w-100">
+                            <input type="text" id="CarNo" name="CarNo" value="@CarNo" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PilevarName" class="left-aligned-label control-label customslable">Lang.PilevarName</label>
+                        <div class="w-100">
+                            <input type="text" id="PilevarName" name="PilevarName" value="@PilevarNewName" class="form-control input-sm customsinput validate[required]" />
+                            <input type="hidden" name="PilevarID" id="PilevarID" value="@PilevarID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container income">
+                    <div class="form-group">
+                        <label for="CompanyName" class="left-aligned-label control-label customslable">Lang.CompanyName</label>
+                        <div class="w-100">
+                            <input type="text" id="CompanyName" name="CompanyName" value="@CompanyName" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container noonmulticar">
+                    <div class="form-group d-flex flex-row align-items-center">
+                        <label for="WeightTon" class="left-aligned-label control-label customslable">Lang.Weight</label>
+                        <div class="w-50">
+                            <input type="text" id="WeightKg" name="WeightKg" value="@WeightKg" placeholder="Lang.Kilogram" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                        <div class="w-50">
+                            <input type="text" id="WeightTon" name="WeightTon" value="@WeightTon" placeholder="Lang.Ton" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container hidden">
+                    <div class="form-group">
+                        <label for="CounterNo" class="left-aligned-label control-label customslable">Lang.CounterNo</label>
+                        <div class="w-100">
+                            <input type="text" id="CounterNo" name="CounterNo" value="@CounterNo" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label control-label customslable">Lang.Comments</label>
+                        <div class="w-100">
+                            <input type="text" id="Comments" name="Comments" class="form-control customsinput" value="@Comments" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="MultiCarTableDiv">
+                <hr style="height:3px; border-width: 2px;" />
+                <div class="row margin-10-bottom">
+                    <div class="col-xs-12">
+                        <div class="compact detail scroll-y" style="max-height: 200px;">
+                            <div class="dummyth"><div></div></div>
+                            <table id="tableMultiCarItems" class="full-width awesome-table table-with-border headerfixed">
+                                <tr class='th'>
+                                    <td class="width-15 align-center"><div>Lang.Row</div></td>
+                                    <td class="width-100 align-center"><div>Lang.DriverName</div></td>
+                                    <td class="width-170 hides align-center"><div>Lang.CarNo</div></td>
+                                    <td class="width-170 hides align-center"><div>Lang.Weight</div></td>
+                                    <td class="center width-30 align-center">
+                                        <div>
+                                            <img src="img/add.gif" class="addmulticar add" />
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="height:28px"></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr style="height:3px; border-width: 2px;" />
+            <div class="row margin-10-bottom" id="TableDiv">
+                <div class="col-xs-12">
+                    <div class="compact detail scroll-y" style="max-height: 200px;">
+                        <div class="dummyth"><div></div></div>
+                        <table id="tableItems" class="full-width awesome-table table-with-border headerfixed">
+                            <tr class='th'>
+                                <td class="width-30 align-center"><div>Lang.Row</div></td>
+                                <td class="width-100 align-center"><div>Lang.SamplesNo</div></td>
+                                <td class="width-170 hides align-center"><div>Lang.Group</div></td>
+                                <td class="width-170 hides align-center"><div>Lang.SampleName</div></td>
+                                <td class="width-90 align-center"><div>Lang.ExpirationDate</div></td>
+                                <td class="width-90 align-center"><div>Lang.ProducingDate</div></td>
+                                <td class="center width-30 align-center">
+                                    <div>
+                                        <img src="img/add.gif" class="add" />
+                                    </div>
+                                </td>
+                                <td class="center width-30 align-center">
+                                    <div>
+                                        <img src="img/edit.gif" class="edit" />
+                                    </div>
+                                </td>
+                                <td class="center width-30 align-center">
+                                    <div>
+                                        <img src="img/delete.gif" class="delete" />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr style="height:28px"></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="AddCustomsItemDiv">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="GName" class="left-aligned-label control-label">Lang.Group</label>
+                        <div class="w-100">
+                            <input type="text" id="GName" name="GName" value="@GNewName" class="dynamicinput form-control input-sm" />
+                            <input type="hidden" name="GroupID" id="GroupID" value="@GroupID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="SName" class="left-aligned-label control-label">Lang.SampleName</label>
+                        <div class="w-100">
+                            <input type="text" id="SName" name="SName" value="@SName" class="dynamicinput form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="SNo" class="left-aligned-label control-label">Lang.SamplesNo</label>
+                        <div class="w-100">
+                            <input type="hidden" id="CustomsItemID" name="CustomsItemID" value="@CustomsItemID" />
+                            <input type="hidden" id="PID" name="PID" value="@PID" />
+                            <input type="text" readonly="readonly" id="SNo" name="SNo" value="@SNo" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="AddCustomsItemDiv2">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PDate" class="left-aligned-label control-label">Lang.ProducingDate</label>
+                        <div class="w-100">
+                            <input type="text" id="PDate" name="PDate" value="@PDate" class="dynamicinput dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="EDate" class="left-aligned-label control-label">Lang.ExpirationDate</label>
+                        <div class="w-100">
+                            <input type="text" id="EDate" name="EDate" value="@EDate" class="dynamicinput dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2 form-group-container">
+                    <div class="form-group">
+                        <div class="col-xs-12 col-sm-6 customslable"></div>
+                        <div class="col-xs-12 col-sm-6 form-col-without-padding">
+                            <input type="button" id="CreateNewCustomsItem" name="CreateNewCustomsItem" value="Lang.DoAdd" class="createnewcustomsitem btn btn-info btn-xs width-100-percent" />
+                            <input type="button" id="EditCustomsItem" name="EditCustomsItem" value="Lang.Edit" class="hidden editcustomsitem btn btn-warning btn-xs width-100-percent" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container outcome">
+                    <div class="form-group">
+                        <label for="ExitAgent" class="left-aligned-label control-label customslable">Lang.ExitAgent</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="ExitAgent" name="ExitAgent" value="@ExitAgentNew" class="form-control input-sm customsinput" />
+                            <input type="hidden" id="ExitAgentID" name="ExitAgentID" value="@ExitAgentID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container outcome">
+                    <div class="form-group">
+                        <label for="DistinationName" class="left-aligned-label control-label customslable">Lang.DistinationName</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="DistinationName" name="DistinationName" value="@DistinationName" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 form-group-container outcome">
+                    <div class="form-group">
+                        <label for="ManafestNo" class="left-aligned-label control-label customslable">Lang.ManafestNo</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="ManafestNo" name="ManafestNo" value="@ManafestNo" class="form-control input-sm customsinput validate[required]" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

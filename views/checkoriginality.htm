@@ -1,0 +1,51 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class='popupTitle'>Lang.Originality</div>
+    <form id="Form" class="" style="overflow: visible;">
+        <div class="container" id="MainDiv">
+            <div class="row align-center" id="TolTipDiv">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <input type="hidden" id="PreScriptionTrackingCode1" name="PreScriptionTrackingCode1" value="@PreScriptionTrackingCode1" />
+                    <input type="hidden" id="GenericCode" name="GenericCode" value="@GenericCode" />
+                    <input type="hidden" id="StoreDraftItemID" name="StoreDraftItemID" value="@StoreDraftItemID" />
+                    <input type="hidden" id="StoreDraftID" name="StoreDraftID" value="@StoreDraftID" />
+                    <input type="hidden" id="MaxCount" name="MaxCount" value="@MaxCount" />
+                    <input type="hidden" id="PreScriptionWebServiceType1" name="PreScriptionWebServiceType1" value="@PreScriptionWebServiceType1" />
+                    <h4><span class="label label-success">@GenericCode - @ServiceName</span></h4>
+                    <!--<h4><span class="label label-warning">Lang.MaxCount : @MaxCount</span></h4>-->
+                </div>
+            </div>
+            <div class="row align-center" >
+                <div class="align-center width-80-percent col-lg-offset-1" id="Warning1">
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                        <div class="yscroll compact detail" style="max-height: 230px;">
+                            <div class="dummyth"><div></div></div>
+                            <table id="tableBarcode" class="awesome-table table-with-border zebra headerfixed">
+                                <tr class='th'>
+                                    <td class="width-20 align-center">Lang.Row<div>Lang.Row</div></td>
+                                    <td><div>Lang.Barcode</div></td>
+                                    <td class="width-100 align-center"><div>Lang.NumOrValue</div></td>
+                                    <td class="center width-100 align-center"><div><img src="img/add.gif" class="add" /></div></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+        </div>
+
+    </form>
+    <br />
+</body>
+</html>

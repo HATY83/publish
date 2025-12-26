@@ -1,0 +1,1777 @@
+﻿<%@ master language="C#" autoeventwireup="true" inherits="Master, accounting" %>
+
+<%@ Import Namespace="SquishIt.Framework" %>
+
+<%@ Register Src="controls/menu.ascx" TagName="menu1" TagPrefix="uc1" %>
+<%@ Register Src="controls/drugstoremenu.ascx" TagName="drugstoremenu" TagPrefix="drugstoreuc" %>
+<%@ Register Src="controls/goldstoremenu.ascx" TagName="goldstoremenu" TagPrefix="goldstoreuc" %>
+<%@ Register Src="controls/taxpayermenu.ascx" TagName="taxpayermenu" TagPrefix="taxpayeruc" %>
+<%@ Register Src="controls/DropDownMenu.ascx" TagName="DropDownMenu" TagPrefix="JP" %>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-ng-app="accounting">
+<head id="Head1" runat="server">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, height=device-height,  initial-scale=1.0, user-scalable=no,user-scalable=0" />
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+
+
+</head>
+<body class='body1' id='body' data-ng-controller="AppController">
+
+
+    <%if (UseMinifiedAssets)
+        {
+            var ss = Bundle.Css();
+            if (SiteSettings.Lang != "en")
+            {
+                ss.Add("~/styles/jquery-ui.css");
+                ss.Add("~/styles/style.css");
+                if (SiteSettings.ViewController == (int)Interface.Customs)
+                    ss.Add("~/styles/customs-style.css");
+                else
+                    ss.Add("~/styles/fix-old-style.css");
+                ss.Add("~/styles/jquery.autocomplete.css");
+                ss.Add("~/styles/calendar.css");
+                ss.Add("~/styles/tabs.css");
+                ss.Add("~/styles/messagebar.css");
+                ss.Add("~/styles/validationEngine.jquery.css");
+                ss.Add("~/styles/jkmegamenu.css");
+                ss.Add("~/styles/bootstrap.css");
+                ss.Add("~/styles/bootstrap-rtl.css");
+                ss.Add("~/styles/BYekan.css");
+                ss.Add("~/styles/overrides.css");
+                ss.Add("~/styles/ui.css");
+                ss.Add("~/styles/utility.css");
+                ss.Add("~/styles/padding.css");
+                ss.Add("~/styles/margin.css");
+                ss.Add("~/styles/gap.css");
+                ss.Add("~/styles/switch.css");
+                ss.Add("~/styles/table.css");
+                ss.Add("~/styles/chosen.min.css");
+                ss.Add("~/styles/fileuploader.css");
+                ss.Add("~/styles/font-awesome/css/font-awesome.min.css");
+                ss.Add("~/styles/sprites.css");
+                ss.Add("~/styles/flexigrid.pack.css");
+                ss.Add("~/styles/query-builder.default.css");
+                ss.Add("~/styles/dataTables.bootstrap.min.css");
+                ss.Add("~/styles/buttons.dataTables.min.css");
+                ss.Add("~/styles/responsive.bootstrap.min.css");
+                ss.Add("~/styles/select2.min.css");
+                ss.Add("~/styles/jquery.dataTables.min.css");
+                ss.Add("~/styles/select.dataTables.min.css");
+                ss.Add("~/styles/rowReorder.dataTables.css");
+                ss.Add("~/styles/theme-modern.css");
+                ss.ForceRelease();
+                ss.Render("~/styles/combined.css");
+    %>
+    <link href="<%= ResolveClientUrl("~/") %>styles/combined.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/theme-modern.css?v=modern1" rel="stylesheet" type="text/css" />
+
+    <%}
+        else
+        {
+            ss.Add("~/styles/jquery-ui.css");
+            ss.Add("~/styles/style.css");
+            if (SiteSettings.ViewController == (int)Interface.Customs)
+                ss.Add("~/styles/customs-style.css");
+            else
+                ss.Add("~/styles/fix-old-style.css");
+            ss.Add("~/styles/jquery.autocomplete.css");
+            ss.Add("~/styles/calendar.css");
+            ss.Add("~/styles/tabs.css");
+            ss.Add("~/styles/messagebar.css");
+            ss.Add("~/styles/validationEngine.jquery.css");
+            ss.Add("~/styles/jkmegamenu.css");
+            ss.Add("~/styles/bootstrap.css");
+            ss.Add("~/styles/BYekan.css");
+            ss.Add("~/styles/overrides.css");
+            ss.Add("~/styles/ui.css");
+            ss.Add("~/styles/utility.css");
+            ss.Add("~/styles/padding.css");
+            ss.Add("~/styles/margin.css");
+            ss.Add("~/styles/gap.css");
+            ss.Add("~/styles/switch.css");
+            ss.Add("~/styles/table.css");
+            ss.Add("~/styles/chosen.min.css");
+            ss.Add("~/styles/fileuploader.css");
+            ss.Add("~/styles/font-awesome/css/font-awesome.min.css");
+            ss.Add("~/styles/sprites.css");
+            ss.Add("~/styles/flexigrid.pack.css");
+            ss.Add("~/styles/query-builder.default.css");
+            ss.Add("~/styles/dataTables.bootstrap.min.css");
+            ss.Add("~/styles/buttons.dataTables.min.css");
+            ss.Add("~/styles/responsive.bootstrap.min.css");
+            ss.Add("~/styles/select2.min.css");
+            ss.Add("~/styles/jquery.dataTables.min.css");
+            ss.Add("~/styles/select.dataTables.min.css");
+            ss.Add("~/styles/rowReorder.dataTables.css");
+            ss.Add("~/styles/theme-modern.css");
+            ss.ForceRelease();
+            ss.Render("~/styles/combined.css");%>
+    <link href="<%= ResolveClientUrl("~/") %>styles/combined.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/theme-modern.css?v=modern1" rel="stylesheet" type="text/css" />
+
+    <% }
+        }
+        else
+        { %>
+    <link href="<%= ResolveClientUrl("~/") %>styles/jquery-ui.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/style.css" rel="stylesheet" type="text/css" />
+    <% 
+        if (SiteSettings.ViewController == (int)Interface.Customs)
+        {
+    %>
+    <link href="<%= ResolveClientUrl("~/") %>styles/customs-style.css" rel="stylesheet" type="text/css" />
+    <%}
+        else
+        {%>
+    <link href="<%= ResolveClientUrl("~/") %>styles/fix-old-style.css" rel="stylesheet" type="text/css" />
+    <%} %>
+
+    <link href="<%= ResolveClientUrl("~/") %>styles/jquery.autocomplete.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/calendar.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/tabs.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/messagebar.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/validationEngine.jquery.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/jkmegamenu.css" rel="stylesheet" type="text/css" />
+
+    <link href="<%= ResolveClientUrl("~/") %>styles/bootstrap.css" rel="stylesheet" type="text/css" />
+    <% if (SiteSettings.Lang != "en")
+        { %>
+    <link href="<%= ResolveClientUrl("~/") %>styles/bootstrap-rtl.css" rel="stylesheet" type="text/css" />
+    <% } %>
+    <link href="<%= ResolveClientUrl("~/") %>styles/overrides.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/BYekan.css" rel="stylesheet" type="text/css" />
+
+    <link href="<%= ResolveClientUrl("~/") %>styles/ui.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/utility.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/padding.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/margin.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/gap.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/switch.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/table.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/chosen.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/fileuploader.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/sprites.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/flexigrid.pack.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/query-builder.default.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/dataTables.bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/buttons.dataTables.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/responsive.bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/jquery.dataTables.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/select.dataTables.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/rowReorder.dataTables.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/theme-modern.css" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("~/") %>styles/theme-modern.css?v=modern1" rel="stylesheet" type="text/css" />
+
+
+    <% } %>
+
+    <style>
+        <%= GetUserStyle() %>
+    </style>
+
+    <%//Load scripts%>
+
+    <% if (UseMinifiedAssets)
+        { %>
+
+    <script src="<%= ResolveClientUrl("~/") %>js/keymaster.js" type="text/javascript"></script>
+    <%= Bundle.JavaScript()
+            .Add("~/js/lang/" + GetLang() + ".js")
+            .Add("~/js/jquery-1.8.3.min.js")      
+            .Add("~/js/bootstrap.min.js")
+            .Add("~/js/jquery-ui-1.9.2.min.js")
+            .Add("~/js/underscore-min.js")
+            .Add("~/js/backbone-min.js")
+            .Add("~/js/jQuery.extendext.js")
+            .Add("~/js/moment.js")
+            .Add("~/js/query-builder.js")
+            .Add("~/js/jquery.mobile.custom.js")
+            .Add("~/js/vue.js")
+            .Add("~/js/vue-resource1.5.0.min.js")
+            .Add("~/js/jquery-conflict.js")
+            .Add("~/js/xlsx.full.min.js")
+            .Add("~/js/FileSaver.min.js")
+            .ForceRelease()
+            .Render("~/js/combined1.js")%>
+
+    <%= Bundle.JavaScript()
+            .Add("~/js/jqueryy-1.8.3.min.js")
+            .Add("~/js/jqueryy-ui-1.9.2.min.js")
+            .Add("~/js/jquery.browser.min.js")
+            .Add("~/js/plugins.js")
+            .Add("~/js/JsFarsiCalendar.js")
+            .Add("~/js/jscolor.js")
+            .Add("~/js/enums.js")
+            .Add("~/js/site.js")
+            .Add("~/js/quicklaunch.js")
+            .Add("~/js/directives.js")
+            .Add("~/js/app.js")
+            .Add("~/js/handlebars.js")
+            .Add("~/js/helpers.js")
+            .Add("~/js/jquery.regex.js")
+            .Add("~/js/grid-keyboard-shortcuts.js")
+            .Add("~/js/chosen.jquery.min.js")
+            .Add("~/js/growl.js")
+            .Add("~/js/smarttable.js")
+            .Add("~/js/router.js")
+            .Add("~/js/jquery.scrollintoview.min.js")
+            .Add("~/js/TableKeyboardNavigation.js")
+            .Add("~/js/jquery.dataTables.min.js")
+            .Add("~/js/dataTables.bootstrap.min.js")
+            .Add("~/js/dataTables.responsive.min.js")
+            .Add("~/js/dataTables.buttons.min.js")
+            .Add("~/js/buttons.flash.min.js")
+            .Add("~/js/jszip.min.js")
+            .Add("~/js/buttons.html5.min.js")
+            .Add("~/js/buttons.print.min.js")
+            .Add("~/js/tinymce/tinymce.min.js")
+            .Add("~/js/responsive.bootstrap.min.js")
+            .Add("~/js/buttons.colVis.min.js")
+            .Add("~/js/select2.min.js")
+            .Add("~/js/dataTables.select.min.js")
+            .Add("~/js/dataTables.cellEdit.js")
+            .Add("~/js/sweetalert.min.js")
+            .Add("~/js/dataTables.rowReorder.js")
+            .Add("~/js/rowReorder.dataTables.js")
+            //.Add("~/js/plotly-latest.min.js")
+            .ForceRelease()
+            .Render("~/js/combined2.js")%>
+    <script src="<%= ResolveClientUrl("~/") %>js/plotly-latest.min.js"></script>
+    <% }
+        else
+        { %>
+    <script src="<%= ResolveClientUrl("~/") %>js/lang/<%= GetLang() %>.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery-1.8.3.min.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/keymaster.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery-ui-1.9.2.min.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/underscore-min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/backbone-min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/jQuery.extendext.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/moment.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/query-builder.js"></script>
+    <%--<script src="<%= ResolveClientUrl("~/") %>js/query-builder.fa.js"></script>--%>
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery.mobile.custom.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/vue.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/vue-resource1.5.0.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/xlsx.full.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/FileSaver.min.js"></script>
+
+
+
+    <script>
+        var $jQuery1_8 = jQuery.noConflict(true);
+
+        key.unbind('ctrl+space');
+        key('ctrl+space', function () {
+            $jQuery1_8("#myModal").modal();
+
+            $jQuery1_8("#myModal").on("shown.bs.modal", function () {
+                $jQuery1_8("#quickLaunch").val("");
+                $jQuery1_8(this).find("[autofocus]:first").focus();
+            });
+        });
+    </script>
+
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery-1.8.3.min.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery-ui-1.9.2.min.js" type="text/javascript"></script>
+    <%--<script src="<%= ResolveClientUrl("~/") %>js/jquery-1.4.1.min.js" type="text/javascript"></script>--%>
+    <%--<script src="<%= ResolveClientUrl("~/") %>js/jquery-ui.min.js" type="text/javascript"></script>--%>
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery.browser.min.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/plugins.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/JsFarsiCalendar.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/jscolor.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/enums.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/site.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/quicklaunch.js" type="text/javascript"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/directives.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/app.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/handlebars.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/helpers.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery.regex.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/grid-keyboard-shortcuts.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/chosen.jquery.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/growl.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/smarttable.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/router.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery.scrollintoview.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/TableKeyboardNavigation.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery.dataTables.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/dataTables.bootstrap.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/dataTables.responsive.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/dataTables.buttons.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/buttons.colVis.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/buttons.flash.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/jszip.min.js"></script>
+    <%--<script src="<%= ResolveClientUrl("~/") %>js/pdfmake.min.js"></script>--%>
+    <%--<script src="<%= ResolveClientUrl("~/") %>js/vfs_fonts.js"></script>--%>
+    <script src="<%= ResolveClientUrl("~/") %>js/buttons.html5.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/buttons.print.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/responsive.bootstrap.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/tinymce/tinymce.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/select2.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/dataTables.select.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/dataTables.cellEdit.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/sweetalert.min.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/dataTables.rowReorder.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/rowReorder.dataTables.js"></script>
+    <script src="<%= ResolveClientUrl("~/") %>js/plotly-latest.min.js"></script>
+    <% } %>
+
+
+
+    <div class="body" style='min-height: 600px;'>
+        <form id="form1" runat="server">
+            <input type="hidden" runat="server" value="6555" id="TodyDate" />
+            <nav class="navbar navbar-inverse" role="navigation">
+                <div class="container-fluid" id="TopMenu">
+                    <!-- Brand and toggle get grouped for better mobile display -->
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                        <a href="<%= ResolveClientUrl("~/") %>" class="navbar-brand navbar-logo-modern" title="Home">
+                           <img src="<%= ResolveClientUrl("~/") %>img/logox-removebg-preview.png" alt="logo" />
+                       </a>
+                        <%--<asp:HyperLink runat="server" ID="CompanyLogo" NavigateUrl="~/Default.aspx" CssClass="navbar-brand sprites sprites-logo"></asp:HyperLink>--%>
+                    </div>
+
+                    <!-- Collect the nav links, forms, and other content for toggling -->
+                    <div class="collapse navbar-collapse masterheadermenu" id="bs-example-navbar-collapse-1">
+                        <% if (SiteSettings.ViewController == (int)Interface.DropdownMenu)
+                            { %>
+                        <span class="pull-right">
+                            <JP:DropDownMenu ID="dropDownMenu" runat="server" />
+                        </span>
+                        <% } %>
+                        <span id="BranchName" runat="server" class="masterheadbranchname"></span>
+
+                        <span class="pull-left">
+                            <ul class="nav navbar-nav navbar-left">
+                                <li>
+                                    <a href="<%= ResolveClientUrl("~/") %>calc.html" id="calculator" title=''>
+                                        <img src='<%= UIHelper.DummyImage() %>' class="navbar-img sprites sprites-calculator-small" />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" id="optionsa" title='' class="nocustoms not_taxpayer">
+                                        <img src='<%= UIHelper.DummyImage() %>' class="navbar-img sprites sprites-options-small" />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" id="help" title=''>
+                                        <img src='<%= UIHelper.DummyImage() %>' class="navbar-img sprites sprites-help-small" />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" id="usera" title=''>
+                                        <span style="position: absolute; left: 30px; display: inline-block; color: #fff" id="sumUserAlerts"></span>
+                                        <img src='<%= UIHelper.DummyImage() %>' id="useri" class="navbar-img sprites sprites-user-small" />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" id="fullscreen" title=''>
+                                        <img src='<%= UIHelper.DummyImage() %>' class="navbar-img sprites sprites-fullscreen-small" />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="<%= ResolveClientUrl("~/")%>list.aspx?table=contact" id="contact" title=''>
+                                        <img src='<%= UIHelper.DummyImage() %>' class="navbar-img sprites sprites-contact-small" />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href='<%= ResolveClientUrl("~/")%>default.aspx' id="mainpage" title="">
+                                        <img src='<%= UIHelper.DummyImage() %>' class="navbar-img sprites sprites-home-small" />
+                                    </a>
+                                </li>
+                            </ul>
+                        </span>
+                    </div>
+                    <!-- /.navbar-collapse -->
+                </div>
+                <!-- /.container-fluid -->
+            </nav>
+            <div class="main-container  bg-pretty">
+                <% if (SiteSettings.ViewController != (int)Interface.Exchange && SiteSettings.ViewController != (int)Interface.Customs && SiteSettings.ViewController != (int)Interface.Exchange)
+                    { %>
+                <div class="sidebar <%= (Request.Cookies["collapsed"] != null && Request.Cookies["collapsed"].Value == "true") ? "collapsed" : "" %>">
+                    <div class="sidebar-inner">
+                        <div class="sidebar-toggle-container">
+                            <a href="#" class="sidebar-toggle">
+                                <img alt="Toggle sidebar" src="<%= UIHelper.DummyImage() %>" class="sidebar-toggle-image sprites <%= (Request.Cookies["collapsed"] != null && Request.Cookies["collapsed"].Value == "true") ? "sprites-expand" : "sprites-collapse" %>" />
+                            </a>
+                        </div>
+                        <ul class="nav">
+                            <uc1:menu1 ID="menu1" runat="server" />
+                            <drugstoreuc:drugstoremenu ID="drugstoremenu" Visible="false" runat="server" />
+                            <goldstoreuc:goldstoremenu ID="goldstoremenu" Visible="false" runat="server" />
+                            <taxpayeruc:taxpayermenu ID="taxpayermenu" Visible="false" runat="server" />
+                        </ul>
+                    </div>
+                </div>
+                <% } %>
+                <div class="main-content">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="mobile-navigator">
+                                    <asp:Label runat="server">Lang.MainMenu</asp:Label>
+                                    <select id="mobile-navigator">
+                                        <option value=""><%= LangProvider.Instance["SelectAnOptionToNavigate"] %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/sys.aspx" data-access="mainmenu,sys"><%= "MSys".Translate() %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/accounting.aspx" data-access="mainmenu,accounting"><%= "Accounting".Translate() %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/sales.aspx" data-access="mainmenu,sales"><%= "SellAndBuy".Translate() %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/bank.aspx" data-access="mainmenu,bank"><%= "BankAndCheck".Translate() %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/reports.aspx" data-access="mainmenu,reports"><%= "Reports".Translate() %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/store.aspx" data-access="mainmenu,store"><%= "Store".Translate() %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/storeforms.aspx" data-access="mainmenu,storeforms"><%= "MStoreForms".Translate() %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/distribution.aspx" data-access="mainmenu,distribution"><%= "MDistribution".Translate() %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/salary.aspx" data-access="mainmenu,salary"><%= "MSalary".Translate() %></option>
+                                        <option value="<%= ResolveClientUrl("~/")%>menu/visitor.aspx" data-access="mainmenu,visitor"><%= "Visitor".Translate() %></option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <asp:ContentPlaceHolder ID="cnt" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <span class="pull-right">
+                                <a href="<%= ResolveClientUrl("~/help/") %>newversion_<%= SiteSettings.Lang %>.htm" style="color: #FFFFFF;" target="_blank">
+                                    <asp:Label runat="server">Lang.Version</asp:Label>
+                                    <span class="version-info"><%= SiteSettings.Version %></span>
+                                </a>
+                            </span>
+                            <strong>
+                                <JP:Copyright runat="server" />
+                            </strong>
+                            <span class="pull-left">
+                                <div class="curprogram"></div>
+                            </span>
+                             <span id="TodayDate" class="footer-todaydate"></span>
+                            <div class="activefinanceyear">
+                                <%= "ActiveYear".Translate() %>:
+                                 <asp:Label runat="server" ID="mFinanceYear"></asp:Label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="options" class="megamenu popupOptions caret-top-left" style='position: absolute'>
+                <div class="column">
+                    <div>
+                        <asp:Label ID="Label1" runat="server">
+                            <h5 class="yekan-family">
+                                Lang.Settings
+                            </h5>
+                        </asp:Label>
+                    </div>
+
+                    <div class="margin-5-bottom MasterMonetaryUnit">
+                        <div class="width-35-percent left-aligned-label inline-block">
+                            <asp:Label for="mMonetaryUnit" ID="Label2" runat="server">Lang.MonetaryUnit</asp:Label>
+                        </div>
+                        <div class="width-65-percent inline-block">
+                            <asp:DropDownList runat="server" ID="mMonetaryUnit" CssClass="MonetaryUnit chosen-select chosen-rtl"></asp:DropDownList>
+                        </div>
+                    </div>
+
+                    <div class="margin-5-bottom MasterProgram">
+                        <div class="width-35-percent left-aligned-label inline-block">
+                            <asp:Label for="mProgram" ID="Label3" runat="server">Lang.Program</asp:Label>
+                        </div>
+                        <div class="width-65-percent inline-block">
+                            <asp:DropDownList runat="server" ID="mProgram" CssClass="Program chosen-select chosen-rtl"></asp:DropDownList>
+                        </div>
+                    </div>
+
+                    <div class="margin-5-bottom">
+                        <div class="width-35-percent left-aligned-label inline-block">
+                            <asp:Label for="mDBs" ID="Label10" runat="server">Lang.DataBase</asp:Label>
+                        </div>
+                        <div class="width-65-percent inline-block">
+                            <asp:DropDownList runat="server" ID="mDBs" CssClass="DBs chosen-select chosen-rtl"></asp:DropDownList>
+                        </div>
+                    </div>
+                    <div>
+                        <asp:Button ID="checkUnupdatedDatabase" runat="server" Text="" CssClass="hidden" OnClick="checkUnupdatedDatabase_Click" />
+                    </div>
+                    <div class="margin-5-bottom">
+                        <div class="width-35-percent inline-block empty-div">
+                            &nbsp;
+                        </div>
+                        <div class="width-65-percent inline-block">
+                            <a href="<%= ResolveClientUrl("~/")%>list.aspx?table=style" class="btn btn-sm btn-primary btn-block">
+                                <i class="fa fa-adjust"></i>
+                                <asp:Label ID="Label4" runat="server">Lang.ShowSettings</asp:Label>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="clear">
+        </div>
+    </div>
+    <div id="usermenu" class="megamenu popupOptions caret-top-left small-menu padding-0" style='position: absolute'>
+        <div class="column">
+            <div>
+                <div class="width-35-percent inline-block left-aligned-label">
+                    <asp:Label runat="server">Lang.Username</asp:Label>
+                </div>
+                <div class="width-65-percent inline-block">
+                    <h5 class="yekan-family">
+                        <asp:Label runat="server" ID="mUsername"></asp:Label>
+                    </h5>
+                </div>
+            </div>
+            <ul class="options-menu">
+                <li>
+                    <a href="<%= ResolveClientUrl("~/")%>profile.aspx">
+                        <i class="fa fa-lock"></i>
+                        &nbsp;
+                        <asp:Label ID="Label5" runat="server">Lang.ChangePassword</asp:Label>
+                    </a>
+                </li>
+                <li>
+                    <a href="<%= ResolveClientUrl("~/")%>list.aspx?table=logchange">
+                        <i class="fa fa-user"></i>
+                        &nbsp;
+                        <asp:Label ID="Label6" runat="server">Lang.UserActivity</asp:Label>
+                    </a>
+                </li>
+                <li id="cartable" class="nocustoms not_taxpayer">
+                    <a href="<%= ResolveClientUrl("~/")%>list.aspx?table=taskimpl&view=cartable">
+                        <i class="fa fa-list"></i>
+                        &nbsp;
+                        <asp:Label ID="Label7" runat="server">Lang.Cartable</asp:Label>
+                        <span id="numCartable"></span>
+                    </a>
+                </li>
+                <li id="cartableAllBranch" class="hidden">
+                    <a href="#">
+                        <i class="fa fa-list"></i>
+                        &nbsp;
+                        <asp:Label ID="Label15" runat="server">Lang.Other Lang.Branches</asp:Label>
+                        <span id="numCartableAllBranch"></span>
+                    </a>
+                </li>
+                <li id="Loans" class="hidden nocustoms not_taxpayer">
+                    <a href="<%= ResolveClientUrl("~/")%>list.aspx?table=Loan&view=timeofloans">
+                        <i class="fa fa-money"></i>
+                        &nbsp;
+                        <asp:Label ID="Label11" runat="server">Lang.Loans</asp:Label>
+                        <span id="numLoans"></span>
+                    </a>
+                </li>
+                <li id="Checks" class="hidden nocustoms not_taxpayer">
+                    <a href="<%= ResolveClientUrl("~/")%>list.aspx?table=Checks&view=timeofchecks&pd=listofChecks">
+                        <i class="fa fa-credit-card"></i>
+                        &nbsp;
+                        <asp:Label ID="Label12" runat="server">Lang.Check</asp:Label>
+                        <span id="numChecks"></span>
+                    </a>
+                </li>
+                <li id="Factors" class="hidden nocustoms not_taxpayer">
+                    <a href="<%= ResolveClientUrl("~/")%>list.aspx?table=StoreDraft&view=timeofstoredrafts">
+                        <i class="fa fa-credit-card"></i>
+                        &nbsp;
+                        <asp:Label ID="Label9" runat="server">Lang.StoreDrafts</asp:Label>
+                        <span id="numStoredraft"></span>
+                    </a>
+                </li>
+                <li class="nocustoms not_taxpayer">
+                    <a href="<%= ResolveClientUrl("~/")%>list.aspx?table=Letter">
+                        <i class="fa fa-envelope"></i>
+                        &nbsp;
+                        <asp:Label ID="Label13" runat="server">Lang.Message</asp:Label>
+                        <span id="numLetters"></span>
+                    </a>
+                </li>
+                <li id="govacation" class="nocustoms not_taxpayer">
+                    <a href="<%= ResolveClientUrl("~/")%>default.aspx?do=vacation" class="vacation">
+                        <i class="fa fa-sign-out"></i>
+                        &nbsp;
+                        <asp:Label ID="Label14" runat="server">Lang.GoVacation</asp:Label>
+                    </a>
+                </li>
+                <li>
+                    <a href="<%= ResolveClientUrl("~/")%>default.aspx?do=logout" class="logout">
+                        <i class="fa fa-sign-out"></i>
+                        &nbsp;
+                        <asp:Label ID="Label8" runat="server">Lang.Exit</asp:Label>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+
+    <button type="button" class="hidden" id="BranchLinkModalClick" data-toggle="modal" data-target="#BranchLinkModal"></button>
+    <div id="BranchLinkModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title" id="BranchLinkModalTitle"></h4>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group" id="BranchLinkList">
+                        <li class="list-group-item list-group-item-success">First item</li>
+                        <li class="list-group-item list-group-item-info">Second item</li>
+                        <li class="list-group-item list-group-item-warning">Third item</li>
+                        <li class="list-group-item list-group-item-danger">Fourth item</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h4 class="modal-title yekan-family" id="myModalLabel">
+                        <asp:Label runat="server">Lang.QuickLanuch</asp:Label></h4>
+                </div>
+                <div class="modal-body">
+                    <input class="form-control input-lg yekan-family" type="text" id="quickLaunch" autofocus="autofocus">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">
+                        <asp:Label runat="server">Lang.Close</asp:Label></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id='printDummy' class='hidden'></div>
+    <div id='menuDiv' class='menuDiv'></div>
+    <div class="growl-container" id="growl-container">
+    </div>
+
+    <script id="quicklaunch-template" type="text/x-handlebars-template">
+        <a class="quick-launch-item">
+            <div class="yekan-family text">
+                {{label}}
+            </div>
+        </a>
+    </script>
+    <script id="breadcrumb-template" type="text/x-handlebars-template">
+        <a href="<%= ResolveClientUrl("~") %>Default.aspx">{{t 'Home'}}</a>
+        <span class='breadcrumb-seperator'>
+            <img src="<%= UIHelper.DummyImage() %>" />
+        </span>
+        {{#if grandParent}}
+                <a class="grandparentlink" href="<%= ResolveClientUrl("~") %>{{ grandParent.url }}">{{ grandParent.title }}</a>
+        <span class='breadcrumb-seperator'>
+            <img src="<%= UIHelper.DummyImage() %>" />
+        </span>
+        {{/if}}
+                {{#if parent}}
+                <a class="parentlink" href="{{ parent.url }}">{{ parent.title }}</a>
+        <span class='breadcrumb-seperator'>
+            <img src="<%= UIHelper.DummyImage() %>" />
+        </span>
+        {{/if}}
+        <span>{{ title }}</span>
+    </script>
+    <script id="breadcrumb-template2" type="text/x-handlebars-template">
+        <a href="<%= ResolveClientUrl("~") %>Default.aspx">{{t 'Home'}}</a>
+        <span class='breadcrumb-seperator'>
+            <img src="<%= UIHelper.DummyImage() %>" />
+        </span>
+        {{#if grandParent}}
+                <a class="grandparentlink" href="{{ grandParent.url }}">{{ grandParent.title }}</a>
+        <span class='breadcrumb-seperator'>
+            <img src="<%= UIHelper.DummyImage() %>" />
+        </span>
+        {{/if}}
+                {{#if parent}}
+                <a class="parentlink" href="<%= ResolveClientUrl("~") %>{{ parent.url }}">{{ parent.title }}</a>
+        <span class='breadcrumb-seperator'>
+            <img src="<%= UIHelper.DummyImage() %>" />
+        </span>
+        {{/if}}
+        <span>{{ title }}</span>
+    </script>
+    <script id="empty-data" type="text/x-handlebars-template">
+        <div class="col-xs-12 empty-data-container">
+            <div class="alert alert-info text-center">
+                {{#if message}}
+                    {{ message }}
+                {{else}}
+                    {{ t 'EmptyData' }}
+                {{/if}}
+            </div>
+        </div>
+    </script>
+    <script id="shiny-print-button" type="text/x-handlebars-template">
+        <div class="btn-group btn-group-sm dropup printbuttondiv">
+            {{#if primary}}
+                <a href="{{ primary.href }}" class="btn btn-primary {{ primary.class }}" target="_blank">
+                    <i class="glyphicon glyphicon-print"></i>
+                    {{ primary.text }}
+                    {{#if primary.type}}<span class='printlog' name="{{ primary.text }}" m="{{ primary.mode }}" t="{{ primary.type }}" i="{{ primary.id }}"></span>{{/if}}
+                </a>
+            {{/if}}
+            {{#if other}}
+                <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                    <span class="caret"></span>
+                    <span class="sr-only">Toggle Dropdown</span>
+                </button>
+            <ul class="dropdown-menu" role="menu">
+                {{#each other}}
+                    <li><a href="{{ href }}" class="{{ class }}" target="_blank">{{ text }}{{#if type}}<span class='printlog' name="{{text}}" m="{{ mode }}" t="{{ type }}" i="{{ id }}"></span>{{/if}}</a></li>
+                {{/each}}
+            </ul>
+            {{/if}}
+        </div>
+    </script>
+    <script id="personnel-autocomplete" type="text/x-handlebars-template">
+        <div class="autocomplete-item">
+            <div class="name">{{ name}}</div>
+            <div class="details">
+                {{#if remained}}
+                    <span class="detail label label-{{balanceClass}}">
+                        <span class="left-aligned-label">{{t 'Remained'}}</span>
+                        <span>{{remained}}</span>
+                    </span>
+                {{/if}}
+                <span class="detail label label-primary">
+                    <span class="left-aligned-label">{{t 'Code'}}</span>
+                    <span>{{code}}</span>
+                </span>
+                {{#if coding}}
+                    <span class="detail label label-primary">
+                        <span class="left-aligned-label">{{t 'Coding'}}</span>
+                        <span>{{coding}}</span>
+                    </span>
+                {{/if}}
+            </div>
+        </div>
+    </script>
+    <script id="documentaccounting-autocomplete" type="text/x-handlebars-template">
+        <div class="autocomplete-item">
+            <div class="name">
+                <strong class="margin-5-left">{{Number}}</strong> {{Date}} - {{Comments}}
+            </div>
+        </div>
+    </script>
+    <script id="check-autocomplete" type="text/x-handlebars-template">
+        <div class="autocomplete-item">
+            <span class="detail label label-primary margin-5-left">
+                <span class="left-aligned-label">{{t 'No'}}</span>
+                <span>{{No}}</span>
+            </span>
+            <span class="detail label label-info margin-5-left">
+                <span class="left-aligned-label">{{t 'Amount'}}</span>
+                <span>{{Amount}}</span>
+            </span>
+            <span class="detail label label-primary">
+                <span class="left-aligned-label">{{t 'DueDate'}}</span>
+                <span>{{DueDate}}</span>
+            </span>
+        </div>
+    </script>
+    <script id="topic-autocomplete" type="text/x-handlebars-template">
+        <div class="autocomplete-item">
+            <div class="name">
+                <span class="detail label label-primary">{{code}}</span>
+                <span>{{name}}</span>
+            </div>
+            <div class="details">
+                <span class="detail label label-{{balanceClass}}">
+                    <span class="left-aligned-label">{{t 'Remained'}}</span>
+                    <span>{{balance}}</span>
+                </span>
+            </div>
+        </div>
+    </script>
+    <script id="service-autocomplete" type="text/x-handlebars-template">
+        <div class="autocomplete-item autocomplete-item-service">
+            <div class="name">{{name}}</div>
+            <div class="details">
+                {{#if expireDate}}
+                    <span class="detail label label-warning">
+                        <span class="left-aligned-label">{{t 'ExpireDateAbbr'}}</span>
+                        <span>{{expireDate}}</span>
+                    </span>
+                {{/if}}
+                {{#if coding}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'CodingAbbr'}}</span>
+                        <span>{{coding}}</span>
+                    </span>
+                {{/if}}
+                {{#if showFreebase}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'BuyPriceAbbr'}}</span>
+                        <span>{{freebase}}</span>
+                    </span>
+                {{/if}}                
+                {{#if showPrice}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'PriceAbbr'}}</span>
+                        <span>{{price}}</span>
+                    </span>
+                {{/if}}
+                {{#if showAvailability}}
+                <span class="detail label label-{{availabilityClass}}">
+                    <span class="left-aligned-label">{{t 'AbbrvRemain'}}</span>
+                    <span>{{availability}}</span>
+                </span>
+                <span class="detail label label-{{availabilityClass}}">
+                    <span class="left-aligned-label">{{t 'NotConfirmOutcomeAbbr'}}</span>
+                    <span>{{notConfirmOutcome}}</span>
+                </span>
+                {{/if}}
+                {{#if batchNumber}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'BatchNumberAbbr'}}</span>
+                        <span>{{batchNumber}}</span>
+                    </span>
+                {{/if}}
+            </div>
+        </div>
+    </script>
+    <script id="drugstore-service-autocomplete" type="text/x-handlebars-template">
+        <div class="autocomplete-item autocomplete-item-service">
+            <div class="name">{{name}}</div>
+            <div class="details">
+                {{#if expireDate}}
+                    <span class="detail label label-warning">
+                        <span class="left-aligned-label">{{t 'ExpireDateAbbr'}}</span>
+                        <span>{{expireDate}}</span>
+                    </span>
+                {{/if}}
+                {{#if coding}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'CodingAbbr'}}</span>
+                        <span>{{coding}}</span>
+                    </span>
+                {{/if}}
+                {{#if showFreebase}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'BuyPriceAbbr'}}</span>
+                        <span>{{freebase}}</span>
+                    </span>
+                {{/if}}                
+                {{#if showPrice}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'PriceAbbr'}}</span>
+                        <span>{{price}}</span>
+                    </span>
+                {{/if}}
+                {{#if showAvailability}}
+                <span class="detail label label-{{availabilityClass}}">
+                    <span class="left-aligned-label">{{t 'AbbrvRemain'}}</span>
+                    <span>{{availability}}</span>
+                </span>
+                {{/if}}
+                {{#if batchNumber}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'BatchNumberAbbr'}}</span>
+                        <span>{{batchNumber}}</span>
+                    </span>
+                {{/if}}
+            </div>
+        </div>
+    </script>
+    <script id="servicePrice-autocomplete" type="text/x-handlebars-template">
+        <div class="autocomplete-item autocomplete-item-service">
+            <div class="name">{{name}}</div>
+            <div class="details">
+                {{#if acronym}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'Acronym'}}</span>
+                        <span>{{acronym}}</span>
+                    </span>
+                {{/if}} 
+                {{#if coding}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'CodingAbbr'}}</span>
+                        <span>{{coding}}</span>
+                    </span>
+                {{/if}}                
+                {{#if showFreebase}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'BuyPriceAbbr'}}</span>
+                        <span>{{freebase}}</span>
+                    </span>
+                {{/if}}
+               {{#if showPrice}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'ConcumerPriceAbbr'}}</span>
+                        <span>{{consumerPrice}}</span>
+                    </span>
+                {{/if}}                 
+                {{#if showPrice}}
+                    <span class="detail label label-info">
+                        <span class="left-aligned-label">{{t 'PriceAbbr'}}</span>
+                        <span>{{price}}</span>
+                    </span>
+                {{/if}}
+                {{#if showAvailability}}
+                <span class="detail label label-{{availabilityClass}}">
+                    <span class="left-aligned-label">{{t 'AbbrvRemain'}}</span>
+                    <span>{{availability}}</span>
+                </span>
+                {{/if}} 
+            </div>
+        </div>
+    </script>
+    <script>
+        window.rootPath = "<%= ResolveClientUrl("~") %>";
+        var floatingMenuVisible = false;
+        var loanAccess = false;
+        var payCheckAccess = false;
+        var factorAccess = false;
+
+        var domainName = window.location.href;
+        domainName = domainName.substring(domainName.indexOf('://') + 3);
+        domainName = domainName.substring(domainName.indexOf('/') + 1);
+        domainName = domainName.substring(0, domainName.indexOf('/'));
+        _Context.domainName = domainName;
+
+        $(function () {
+            $('#help').attr('title', Lang.Help);
+            $('#contact').attr('title', Lang.TelephoneBook);
+            $('#fullscreen').attr('title', Lang.FullScreen);
+            $('#usera').attr('title', Lang.UserInformations);
+            $('#optionsa').attr('title', Lang.Settings);
+            $('#mainpage').attr('title', Lang.MainPage);
+            $('#floatingMenu').hide();
+            $('#floatingMenuTab').click(function () {
+                /* tab slider */
+                if (floatingMenuVisible)
+                    $('#floatingMenu').animate({ left: 0 });
+                else
+                    $('#floatingMenu').animate({ left: 272 });
+                floatingMenuVisible = !floatingMenuVisible;
+            });
+        });
+        function updateSumUserAlerts() {
+            var sum = toInt($('#numCartable').html().replace('(', '').replace(')', ''), 0)
+                + toInt($('#numCartableAllBranch').html().replace('(', '').replace(')', ''), 0)
+                + toInt($('#numLetters').html().replace('(', '').replace(')', ''), 0);
+            if (loanAccess) {
+                sum += toInt($('#numLoans').html().replace('(', '').replace(')', ''), 0);
+            }
+            if (payCheckAccess) {
+                sum += toInt($('#numChecks').html().replace('(', '').replace(')', ''), 0);
+            }
+            if (factorAccess) {
+                sum += toInt($('#numStoredraft').html().replace('(', '').replace(')', ''), 0);
+            }
+            if (sum > 0)
+                $('#sumUserAlerts').html(sum);
+            else
+                $('#sumUserAlerts').html('');
+        }
+        function checkCartable() {
+            if (_Context.level <= 2) {
+                $('#numcartable').html("(0)");
+                return;
+            }
+            _Context.baseUrl = '<%= ResolveClientUrl("~/")%>';
+            var lastVal = toInt(getCookie("numcartable-" + _Context.domainName), 10000);
+            //alert("lastVal = " + lastVal);
+            var num = getServerValue("cartablenum", "Task", '');
+            $('#numCartable').html("(" + num + ")");
+            createCookie("numcartable-" + _Context.domainName, num, 100);
+            if (num > lastVal) {
+                $('#useri').attr('src', $('#useri').attr('src').replace('user.png', 'user2.png'));
+                $.ionSound.play("door_bell");
+            }
+            updateSumUserAlerts();
+        }
+        function getAllBranchCartable() {
+            $.ajax({
+                url: '<%= ResolveClientUrl("~/")%>' + "service.asmx/GetInfoByBranchsFromCentralBranche?table=WorkflowImpl&qd=cartablenum&hasbranch=true",
+                type: 'GET',
+                async: false,
+                success: function (result) {
+                    var res = JSON.parse(result);
+                    var cartableNumAllBranch = 0;
+                    $('#BranchLinkList').empty();
+                    for (var i = 0; i < res.branchdata.length; i++) {
+                        cartableNumAllBranch += toInt(res.branchdata[i].CartableNum, 0);
+                        $('#BranchLinkList').append('<li class="list-group-item list-group-item-info"><a href="' + "<%= ResolveClientUrl("~/")%>" + 'default.aspx?do=logout&branchcode=' + res.branchdata[i].BranchCode + '">' + res.branchdata[i].BranchName + ' (' + res.branchdata[i].CartableNum + ')' + '</a></li>');
+                    }
+                    for (var i = 0; i < res.missingdata.length; i++) {
+                        $('#BranchLinkList').append('<li class="list-group-item list-group-item-danger"><a href=' + "<%= ResolveClientUrl("~/")%>" + 'default.aspx?do=logout&branchcode=' + res.missingdata[i].BranchCode + '">' + Lang.BranchInformationError + ' ' + res.missingdata[i].BranchName + '</a></li>');
+                    }
+                    $('#BranchLinkModalTitle').append(Lang.Cartable + ' ' + Lang.Other + ' ' + Lang.Branches);
+                    $("#cartableAllBranch").removeClass('hidden');
+                    var numCartable = toInt($('#numCartable').html().replace('(', '').replace(')', ''), 0)
+                    $('#numCartableAllBranch').html("(" + (cartableNumAllBranch - numCartable) + ")");
+                },
+                error: ajaxError
+            });
+            // return hasBranch;
+        }
+
+        function getToday() {
+            var d = new Date();
+            var day = d.getDate();
+            var month = d.getMonth() + 1;
+            var year = d.getFullYear();
+            var date = month + '/' + day + '/' + year;
+            return date;
+        }
+        function checkLoans() {
+            if (_Context.level <= 2) {
+                $('#numLoans').html("(0)");
+                return;
+            }
+            _Context.baseUrl = '<%= ResolveClientUrl("~/")%>';
+            var lastVal = toInt(getCookie("numLoans-" + _Context.domainName), 10000);
+            var num = getServerValue("listofloansnum", "Loan", '&Date=' + getToday());
+            $('#numLoans').html("(" + num + ")");
+            createCookie("numLoans-" + _Context.domainName, num, 100);
+            if (num > lastVal) {
+                $.ionSound.play("door_bell");
+                $('#useri').attr('src', $('#useri').attr('src').replace('user.png', 'user2.png'));
+            }
+            updateSumUserAlerts();
+        }
+        function checkChecks() {
+            _Context.baseUrl = '<%= ResolveClientUrl("~/")%>';
+            var lastVal = toInt(getCookie("numChecks-" + _Context.domainName), 10000);
+            var num = getServerValue("listofChecksnum", "Checks", '&Date=' + getToday());
+
+            $('#numChecks').html("(" + num + ")");
+            createCookie("numChecks-" + _Context.domainName, num, 100);
+            if (num > lastVal) {
+                $.ionSound.play("door_bell");
+                $('#useri').attr('src', $('#useri').attr('src').replace('user.png', 'user2.png'));
+            }
+            updateSumUserAlerts();
+        }
+        function checkStoredraft() {
+            _Context.baseUrl = '<%= ResolveClientUrl("~/")%>';
+            var lastVal = toInt(getCookie("numStoredraft-" + _Context.domainName), 10000);
+            var num = getServerValue("listofstoredraftnum", "StoreDraft");
+            $('#numStoredraft').html("(" + num + ")");
+            createCookie("numStoredraft-" + _Context.domainName, num, 100);
+            if (num > lastVal) {
+                $.ionSound.play("door_bell");
+                $('#useri').attr('src', $('#useri').attr('src').replace('user.png', 'user2.png'));
+            }
+            updateSumUserAlerts();
+        }
+        function checkLetters() {
+            _Context.baseUrl = '<%= ResolveClientUrl("~/")%>';
+            var lastVal = toInt(getCookie("numLetters-" + _Context.domainName), 10000);
+            var num = getServerValue("listofletternum", "Letter", '&Date=' + getToday());
+            $('#numLetters').html("(" + num + ")");
+            createCookie("numLetters-" + _Context.domainName, num, 100);
+            if (num > lastVal) {
+                $.ionSound.play("door_bell");
+                $('#useri').attr('src', $('#useri').attr('src').replace('user.png', 'user2.png'));
+            }
+            updateSumUserAlerts();
+        }
+        function maxWindow() {
+            if ((document.fullScreenElement && document.fullScreenElement !== null) ||    // alternative standard method
+                (!document.mozFullScreen && !document.webkitIsFullScreen)) {               // current working methods
+                if (document.documentElement.requestFullScreen)
+                    document.documentElement.requestFullScreen();
+                else if (document.documentElement.mozRequestFullScreen)
+                    document.documentElement.mozRequestFullScreen();
+                else if (document.documentElement.webkitRequestFullScreen)
+                    document.documentElement.webkitRequestFullScreen(Element.ALLOW_KEYBOARD_INPUT);
+                createCookie("fullscr", 1, 10);
+            }
+            else {
+                if (document.cancelFullScreen)
+                    document.cancelFullScreen();
+                else if (document.mozCancelFullScreen)
+                    document.mozCancelFullScreen();
+                else if (document.webkitCancelFullScreen)
+                    document.webkitCancelFullScreen();
+                createCookie("fullscr", 0, 10);
+            }
+        }
+        function prepareSounds() {
+            $.ionSound({
+                sounds: [                       // set needed sounds names
+                    "door_bell",
+                    "bell_ring",
+                    "button_push",
+                    "pop_cork:0.8"             // :0.8 - individual volume
+                ],
+                path: '<%= ResolveClientUrl("~/sounds/") %>',                // set path to sounds
+                multiPlay: false,               // playing only 1 sound at once
+                volume: "0.6"                   // not so loud please
+            });
+            //  $.ionSound.play("button_tiny:0.5");
+        }
+        function adjustSidebarHeight() {
+            $(".main-container").css("min-height", "");
+        }
+
+        $().ready(function () {
+            ChangeFont();
+            $('#TodayDate').text(_Context.todayDate);
+            loanAccess = hasAccess("link", "bank", "loan");
+            payCheckAccess = (hasAccess("link", "bank", "checks") ||
+                hasAccess("link", "bank", "checksshops") ||
+                hasAccess("link", "bank", "paycheck") ||
+                hasAccess("link", "bank", "paychecksshops"));
+
+            factorAccess = hasAccess("link", "stores", "storedraft");
+
+            $jQuery1_8("#quickLaunch")
+                .autocomplete({
+                    source: function (request, response) {
+                        var results = $.ui.autocomplete.filter(window.quickLaunchUrls, request.term);
+                        response(results.slice(0, 5));
+                    },
+                    select: function (event, ui) {
+                        createCookie('pageTitle', ui.item.label, 1)
+                        createCookie('parentTitle', document.title, 1);
+                        createCookie('parentUrl', $(location).attr('href'), 1)
+                        window.open(rootPath + ui.item.href, "_self");
+                        return 0;
+                    },
+
+                })
+                .data("uiAutocomplete")
+                ._renderItem = function (ul, item) {
+                    var source = $jQuery1_8('#quicklaunch-template').html();
+                    var template = Handlebars.compile(source);
+                    var listItem = template(item);
+                    var tempItem = $jQuery1_8("<li class='quick-launch'>")
+                        .append(listItem)
+                        .addClass('ui-menu-item')
+                        .data("ui-autocomplete-item", item)
+                        .appendTo(ul);
+
+                    return tempItem;
+                };
+
+            // Check access for mobile navigation
+            $("#mobile-navigator option")
+                .each(function (index, item) {
+                    if ($(item).val()) {
+                        var access = $(item).attr('data-access');
+                        if (!isPermitted(access)) {
+                            $(item).remove();
+                        }
+                    }
+                });
+
+            // Handle mobile navigation
+            $("#mobile-navigator")
+                .change(function () {
+                    var url = $("#mobile-navigator").val();
+                    if (url) {
+                        window.location = url;
+                    }
+                });
+
+            // Grid keyboard shortcuts
+            key('alt+up',
+                function () {
+                    gridKeyboardShortcuts.moveUp();
+                });
+            key('alt+down',
+                function () {
+                    gridKeyboardShortcuts.moveDown();
+                });
+            key('alt+e',
+                function () {
+                    if ($('.flexigrid').find('.trSelected').length == 1) {
+                        $('.flexigrid').find('.trSelected').dblclick();
+                    }
+                });
+
+            // Calculator shortcut
+            key('alt+c',
+                function () {
+                    $('#calculator').click();
+                });
+
+            // Convert select boxes to chose ones!
+            if (!window.location.href.toLowerCase().endsWith("dashboard.aspx"))
+                makeChosen();
+
+            adjustSidebarHeight();
+            $(window).resize(adjustSidebarHeight);
+
+            $(".sidebar-toggle")
+                .click(function () {
+                    $(".sidebar").toggleClass("collapsed");
+                    document.cookie = "collapsed=" + $(".sidebar").hasClass("collapsed");
+                    if ($('.sidebar').hasClass('collapsed')) {
+                        $('.sidebar-toggle-image').removeClass('sprites-collapse').addClass('sprites-expand');
+                    } else {
+                        $('.sidebar-toggle-image').addClass('sprites-collapse').removeClass('sprites-expand');
+                    }
+                    return false;
+                });
+
+            $('.megamenu')
+                .click(function () {
+                    event.stopPropagation();
+                });
+
+            $("#usera")
+                .click(function () {
+                    $('html').unbind('click');
+                    var offset = $("#usera").offset();
+                    $('#options').hide();
+                    $('#usermenu').show();
+                    $('#usermenu').offset({ top: offset.top + 48, left: offset.left /*- $('#usermenu').width()*/ });
+                    //
+                    $('html')
+                        .click(function () {
+                            if ($(this).hasClass('megamenu'))
+                                return;
+                            $('.megamenu').hide();
+                        });
+                    return false;
+                });
+            $("#optionsa")
+                .click(function () {
+                    $('html').unbind('click');
+                    var offset = $("#optionsa").offset();
+                    $('#usermenu').hide();
+                    $('#options').show();
+                    $('#options').offset({ top: offset.top + 48, left: offset.left /*- $('#options').width()*/ });
+                    //
+                    $('html')
+                        .click(function () {
+                            if ($(this).hasClass('megamenu'))
+                                return;
+                            $('.megamenu').hide();
+                        });
+                    return false;
+                });
+            if (_Context.level < 2) {
+                $('.MasterMonetaryUnit', '#options').hide();
+
+            }
+            if (_Context.level < 3) {
+                $('.MasterProgram', '#options').hide();
+            }
+
+            $('#fullscreen')
+                .click(function () {
+                    //alert('1');
+                    maxWindow();
+                    return false;
+                });
+            //alert(getCookie("fullscr"));
+            //if (getCookie("fullscr") == 1) {
+            //    maxWindow();
+            //}
+            if ($.urlParam('table') != null) {
+                $('#help').attr('href', 'help/' + $.urlParam('table') + '.htm');
+                $('#help')
+                    .click(function () {
+                        popup($(this).attr('href'));
+                        return false;
+                    });
+            } else {
+
+                var url = $(location).attr('href');
+                var urls = new String(url);
+                var pName = urls.substring(urls.lastIndexOf('/') + 1, urls.indexOf('.aspx'));
+                $('#help').attr('href', 'help/' + pName + '.htm');
+                $('#help')
+                    .click(function () {
+                        popup('<%= ResolveClientUrl("~/")%>' + $(this).attr('href'));
+                        return false;
+                    });
+            }
+            $('#calculator')
+                .click(function () {
+                    $('#usermenu').hide();
+                    $('#options').hide();
+                    popup($(this).attr('href'));
+                    return false;
+                });
+            $('#contact')
+                .click(function () {
+                    $('#usermenu').hide();
+                    $('#options').hide();
+                    popup($(this).attr('href'));
+                    return false;
+                });
+            $('.MonetaryUnit')
+                .change(function () {
+                    var unitID = $(this).val();
+                    var _url =
+                            '<%= ResolveClientUrl("~/")%>set.aspx?op=setmonetaryunit&id=' + unitID + appendTime();
+                    $.ajax({
+                        url: _url,
+                        type: 'GET',
+                        success: function (html) {
+                            if (html == unitID)
+                                location.reload();
+                        },
+                        error: ajaxError
+                    });
+                })
+            $('.Program')
+                .change(function () {
+                    var programID = $(this).val();
+                    var _url = '<%= ResolveClientUrl("~/")%>set.aspx?op=setprogram&id=' + programID + appendTime();
+                    //alert(_url);
+                    $.ajax({
+                        url: _url,
+                        type: 'GET',
+                        success: function (html) {
+                            if (html == programID)
+                                location.reload();
+                        },
+                        error: ajaxError
+                    });
+                })
+            $('.DBs')
+                .change(function () {
+                    var db = $(this).val();
+                    var _url = '<%= ResolveClientUrl("~/")%>set.aspx?op=setdb&catalog=' +
+                        encodeURIComponent(db) +
+                        appendTime();
+                    //alert(_url);
+                    $.ajax({
+                        url: _url,
+                        type: 'GET',
+                        success: function (html) {
+                            document.getElementById('<%= checkUnupdatedDatabase.ClientID %>').click();
+                                //if (html == db)
+                                //    location.reload();
+                            },
+                            error: ajaxError
+                        });
+                })
+
+            _Context.baseUrl = '<%= ResolveClientUrl("~/")%>';
+            if (_options.viewController != interfaceEnum.TaxPayer) {
+                prepareSounds();
+                if (_options.viewController == interfaceEnum.Van) //Van
+                {
+                    setInterval(checkCartable, 30000);
+                }
+                checkCartable();
+                if ($('.masterheadbranchname').text() != '')
+                    getAllBranchCartable();
+                if (loanAccess) {
+                    $('#Loans').removeClass('hidden');
+                    // setInterval(checkLoans, 30000);
+                    checkLoans();
+                }
+                if (payCheckAccess) {
+                    $('#Checks').removeClass('hidden');
+                    // setInterval(checkChecks, 30000);
+                    checkChecks();
+                }
+                if (factorAccess) {
+                    $('#Factors').removeClass('hidden');
+                    // setInterval(checkStoredraft, 30000);
+                    checkStoredraft();
+                }
+                checkLetters();
+            }
+            if (_options.viewController == interfaceEnum.Van) //Van
+            {
+                setInterval(checkLetters, 30000);
+            }
+            else if (_options.viewController == interfaceEnum.Customs) //customs
+            {
+                $('.nocustoms').hide();
+            }
+            else if (_options.viewController == interfaceEnum.TaxPayer) //customs
+            {
+                $('.not_taxpayer').hide();
+            }
+            var programID = toInt($('.Program').val(), -1);
+            if (programID != -1)
+                $(".curprogram").text(Lang.Program + " : " + $('.Program').find('option:selected').text());
+
+            $('.logout')
+                .click(function () {
+                    $('.megamenu').hide();
+                    if (hasAccess(generalSubSystem, 'generalsettings', 'dbbacklogout'))
+                        doConfirm(function () {
+                            document.location.href = $('.logout').attr('href') + "&backup=true";
+                        },
+                            Lang.AskUpdateDB,
+                            function () { document.location.href = $('.logout').attr('href'); },
+                            true);
+                    else
+                        document.location.href = $('.logout').attr('href');
+                    return false;
+                });
+            $('.vacation')
+                .click(function () {
+                    $('.megamenu').hide();
+                    doConfirm(function () { document.location.href = $('.vacation').attr('href') },
+                        Lang.AskVacation,
+                        function () { },
+                        false);
+                    return false;
+                });
+
+            // When the grid is loaded, fix the bug in displaying the scrollbar
+            $(document)
+                .bind("grid:loaded",
+                    function (grid, other) {
+                        if (fixScrollbarBug) {
+                            fixScrollbarBug();
+                        }
+                    });
+
+            if (_Context.level <= 2) {
+                $('#numCartable').closest('li').hide();
+                $('#numLoans').closest('li').hide();
+            }
+            if (_Context.isStoreUser) {
+                $('#mainpage').attr('href', '<%= ResolveClientUrl("~/")%>StoreUserWelcome.aspx');
+                $('#optionsa, #cartable, #Loans, #govacation, .sidebar').hide();
+            }
+            if (_Context.autoSms) {
+                setInterval(
+                    function () {
+                        $.post(
+                            "<%= ResolveClientUrl("~/") %>SendSMSAuto.ashx",
+                            function (result) {
+
+                            }
+                        );
+                    },
+                    30000
+                );
+
+            }
+        });
+    </script>
+    <script>
+        (function () {
+            $('#cartableAllBranch').click(function () {
+                $('#BranchLinkModalClick').click();
+            })
+            _Context.priceDate = $("#<%=TodyDate.ClientID %>").val();
+            key.unbind('f2');
+            key("f2", function () {
+                $('.doShow').click();
+                return false; // Prevent default
+            });
+            key.unbind('ctrl+shift+l');
+            key('ctrl+shift+l', function () {
+                $('.logout').click();
+                return false; // Prevent default
+            });
+            var routes = <%= Router.Serialize() %>;
+            _.each(routes, function (route) {
+                Router.Add(route.RouteName, route.RouteUrl);
+            });
+            if ($(window).width() <= 1367)
+                if (!$('.sidebar').hasClass('collapsed'))
+                    $('.sidebar').addClass('collapsed');
+               // Let CSS flex handle layout; clear any inline width to avoid overflow / scrollbars
+               $('.main-content').attr('style', '');
+
+            setTimeout(function () {
+                if (document.title != '')
+                    document.title = document.title + ' / ' + _Context.userName.trim();
+                else
+                    document.title = _Context.userName.trim();
+            }, 1000);
+        })();
+    </script>
+<script type="text/javascript">
+    (function ($) {
+        $(document).ready(function () {
+            const sidebar = $('.sidebar');
+
+            // --- بخش 1: تنظیم حالت اولیه منوها (پیش‌فرض باز) ---
+            function initializeMenuState() {
+                // این تابع فقط در حالت سایدبار باز اجرا می‌شود
+                if (sidebar.hasClass('collapsed')) {
+                    return;
+                }
+
+                const isFirstVisit = localStorage.getItem('hasVisitedBefore') === null;
+
+                sidebar.find('.nav li').has('ul').each(function () {
+                    const $li = $(this);
+                    const subMenu = $li.children('ul');
+                    const menuId = $li.children('a').attr('href');
+
+                    let shouldBeOpen;
+
+                    if (isFirstVisit) {
+                        // در اولین بازدید، همه منوها باید باز باشند
+                        shouldBeOpen = true;
+                        localStorage.removeItem('menu-closed-' + menuId); // پاک کردن حالت‌های قدیمی احتمالی
+                    } else {
+                        // در بازدیدهای بعدی، به حافظه مراجعه کن
+                        shouldBeOpen = localStorage.getItem('menu-closed-' + menuId) !== 'true';
+                    }
+
+                    if (shouldBeOpen) {
+                        $li.addClass('open');
+                        subMenu.show();
+                    } else {
+                        $li.removeClass('open');
+                        subMenu.hide();
+                    }
+                });
+
+                // اگر اولین بازدید بود، آن را در حافظه ثبت کن
+                if (isFirstVisit) {
+                    localStorage.setItem('hasVisitedBefore', 'true');
+                }
+            }
+
+
+            // --- بخش 2: مدیریت رویدادهای کلیک (نسخه نهایی) ---
+            function bindMenuEvents() {
+                // برای حل قطعی مشکل تداخل، تمام رویدادهای کلیک قبلی روی این عناصر را پاک می‌کنیم
+                $('.sidebar .nav > li > a').off('click');
+                $('.sidebar-toggle').off('click');
+                $(document).off('click.sidebar-flyout');
+
+
+                // رویداد برای دکمه اصلی باز/بسته کردن سایدبار
+                $('.sidebar-toggle').on('click', function (e) {
+                    e.preventDefault();
+
+                    sidebar.find('.nav > li').removeClass('show-popup');
+
+                    sidebar.toggleClass('collapsed');
+                    document.cookie = "collapsed=" + sidebar.hasClass('collapsed') + ";path=/";
+
+                    if (!sidebar.hasClass('collapsed')) {
+                        initializeMenuState(); // باز تنظیم حالت منوها هنگام باز شدن سایدبار
+                    } else {
+                        sidebar.find('ul').removeAttr('style'); // پاک کردن استایل انیمیشن
+                    }
+                });
+
+                // رویداد برای آیتم‌های منو
+                $('.sidebar .nav > li > a').on('click', function (e) {
+                    const $this = $(this);
+                    const parentLi = $this.parent('li');
+                    const subMenu = $this.next('ul');
+
+                    if (subMenu.length === 0) return true; // اگر زیرمنو ندارد، بگذار لینک کار کند
+
+                    e.preventDefault();
+
+                    // --- منطق برای سایدبار باز (آکاردئون) ---
+                    if (!sidebar.hasClass('collapsed')) {
+                        const menuId = $this.attr('href');
+
+                        if (parentLi.hasClass('open')) {
+                            subMenu.slideUp(200, function () {
+                                parentLi.removeClass('open');
+                            });
+                            localStorage.setItem('menu-closed-' + menuId, 'true');
+                        } else {
+                            subMenu.slideDown(200, function () {
+                                parentLi.addClass('open');
+                            });
+                            localStorage.removeItem('menu-closed-' + menuId);
+                        }
+                    }
+                    // --- منطق برای سایدبار بسته (شناور) ---
+                    else {
+                        e.stopPropagation();
+                        if (!parentLi.hasClass('show-popup')) {
+                            $('.sidebar .nav > li.show-popup').removeClass('show-popup');
+                            parentLi.addClass('show-popup');
+                        } else {
+                            parentLi.removeClass('show-popup');
+                        }
+                    }
+
+                    return false; // برای جلوگیری از اجرای سایر رویدادها
+                });
+
+                // رویداد برای بستن منوی شناور با کلیک در جای دیگر
+                $(document).on('click.sidebar-flyout', function (e) {
+                    if (sidebar.hasClass('collapsed') && !$(e.target).closest('.sidebar').length) {
+                        $('.sidebar .nav > li.show-popup').removeClass('show-popup');
+                    }
+                });
+            }
+
+            // --- اجرای توابع ---
+            initializeMenuState();
+            bindMenuEvents();
+
+        });
+    })(jQuery); // استفاده از no-conflict wrapper برای جلوگیری از تداخل نسخه‌های مختلف jQuery
+</script>
+
+
+<style>
+    /* 1. اولویت‌بندی لایه‌ها */
+    .sidebar {
+        position: relative;
+        z-index: 1050; /* بالاتر از محتوا */
+    }
+    .main-content {
+        position: relative;
+        z-index: 1000; /* پایین‌تر از سایدبار */
+    }
+
+    /* 2. اجازه به نمایش محتوای بیرون زده از سایدبار */
+    .sidebar.collapsed,
+    .sidebar.collapsed .sidebar-inner {
+        overflow: visible !important;
+    }
+
+    /* 3. استایل زیرمنوی شناور (Flyout) */
+    .sidebar.collapsed .nav > li > ul {
+        display: none; /* در حالت عادی مخفی است */
+        position: absolute !important;
+        right: 100%; /* چسبیده به سمت راست سایدبار (برای RTL) */
+        top: 0;
+        width: 220px;
+        background-color: #34495e; /* یک رنگ پس‌زمینه مناسب */
+        border: 1px solid #46607a;
+        border-radius: 4px 0 0 4px;
+        box-shadow: -3px 3px 10px rgba(0, 0, 0, 0.3);
+        padding: 5px 0;
+        list-style: none;
+    }
+
+    /* 4. نمایش زیرمنوی شناور با اضافه شدن کلاس show-popup */
+    .sidebar.collapsed .nav > li.show-popup > ul {
+        display: block !important;
+    }
+    
+    /* 5. استایل لینک‌های داخل زیرمنوی شناور */
+    .sidebar.collapsed .nav > li > ul li a {
+        padding: 8px 15px !important;
+        color: #ecf0f1 !important;
+        display: block !important;
+        text-decoration: none !important;
+        white-space: normal; /* اجازه شکستن متن در چند خط */
+    }
+
+    .sidebar.collapsed .nav > li > ul li a:hover {
+        background-color: #4c6a8a !important;
+    }
+
+    /* 6. اطمینان از دیده شدن متن و آیکون در حالت شناور */
+    .sidebar.collapsed .nav > li.show-popup ul li a span,
+    .sidebar.collapsed .nav > li.show-popup ul li a i {
+        display: inline-block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+</style>
+<style>
+    /* --- استایل جدید برای منوی شناور (Flyout Menu) --- */
+
+    /* 1. موقعیت و ظاهر کلی منوی شناور */
+    .sidebar.collapsed .nav > li > ul {
+        /* موقعیت‌دهی */
+        position: absolute;
+        top: 0; /* هم‌سطح شدن با آیتم والد */
+        right: 55px; /* فاصله از لبه مرورگر (با فرض عرض 50px سایدبار + 5px فاصله) */
+        width: 220px;
+        z-index: 1051; /* اطمینان از قرار گرفتن روی همه عناصر */
+
+        /* ظاهر */
+        background-color: #2c3e50; /* یک رنگ تیره و شیک */
+        border-radius: 8px; /* گوشه‌های گرد */
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* سایه حرفه‌ای */
+        padding: 8px 0; /* فاصله داخلی عمودی */
+        
+        /* انیمیشن */
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.95);
+        transform-origin: top right; /* نقطه شروع انیمیشن از بالا-راست */
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    /* 2. حالت نمایش منوی شناور */
+    .sidebar.collapsed .nav > li.show-popup > ul {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+    }
+
+    /* 3. استایل آیتم‌های داخل منوی شناور */
+    .sidebar.collapsed .nav > li > ul li a {
+        color: #ecf0f1 !important; /* رنگ متن روشن */
+        padding: 12px 20px !important; /* افزایش فاصله داخلی برای خوانایی */
+        font-size: 14px;
+        white-space: normal;
+        transition: background-color 0.2s ease;
+    }
+
+    /* 4. استایل هاور (رفتن موس روی آیتم‌ها) */
+    .sidebar.collapsed .nav > li > ul li a:hover {
+        background-color: #34495e !important; /* کمی روشن‌تر شدن پس‌زمینه */
+        color: #fff !important;
+    }
+</style>
+
+<script type="text/javascript">
+    (function ($) {
+        $(function () {
+            const sidebar = $('.sidebar');
+            const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+            if (isMobile) {
+                // On mobile start collapsed and hide nested menus
+                sidebar.addClass('collapsed');
+                document.cookie = "collapsed=true;path=/";
+                $('.sidebar-toggle-image').removeClass('sprites-collapse').addClass('sprites-expand');
+                sidebar.find('.nav li').has('ul').each(function () {
+                    const $li = $(this);
+                    const subMenu = $li.children('ul');
+                    subMenu.hide();
+                    $li.removeClass('open');
+                });
+            } else {
+                // Desktop: keep sidebar and submenus open by default
+                sidebar.removeClass('collapsed');
+                document.cookie = "collapsed=false;path=/";
+                $('.sidebar-toggle-image').removeClass('sprites-expand').addClass('sprites-collapse');
+
+                sidebar.find('.nav li').has('ul').each(function () {
+                    const $li = $(this);
+                    const subMenu = $li.children('ul');
+                    const menuId = $li.children('a').attr('href');
+                    try { localStorage.removeItem('menu-closed-' + menuId); } catch (e) { }
+                    $li.addClass('open');
+                    subMenu.show();
+                });
+            }
+        });
+    })(jQuery);
+</script>
+</body>
+</html>

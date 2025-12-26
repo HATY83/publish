@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript" />
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript" />
+</head>
+<body>
+    <div id='bar'>
+        <div class="filter-container">
+            <div id='filter' class="btn btn-xs btn-warning">
+                <span>Lang.FFilter</span>
+                <span class="popup-options-icon-filters"></span>
+            </div>
+        </div>
+    </div>
+    <!-- filter starts here -->
+    <div id="filterDiv">
+        <div id='fValues'>
+            <label for="fTitle">Lang.Name</label><input type="text" id="fTitle" q='Title' /><br />
+            <label for="fTitle">Lang.Code</label><input type="text" id="fCode" q='Code' /><br />
+            <label for="fComments">Lang.Comments</label><input type="text" id="fComments" q='Comments' /><br />
+        </div>
+        <div id='fComb'>
+            <label>Lang.FCombination</label>
+            <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr' />
+            <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked' />
+        </div>
+        <div class="fButtons">
+            <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+        </div>
+    </div>
+    <!-- filter ends here -->
+    <table id="flexi" style="display: none;">
+    </table>
+    <script type="text/javascript">
+        //This function adds paramaters to the post of flexigrid. You can add a verification as well can 
+        //return false if you don't want flexigrid to submit			
+        function addFormData() {
+            // var dt = $('#sform').serializeArray();
+            // $("#flexi").flexOptions({ params: dt });
+            return true;
+        }
+        function doCommand(com, grid) {
+            generalCommand(com, grid);
+        }
+        function run() {
+            $('#ptitle').html("<a href='menu/insurance.aspx'>" + Lang.Insurance + "</a> :: " + _Context.title);
+            document.title = _Context.title;
+            var _url = 'service.asmx/GetList?table=' + _Context.table + '&qd=' + _Context.query + appendTime();
+            //alert(_url);
+            $("#flexi").flexigrid
+                (
+                {
+                    url: _url,
+                    dataType: 'xml',
+                    colModel:
+                    [
+                            { display: 'ID', name: 'ID', width: 10, sortable: false, align: 'left', hide: true },
+                            { display: Lang.Row, name: 'ZeilNummer', width: 20, sortable: false, align: 'left' },
+                            { display: Lang.Name, name: 'Title', width: 80, sortable: true, align: 'left' },
+                            { display: Lang.Code, name: 'Code', width: 80, sortable: true, align: 'left' },
+                            { display: Lang.InsuranceOrganization, name: 'InsuranceOrganizationName', width: 120, sortable: true, align: 'left' },
+                            { display: Lang.InsuranceType, name: 'InsuranceTypeName', width: 120, sortable: true, align: 'left' },
+                            { display: Lang.Enabled, name: 'Enabled', width: 40, sortable: false, align: 'left', process: showBool },
+                            { display: Lang.Edit, name: 'Edit', width: 40, sortable: false, align: 'left', process: editLink },
+                            { display: Lang.ColDel, name: 'Del', width: 40, sortable: false, align: 'left', process: delLink }
+                    ],
+                    buttons:
+                    [
+                        { name: Lang.ColDel, bclass: 'delete', onpress: doCommand },
+                        { name: Lang.GBNew, bclass: 'new', onpress: doCommand },
+                        { name: Lang.GBExcel, bclass: 'excel', onpress: doCommand },
+                        { separator: true }
+                    ],
+                    sortname: "Title",
+                    sortorder: "asc",
+                    usepager: true,
+                    //title: _Context.title,
+                    useRp: true,
+                    rp: gridRp,
+                    showTableToggleBtn: gridToggle,
+                    width: gridWidth,
+                    
+                    height: gridHeight, resizable: gridResizable,
+                    singleSelect: false
+                }
+                );
+        }
+       
+
+        function showcallback(v, m, f) {
+            return generalShowcallback(v, m, f, 'insuranceupdate', 'insuranceinsert', _Context.table);
+        }
+        function show(id) {
+            _Context.id = id;
+            var _url = 'get.aspx?op=GetHtml&table=' + _Context.table + '&qd=' + _Context.query + '&id=' + id + appendTime();
+            $.ajax({
+                url: _url,
+                type: 'GET',
+                success: function (html) {
+                    $.prompt(html, {
+                        submit: showcallback,
+                        buttons: getDefaultButtons(),
+                        focus: 1
+                    });
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('Status=' + xhr.status + ' StatusText=' + xhr.statusText + ' thrownError=' + thrownError);
+                }
+            });
+        }
+        $(function () {
+            checkAccess(['sales,insurance']);
+            $("#bar").prepend(breadcrumb({ title: Lang.Insurance, grandParent: { title: Lang.DrugStoreStoreDraft, url: 'list.aspx?table=StoreDraft&menu=accountinga&view=drugstorestoredrafts' }, parent: { title: Lang.PharmacyBasic, url: 'menu/drug.aspx' } }));
+            setClassSales();
+        });
+    </script>
+</body>
+</html>

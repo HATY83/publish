@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <script src="js/jalali-moment.browser.js" language="javascript" type="text/javascript"></script>
+    <div id='bar'>
+        <div class="filter-container">
+            <div id='filter' class="btn btn-xs btn-warning">
+                <span>Lang.FFilter</span>
+                <span class="popup-options-icon-filters"></span>
+            </div>
+        </div>
+        <span id="chprint" class="icon-16 icon-print"></span>
+    </div>
+
+    <!-- filter starts here -->
+    <div id="filterDiv">
+        <div id='fValues'>
+            <div class="store">
+                <label for="fWardName">Lang.Ward</label><input type="text" id="fWardName" q='WardName' /><br />
+                <label for="fWardPersonlName">Lang.WardsPersonnel</label><input type="text" id="fWardPersonlName" q='WardPersonlName' />
+            </div>
+            <label for="fBuyerName">Lang.Buyer</label><input type="text" id="fBuyerName" q='BuyerName' /><br />
+            <label for="fPatientName">Lang.PatientName</label><input type="text" id="fPatientName" q="PatientName" /><br />
+            <label for="fInsuranceTypeName">Lang.InsuranceType</label><input type="text" id="fInsuranceTypeName" name='InsuranceTypeName' w="InsuranceTypeName" /><br />
+            <label for="fNOSerial">Lang.RefuseNo</label><input type="text" id="fNOSerial" q='NOSerial' /><br />
+            <label for="fStoreDraftNoSerial">Lang.FactorNo</label><input type="text" id="fStoreDraftNoSerial" q='StoreDraftNoSerial' /><br />
+            <label for="fReturnDate_von">Lang.FromDate</label><input type="text" id="fReturnDate_von" name="fReturnDate_von" q='ReturnDate_von' class="dateSelect" /><br />
+            <label for="fReturnDate_bis">Lang.ToDate</label><input type="text" id="fReturnDate_bis" name="fReturnDate_bis" q='ReturnDate_bis' class="dateSelect" /><br />
+            <label for="fTime_von">Lang.FromTime</label><input type="text" id="fTime_von" q='Time_von_isTime' name="Time_von" /><br />
+            <label for="fTime_bis">Lang.ToTime</label><input type="text" id="fTime_bis" q='Time_bis_isTime' name="Time_bis" /><br />
+            <label for="fStoreName">Lang.Store</label><input type="text" id="fStoreName" q='StoreName' /><br />
+            <label for="fWorkFlow">Lang.Workflow</label>
+            <select id="fWorkFlow" name="fWorkFlow" q="WorkFlow">
+                <option value=""></option>
+                <option value="1">Lang.Confirmed</option>
+                <option value="0">Lang.NotVerified</option>
+            </select><br />
+            <label for="fTaskName">Lang.Status</label><input type="text" id="fTaskName" q='TaskName' /><br />
+        </div>
+        <div id='fComb'>
+            <label>Lang.FCombination</label>
+            <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr' />
+            <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked' />
+        </div>
+        <div class="fButtons">
+            <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+        </div>
+    </div>
+    <!-- filter ends here -->
+    <table id="flexi" style="display: none;">
+    </table>
+</body>
+</html>

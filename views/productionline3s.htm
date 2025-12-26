@@ -1,0 +1,113 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div id='bar'>
+        <div class="filter-container">
+            <div id='filter' class="btn btn-xs btn-warning">
+                <span>Lang.FFilter</span>
+                <span class="popup-options-icon-filters"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- filter starts here -->
+    <div id="filterDiv">
+        <div id='fValues'>
+            <label for="fProductDate_von">Lang.FromDate</label><input type="text" id="fProductDate_von" name="fProductDate_von" q='ProductDate_von' class="dateSelect" /><br />
+            <label for="fProductDate_bis">Lang.ToDate</label><input type="text" id="fProductDate_bis" name="fProductDate_bis" q='ProductDate_bis' class="dateSelect" /><br />
+            <label for="fNumberOfBarrelsEmptied_von">Lang.NumberOfBarrels Lang.From</label><input type="text" id="fNumberOfBarrelsEmptied_von" q='NumberOfBarrelsEmptied_von' /><br />
+            <label for="fNumberOfBarrelsEmptied_bis">Lang.NumberOfBarrels Lang.To</label><input type="text" id="fNumberOfBarrelsEmptied_bis" q='NumberOfBarrelsEmptied_bis' /><br />
+            <label for="fPersonHour_von">Lang.PersonHour Lang.From</label><input type="text" id="fPersonHour_von" q='PersonHour_von' /><br />
+            <label for="fPersonHour_bis">Lang.PersonHour Lang.To</label><input type="text" id="fPersonHour_bis" q='PersonHour_bis' /><br />
+            <label for="fNumberOfFinalCans_von">Lang.NumberOfFinalCans Lang.From</label><input type="text" id="fNumberOfFinalCans_von" q='NumberOfFinalCans_von' /><br />
+            <label for="fNumberOfFinalCans_bis">Lang.NumberOfFinalCans Lang.To</label><input type="text" id="fNumberOfFinalCans_bis" q='NumberOfFinalCans_bis' /><br />
+            <label for="fUnitName">Lang.Units</label><input type="text" id="fUnitName" q='UnitName' /><br />
+            <br />
+        </div>
+        <div id='fComb'>
+            <label>Lang.FCombination</label>
+            <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr' />
+            <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked' />
+        </div>
+        <div class="fButtons">
+            <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+        </div>
+    </div>
+    <!-- filter ends here -->
+    <table id="flexi" style="display: none;"></table>
+    <script type="text/javascript">
+        document.title = Lang.ProductionLine3;
+        dateSelect('.dateSelect');
+        function doCommand(com, grid) {
+            generalCommand(com, grid);
+        }
+
+        function run() {
+            var _url = 'service.asmx/GetList?table=ProductionLine3&qd=productionline3' + appendTime();
+            $("#flexi").flexigrid
+                (
+                {
+                    url: _url,
+                    dataType: 'xml',
+                    colModel:
+                    [
+                        { display: 'ID', name: 'ID', width: 10, sortable: false, align: 'left', hide: true },
+                        { display: Lang.Row, name: 'ZeilNummer', sortable: false, css_class: 'row-cell'},
+                        { display: Lang.Date, name: 'ProductDate', sortable: false, css_class: 'date-cell' },
+                        { display: Lang.NumberOfBarrelsEmptied, name: 'NumberOfBarrelsEmptied', sortable: true, css_class: 'align-center' },
+                        { display: Lang.WeightOfEmptiedPaste, name: 'WeightOfEmptiedPaste', sortable: true, css_class: 'width-120 align-center' },
+                        { display: Lang.NumberOfWasteCans, name: 'NumberOfWasteCans', sortable: true, css_class: 'width-120 align-center' },
+                        { display: Lang.WasteWeight, name: 'WasteWeight', sortable: false, css_class: 'width-120 align-center' },
+                        { display: Lang.PersonHour, name: 'PersonHour', sortable: false, css_class: 'width-120 align-center' },
+                        { display: Lang.NumberOfFinalCans, name: 'NumberOfFinalCans', sortable: true, css_class: 'width-120 align-center' },
+                        { display: Lang.Units, name: 'UnitName', sortable: true, css_class: 'width-120 align-center' },
+                        { display: Lang.Edit, name: 'Edit', sortable: false, process: editLink, hide: hideColumn("stores", "productionline3", "edit"), css_class: 'action-cell' }
+                    ],
+                    buttons:
+                    [
+                       { name: Lang.GBNew, bclass: 'new', onpress: doCommand, onaccess: hasAccess("stores", "productionline3", "new") },
+                       { name: Lang.ColDel, bclass: 'delete', onpress: doCommand, onaccess: hasAccess("stores", "productionline3", "delete") },
+                       { name: Lang.GBExcel, bclass: 'excel', onpress: doCommand, onaccess: hasAccess("stores", "productionline3", "excel") }
+                    ],
+                    searchitems: null,
+                    sortname: "ProductDate",
+                    sortorder: "desc",
+                    usepager: true,
+                    useRp: true,
+                    rp: gridRp,
+                    showTableToggleBtn: gridToggle,
+                    width: gridWidth,
+
+                    height: gridHeight, resizable: gridResizable,
+                    singleSelect: true,
+                    onDoubleClick: function (row, grid, options) {
+                        var id = row.id.substring(3);
+                        show(id);
+                    }
+                });
+        }
+        function showcallback(v, m, f) {
+            if (v == 'OK' || v == 'OKPrint')
+                if (!checkProgramStatus())
+                    return false;
+            return newShowcallback(v, m, f, 'productionline3update', 'productionline3insert', _Context.table, null, show);
+        }
+        function show(id, celDiv, successCallback) {
+            _Context.id = id;
+            var _url = 'get.aspx?op=GetHtml&table=' + _Context.table + '&qd=' + _Context.query + '&id=' + id + appendTime();
+            showPopup(_url, showcallback, getDefaultButtons(true, 'stores', "productionline3"), null, successCallback);
+        }
+        $(function () {
+            checkAccess(['stores,productionline3']);
+            setClassStore();
+            $("#bar").prepend(breadcrumb({ pageInfo: { pageTitle: Lang.ProductionLine3, parentTitle: Lang.Store, parentUrl: 'menu/store.aspx' } }));
+        });
+    </script>
+</body>
+</html>

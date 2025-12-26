@@ -1,0 +1,82 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.Tuition</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Parent" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Person</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="PersonnelName" name="PersonnelName" value="@PersonnelName" class="form-control input-sm" />
+                            <input id="PersonnelID" type="hidden" name="PersonnelID" value="@PersonnelID" />
+                            <input id="LoanID" type="hidden" name="LoanID" value="@LoanID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="InstallmentPayDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Date</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="InstallmentPayDate" name="InstallmentPayDate" value="@InstallmentPayDate" class="form-control input-sm dateSelect" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Amount" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.AmountPrice</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Amount" name="Amount" value="@Amount" class="form-control input-sm monetary validate[custom[integer], [required]]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Discount" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Discount</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Discount" name="Discount" value="@Discount" class="form-control input-sm monetary validate[custom[integer]]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="DesiredDocNo" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DesiredDocNo</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DesiredDocNo" name="DesiredDocNo" value="@DesiredDocNo" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Comments</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <textarea id="Comments" name="Comments" rows="3" class="form-control">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row align-center margin-10">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 form-group-container align-center">
+                    <div class="btn-group">
+                        <button class="btn btn-info disabled blackColor">Lang.TotalPrice <span id="Total" class="badge blackColor">0</span></button>
+                        <button class="btn btn-info disabled blackColor">Lang.OtherDiscount <span id="OtherDiscount" class="badge blackColor">0</span></button>
+                        <button class="btn btn-info disabled blackColor">Lang.TotalPriceAfterDiscount <span id="LoanAmountAfterDiscount" class="badge blackColor">0</span></button>
+                        <button class="btn btn-info disabled blackColor">Lang.Paid <span id="Paid" class="badge blackColor">0</span></button>
+                        <button class="btn btn-info disabled blackColor">Lang.PayDiscount <span id="PayDiscount" class="badge blackColor">0</span></button>
+                        <button class="btn btn-info disabled blackColor">Lang.Remain <span id="Remain" class="badge blackColor">0</span></button>
+                        <!--<button class="btn btn-info blackColor" >Lang.MoreInfo</button>-->
+                        <a href="#" target="_blank" class="btn btn-info" style="padding-bottom: 2px !important;" id="TuitionMoreInfo" role="button">Lang.MoreInfo</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class='popupTitle' id="Title">Lang.Targeting</div>
+    <form id="subDetailForm">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 form-group-container">
+                    <div class="form-group">
+                        <label for="VisitorName" class="left-aligned-label col-xs-12 col-sm-2">Lang.Title</label>
+                        <div class="col-xs-12 col-sm-8 col-lg-10 form-col-without-padding">
+                            <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+                            <input type="text" id="Title" name="Title" value="@Title" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-6 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label col-xs-12 col-sm-4">Lang.Comments</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <textarea id="Comments" name="Comments" class="form-control" rows="1">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                  
+                    <ul class="tabs">
+                        <li><a href="#tabGroup" id="tGroup">Lang.Groups</a></li>
+                        <li><a href="#tabVisitors" id="tVisitors">Lang.Visitor</a></li>
+                    </ul>
+                    <div id="tabGroup" class="tab_content">
+                        <div class="yscroll compact detail" style="max-height: 280px;">
+                            <!--<div class="dummyth"><div></div></div>-->
+                            <table id="tableGroup" class="full-width awesome-table table-with-border zebra">
+                                <tr class="th tableFixHead">
+                                    <td class="row-cell">Lang.Row</td>
+                                    <td>Lang.ServiceGroup</td>
+                                    <td>Lang.CurrencyTargetAmount</td>
+                                    <td>Lang.VolumetricTargetAmount</td>
+                                    <td class="width-40 align-center">
+                                        <img src="img/add.gif" class="addGroup" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block add">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div id="tabVisitors" class="tab_content">
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id="tableVisitors" class="full-width table-with-border awesome-table zebra">
+                                <tr class="th tableFixHead">
+                                    <td class="width-40 align-center">Lang.Row</td>
+                                    <td>Lang.Visitor</td>
+                                    <td>Lang.TargetingDisplay</td>
+                                    <td class="width-40 align-center">
+                                        <img src="img/add.gif" class="addVisitor" />
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                                <a class="btn btn-primary btn-xs btn-block addPartner">
+                                    <span>Lang.AddNewRow</span>
+                                    <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--<div class="row margin-10-top">
+                <div class="col-xs-12">
+                    <div class="yscroll compact" style="max-height: 450px;">
+                        <table id="tableGroup" class="table-with-border awesome-table zebra">
+                            <tr class='th'>
+                                <td class="row-cell">Lang.Row</td>
+                                <td>Lang.ServiceGroup</td>
+                                <td>Lang.CurrencyTargetAmount</td>
+                                <td>Lang.VolumetricTargetAmount</td>
+                                <td class="width-40 align-center">
+                                    <img src="img/add.gif" class="addGroup" />
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                    <a class="btn btn-primary btn-xs btn-block addGroup">
+                        <span>Lang.AddNewRow</span>
+                        <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>-->
+        </div>
+    </form>
+</body>
+</html>

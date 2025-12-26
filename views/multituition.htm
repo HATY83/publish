@@ -1,0 +1,116 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.Tuition</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Title</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input id="LoanType" type="hidden" name="LoanType" value="@LoanType" />
+                            <input id="FinanceYearID" type="hidden" name="FinanceYearID" value="@FinanceYearID" />
+                            <input type="text" id="Title" name="Title" value="@Title" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Parent" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PersonnelGroup</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="PersonnelGroupName" name="PersonnelGroupName" value="@PersonnelGroupName" class="form-control input-sm" />
+                            <input id="PersonnelGroupID" type="hidden" name="PersonnelGroupID" value="@PersonnelGroupID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="LoanDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Date</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="LoanDate" name="LoanDate" value="@LoanDate" class="form-control input-sm dateSelect" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Amounts" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TuitionAmount</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Amounts" name="Amounts" value="@Amounts" class="form-control input-sm monetary validate[custom[integer], [required]]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="DeadlineInstallment" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Deadline</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DeadlineInstallment" name="DeadlineInstallment" value="15" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="DateOfFirstInstallment" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DateOfFirstInstallment</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DateOfFirstInstallment" name="DateOfFirstInstallment" value="@DateOfFirstInstallment" class="form-control input-sm dateSelect" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="InstallmentNum" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InstallmentNum</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="InstallmentNum" name="InstallmentNum" value="@InstallmentNum" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="DesiredDocNo" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DesiredDocNo</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DesiredDocNo" name="DesiredDocNo" value="@DesiredDocNo" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Comments</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <textarea id="Comments" name="Comments" rows="3" class="form-control">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <ul class="tabs">
+                        <li><a href="#tabInstallment" id="tInstallment">Lang.Installments</a></li>
+                    </ul>
+                    <div id="tabInstallment" class="yscroll compact max-height-280">
+                        <table id="tableInstallment" class="full-width awesome-table table-with-border zebra">
+                            <tr class="th">
+                                <td class="row-cell">
+                                    Lang.Row
+                                </td>
+                                <td class="width-110 align-center">
+                                    Lang.FromDate
+                                </td>
+                                <td class="width-150 align-center">
+                                    Lang.ToDate
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</body>
+</html>

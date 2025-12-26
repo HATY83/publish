@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div id='bar'>
+        <div class="filter-container">
+            <div id='filter' class="btn btn-xs btn-warning">
+                <span>Lang.FFilter</span>
+                <span class="popup-options-icon-filters"></span>
+            </div>
+        </div>
+    </div>
+    <!-- filter starts here -->
+    <div id="filterDiv">
+        <div id='fValues'>
+            <label for="fType">Lang.Type</label><select id="fType" q="Type">
+                <option value=""></option>
+                <option value="6">Lang.StoreDraft</option>
+                <option value="2">Lang.Purchase</option>
+                <option value="4">Lang.WFTReturn</option>
+                <option value="5">Lang.WFTRefuse</option>
+                <option value="1">Lang.WFTRequest</option>
+                <option value="3">Lang.PurchaseRequest</option>
+                <option value="7">Lang.BuildOrder</option>
+                <option value="8">Lang.DocumentAccounting</option>
+                <option value="9">Lang.Basket</option>
+                <option value="0">Lang.WFTTransfer</option>
+            </select><br />
+            <label for="fNOSerial">Lang.No</label><input type="text" id="fNOSerial" q='NOSerial' /><br />
+            <label for="fDate_von">Lang.RegisterDateFrom</label><input type="text" id="fDate_von" name="fDate_von" q='Date_von_isDate' class="dateSelect" /><br />
+            <label for="fDate_bis">Lang.RegisterDateTo</label><input type="text" id="fDate_bis" name="fDate_bis" q='Date_bis_isDate' class="dateSelect" /><br />
+            <label for="fSellerNOSerial">Lang.SellerNOSerial</label><input type="text" id="fSellerNOSerial" q='SellerNOSerial' /><br />
+            <label for="fEntryDate_von">Lang.BillDateFrom</label><input type="text" id="fEntryDate_von" name="fEntryDate_von" q='EntryDate_von_isDate' class="dateSelect" /><br />
+            <label for="fEntryDate_bis">Lang.BillDateTo</label><input type="text" id="fEntryDate_bis" name="fEntryDate_bis" q='EntryDate_bis_isDate' class="dateSelect" /><br />
+
+            <label for="fPreTitle">Lang.PreTask</label><input type="text" id="fPreTitle" q='PreTitle' /><br />
+            <label for="fTitle">Lang.Task</label><input type="text" id="fTitle" q='Title' /><br />
+        </div>
+        <div id='fComb'>
+            <label>Lang.FCombination</label>
+            <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr' />
+            <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked' />
+        </div>
+        <div class="fButtons">
+            <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+        </div>
+    </div>
+    <!-- filter ends here -->
+    <table id="flexi" style="display: none;">
+    </table>
+</body>
+</html>

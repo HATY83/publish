@@ -1,0 +1,10 @@
+EnableSync=false
+Server=.
+Database=goldui
+uid=golddemo
+pwd=33248888
+OnlineServer=ftp://test.com
+OnlineDatabase=test
+Onlineuid=test
+Onlinepwd=test
+WindowsAuthenticationMode=false

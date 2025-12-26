@@ -1,0 +1,188 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="col-lg-11 col-md-8">
+                <input type="hidden" id="msg" name="msg" value="@msg" />
+                <div id='bar'>
+                    <div class="text-filter-container">
+                        <a id="BuyPriceUpdate" class="btn btn-xs btn-primary btn-block">
+                            Lang.BuyPriceUpdate
+                        </a>
+                    </div>
+                    <div class="text-filter-container">
+                        <input class="input-sm" id="PayCode" placeholder="Lang.PayCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- filter starts here -->
+        <div class="col-lg-1 col-md-4">
+            <div class="filter-container">
+                <div id='filter' class="btn btn-xs btn-warning">
+                    <span>Lang.FFilter</span>
+                    <span class="popup-options-icon-filters"></span>
+                </div>
+            </div>
+            <div id="filterDiv">
+                <div id='fValues'>
+                    <label for="fComments">Lang.Comments</label>&nbsp<input type="text" id="fComments" q='Comments' /><br />
+                    <label for="fStoreName">Lang.Store</label><input type="text" id="fStoreName" q='StoreName' /><br />
+                    <label for="fBuyerName">Lang.Buyer</label><input type="text" id="fBuyerName" q='BuyerName' /><br />
+                    <label for="fPatientName">Lang.PatientName</label><input type="text" id="fPatientName" q='NewPatientName' /><br />
+                    <label for="fDoctorName">Lang.DoctorName</label><input type="text" id="fDoctorName" q='NewDoctorName' /><br />
+                    <label for="fInsuranceTypeName">Lang.InsuranceType</label><input type="text" id="fInsuranceTypeName" q='InsuranceTypeName' /><br />
+                    <input type="hidden" id="FServiceTypeID" name="FServiceTypeID" />
+                    <label for="fNOSerial">Lang.FactorNo</label><input type="text" id="fNOSerial" q='NOSerial' /><br />
+                    <label for="fFactorDate_von">Lang.FromDate</label><input type="text" id="fFactorDate_von" name="fFactorDate_von" q='FactorDate_von' class="dateSelect" /><br />
+                    <label for="fFactorDate_bis">Lang.ToDate</label><input type="text" id="fFactorDate_bis" name="fFactorDate_bis" q='FactorDate_bis' class="dateSelect" /><br />
+                    <label for="fTime_von">Lang.FromTime</label><input type="text" id="fTime_von" q='Time_von_isTime' name="Time_von" /><br />
+                    <label for="fTime_bis">Lang.ToTime</label><input type="text" id="fTime_bis" q='Time_bis_isTime' name="Time_bis" /><br />
+                    <label for="fFinalPriceWithTechnicalRight_von">Lang.TotalPrice Lang.From</label><input type="text" id="fFinalPriceWithTechnicalRight_von" q='FinalPriceWithTechnicalRight_von' /><br />
+                    <label for="fFinalPriceWithTechnicalRight_bis">Lang.TotalPrice Lang.To</label><input type="text" id="fFinalPriceWithTechnicalRight_bis" q='FinalPriceWithTechnicalRight_bis' /><br />
+                    <label for="fStoreServiceName">Lang.Service</label><input type="text" id="fStoreServiceName" w="StoreServiceName" /><br />
+                    <label for="fBarCode">Lang.Barcode</label><input type="text" class="searchbarcode" id="fBarCode" w="BarCode" /><br />
+                    <label for="fWorkFlow">Lang.Workflow</label>
+                    <select id="fWorkFlow" name="fWorkFlow" q="WorkFlow">
+                        <option value=""></option>
+                        <option value="1">Lang.Confirmed</option>
+                        <option value="0">Lang.NotVerified</option>
+                    </select><br />
+                    <label for="fTaskName">Lang.Status</label><input type="text" id="fTaskName" q='TaskName' /><br />
+                    <label for="fPayMethod">Lang.PayMethod</label>
+                    <select id="fPayMethod" name="fPayMethod" q="PayMethod">
+                        <option value=""></option>
+                        <option value="0">Lang.PayMethodShopCash</option>
+                        <option value="1">Lang.Check</option>
+                        <option value="2">Lang.PayMethodOwe</option>
+                        <option value="3">Lang.PayMethodComplex</option>
+                        <option value="4">Lang.PayMethodBank</option>
+                    </select>
+                    <br />
+                    <label for="fPreScriptionWebServiceType">Lang.PreScriptionWebServiceType</label>
+                    <select id="fPreScriptionWebServiceType" name="fPreScriptionWebServiceType" q="PreScriptionWebServiceType">
+                        <option value=""></option>
+                        <option value="1">Lang.taminejtemaeiInsurance</option>
+                        <option value="2">Lang.salamatInsurance</option>
+                    </select>
+                    <br />
+                    <label for="fUserName">Lang.User</label><input type="text" id="fUserName" q='UserName' /><br />
+                </div>
+                <div id='fComb'>
+                    <label>Lang.FCombination</label>
+                    <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr' />
+                    <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked' />
+                </div>
+                <div class="fButtons">
+                    <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-info btn-lg hidden" id="ModalClick" data-toggle="modal" data-target="#myModal">Open Large Modal</button>
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Lang.PreScriptionsList</h4>
+                </div>
+                <div class="modal-body" id="PScriptionLink">
+                    <ul class="list-group">
+                        <li class="list-group-item list-group-item-success">First item</li>
+                        <li class="list-group-item list-group-item-info">Second item</li>
+                        <li class="list-group-item list-group-item-warning">Third item</li>
+                        <li class="list-group-item list-group-item-danger">Fourth item</li>
+                    </ul>
+                </div>
+                <button type="button" class="btn btn-default hidden" id="ModalClose" data-dismiss="modal">Lang.Close</button>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-info btn-lg hidden" id="IrcModalClick" data-toggle="modal" data-target="#IrcModal">Open Large Modal</button>
+    <div class="modal fade" id="IrcModal" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="loader-gif position-relative">
+                    <img src="img/spinner.gif" />
+                </div>
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title" id="IrcModalTitle">IRC_List</h4>
+                </div>
+                <div class="modal-body max-height-500 scroll-x" id="IrcLinks">
+                    <ul class="list-group">
+                        <li class="list-group-item list-group-item-success">First item</li>
+                        <li class="list-group-item list-group-item-info">Second item</li>
+                        <li class="list-group-item list-group-item-warning">Third item</li>
+                        <li class="list-group-item list-group-item-danger">Fourth item</li>
+                    </ul>
+                </div>
+                <button type="button" class="btn btn-default hidden" id="IrcModalClose" data-dismiss="modal">Lang.Close</button>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-info btn-lg hidden" id="TowStepModalClick" data-toggle="modal" data-target="#TowStepModal">Open Large Modal</button>
+    <div class="modal fade" id="TowStepModal" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <button type="button" class="close towstepmodalclose" data-dismiss="modal">&times;</button>
+                <br />
+                <div class="width-60-percent horizontal-center" id="TowStepModalContent"></div>
+                <button type="button" class="btn btn-default hidden" id="TowStepModalClose" data-dismiss="modal">Lang.Close</button>
+                <br />
+            </div>
+        </div>
+    </div>
+
+    <br />
+    <div class="row">
+        <div class="col-lg-3 col-md-3" id="NationalCode_Tamin_Div">
+            <div class="input-group">
+                <input class="form-control input-sm" id="NationalCode_Tamin" placeholder="Lang.NationalCode_Tamin" value="" />
+                <div class="input-group-btn">
+                    <input type="button" id="PrescriptionFetch_Tamin" class="btn btn-grey input-sm" value="Lang.PrescriptionFetch" />
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3 hidden">
+            <div class="input-group">
+                <input class="form-control input-sm" id="NationalCode_Salamat" placeholder="Lang.NationalCode_Salamat" value="" />
+                <div class="input-group-btn">
+                    <input type="button" id="PrescriptionFetch_Salamat" class="btn btn-grey input-sm" value="Lang.PrescriptionFetch" />
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3" id="NationalCode_Salamat_New_Div">
+            <div class="input-group">
+                <!--_ Lang.GBNew2-->
+                <input class="form-control input-sm" id="NationalCode_Salamat_New" placeholder="Lang.NationalCode_Salamat" value="" />
+                <div class="input-group-btn">
+                    <input type="button" id="PrescriptionFetch_Salamat_New" class="btn btn-grey input-sm" value="Lang.PrescriptionFetch" />
+                    <button id="Salamat_Token_Refresh" class="btn btn-info input-sm" type="button" title="Lang.TokenRefresh">
+                        <i class="glyphicon glyphicon-refresh"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-3">
+            &nbsp;
+            <label for="WithoutDocument">Lang.OnlyWithoutDocuments</label>
+            <input type="checkbox" id="WithoutDocument"/>
+        </div>
+    </div>
+    <br />
+    <!-- filter ends here -->
+    <table id="flexi" style="display: none;"></table>
+</body>
+</html>

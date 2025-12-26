@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle"></div>
+    <div id="servicetaxs" class="container">
+        <div class="row">
+            <form id="detailForm">
+                <div id="searchDiv">
+                    <div id='sValues'>
+                        <div class="form-group">
+                            <label for="fTitle" class="left-aligned-label control-label col-xs-12 col-sm-3 col-md-2 col-lg-1">Lang.Title</label>
+                            <div class="col-xs-12 col-sm-7 col-md-6 col-lg-4">
+                                <input type="text" id="fTitle" q='Title' class="form-control input-sm" placeholder="Lang.TypeServiceNameAndPressEnter" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+        <div class="row margin-10-top">
+            <table id="flexiTaxService" style="display: none"></table>
+        </div>
+        <!--<input type="hidden" id="TaxTitle" name="TaxTitle" />
+        <input type="hidden" id="TaxCode" name="TaxCode" />
+        <input type="hidden" id="TaxVat" name="TaxVat" />-->
+        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+            <div class="form-group">
+                <label for="TaxTitle" class="left-aligned-label col-xs-12 col-sm-4">Lang.Title</label>
+                <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                    <input type="text" id="TaxTitle" name="TaxTitle" class="form-control input-sm" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+            <div class="form-group">
+                <label for="TaxCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.ID</label>
+                <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                    <div class="input-group input-group-sm">
+                        <input type="text" id="TaxCode" name="TaxCode" class="form-control input-sm" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+            <div class="form-group">
+                <label for="UnitName" class="left-aligned-label col-xs-12 col-sm-4">Lang.TaxPercent</label>
+                <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                    <input type="text" id="TaxVat" name="TaxVat" class="form-control input-sm" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        var _url = 'service.asmx/GetServiceTaxList';
+        $("#flexiTaxService").flexigrid
+            (
+                {
+                    url: _url,
+                    dataType: 'xml',
+                    colModel:
+                        [
+                            { display: Lang.Row, name: 'ZeilNummer', sortable: false, css_class: 'row-cell' },
+                            { display: Lang.Title, name: 'Title', sortable: true, css_class: 'max-width-300' },
+                            { display: Lang.Code, name: 'TaxID', sortable: true, css_class: 'width-100' },
+                            { display: Lang.TaxPercent, name: 'Vat', sortable: true, css_class: 'width-50' },
+                        ],
+                    searchitems: null,
+                    sortname: "Title",
+                    sortorder: "asc",
+                    usepager: true,
+                    useRp: true,
+                    rp: gridRp,
+                    showTableToggleBtn: _options.gridToggle,
+                    width: _options.gridWidth,
+                    height: 500,
+                    singleSelect: true,
+                    onSuccess: function (grid) {
+                    },
+                    onSelect: function (row) {
+                        // Do something when a row is selected
+                        $("#TaxTitle").val(row.children[1].innerText);
+                        $("#TaxCode").val(row.children[2].innerText);
+                        $("#TaxVat").val(row.children[3].innerText);
+                    }
+                }
+            );
+        /*---search in servicetax-----*/
+        $(function () {
+            $("#searchDiv input").keydown(function (e) {
+                // ex: [{ name: 'Title', value: 'ن' }, { name: 'comb', value: 'and'}]
+                if (e.keyCode == 13) {
+                    var fParams = [];
+                    var vonVal = "";
+                    var bisVal = "";
+                    var bisId = "";
+                    $(':input', '#sValues').each(function () {
+                        // key1 ---> for search a single item in von-bis
+                        var fValue = "";
+                        if ($(this).attr('q')) {
+                            if ($(this).attr('q').search('_von') > 0) {
+                                vonVal = $(this).val();
+                                bisId = ($(this).attr('id')).replace('von', 'bis').replace('Von', 'Bis');
+                            }
+                            if ($(this).attr('q').search('_bis') > 0 && $(this).attr('id') == bisId) {
+                                bisVal = $(this).val();
+                                if (!bisVal && vonVal) {
+                                    fValue = vonVal;
+                                }
+                            }
+                        }
+                        if (!fValue) {
+                            fValue = $(this).val();
+                        }
+                        // end key1
+                        // 'q' is for fields, 'w' is more Where (w in queries.xml)
+                        var fName = '_q_' + $(this).attr('q');
+                        if ($(this).attr('w'))
+                            fName = $(this).attr('w');
+                        if ($(this).is(':radio')) {
+                            if (!$(this).is(':checked')) {
+                                fValue = '';
+                            }
+                        }
+                        if (fValue && fValue.length > 0 && fValue != -1)
+                            fParams[fParams.length] = { name: fName, value: fValue };
+                    });
+                    //alert($('input:checked', '#fComb').val());
+                    if (fParams.length > 0) {
+                        $('#flexiTaxService').html(Lang.FFilter + ' (' + fParams.length + ')');
+                        fParams[fParams.length] = { name: 'comb', value: $('input:checked', '#fComb').val() };
+                        $(".popup-options-icon-filters").addClass('filterchecked');
+                    }
+                    else {
+                        $('#flexiTaxService').html(Lang.FFilter);
+                        $(".popup-options-icon-filters").removeClass('filterchecked');
+                    }
+                    //alert(fParams);
+                    $("#flexiTaxService").flexOptions({ params: fParams });
+                    preventFilterHide = true;
+                    $("servicetaxs .flexigrid .pFirst").click();
+                    preventFilterHide = false;
+                    $("#flexiTaxService").flexReload();
+                    $("#fDescriptionOfID").focus();
+                    if (_Context.filterPostBack)
+                        _Context.filterPostBack();
+                    return false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

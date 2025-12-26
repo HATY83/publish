@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <script src="../js/jquery-1.12.4.min.js"></script>
+    <script src="../js/jquery.signalR-2.2.2.min.js"></script>
+    <script src="http://192.168.2.1:8089/signalr/hubs"></script>
+    <title>WebBased PCPOS</title>
+    <style>
+        body {
+            text-align: center;
+            direction: rtl;
+        }
+    </style>
+</head>
+<body id="TopPosBudy">
+
+    <div id="showresult" style="color: red;">لطفا صبر کنید</div>
+    <div id="sedButton"><button id="btn_pos" disabled> ارسال مبلغ به کارتخوان </button></div>
+    <div>شماره ترمینال: <span id="PCPOS_TerminalId"></span></div>
+    <div>کد پاسخ یا خطا: <span id="PCPOS_ResponseCode"></span></div>
+    <div>شماره سریال تراکنش: <span id="PCPOS_SerialId"></span></div>
+    <div>شماره مرجع تراکنش: <span id="PCPOS_RRN"></span></div>
+    <div>توضیحات کد پاسخ: <span id="PCPOS_ResponseDescription"></span></div>
+    <div>زمان تراکنش: <span id="PCPOS_TxnDate"></span></div>
+    <div>شماره کارت: <span id="PCPOS_CardNumberMask"></span></div><br>
+    <!--<div><a target="_blank" href="http://abdollahkaviani.ir">لینک به سایت</a></div>-->
+
+    <script type="text/javascript">
+
+        var serverMessage = '';
+        var serverIP = 'http://192.168.2.1:8089';		//آدرس سرور پوز
+        var terminal_ID = '21367894';						//شماره ترمینال
+        var posIP = '192.168.2.50';					//آدرس آی‌پی کارتخوان
+
+   
+        if (typeof $.cookie('PosTerminalId') !== 'undefined' && typeof $.cookie('PosIp') !== 'undefined') {
+            terminal_ID = getCookie("PosTerminalId");
+            posIP = getCookie("PosIp");
+        }
+        var delayInMilliseconds = 1000;							//زمان تاخیر
+        var posAmount = 0;
+        $(function () {
+
+            document.getElementById("TopPosBudy").removeEventListener('keyup', doc_keyUp);
+            document.getElementById("TopPosBudy").addEventListener('keyup', doc_keyUp);
+            function doc_keyUp(e) {
+                var key = e.key;
+                if (key == "+") {
+                    var plusElm = window.opener.document.getElementById("PlusKeyUp");
+                    $(plusElm).click();
+                }
+                //$('.printlog').first().parent().click();
+            };
+
+            $('#sedButton').hide();
+            if (window.opener != null && !window.opener.closed) {
+                var totalElm = window.opener.document.getElementById("Total");
+                var payMethodElm = window.opener.document.getElementById("PayMethod");
+                var bankPriceElm = window.opener.document.getElementById("BankPrice");
+                var payMethod = $(payMethodElm).val();
+                var totalOtherStoreDraftsElm = window.opener.document.getElementById("TotalOtherStoreDrafts");
+                var workflowStatusElm = window.opener.document.getElementById("WorkflowStatus");
+                var notConfirmedReturnAmountElm = window.opener.document.getElementById("NotConfirmedReturnAmount");
+
+                var totalOtherStoreDraftPrice = 0;
+                var workflowStatus = 0;
+                var notConfirmedReturnAmount = 0;
+                if (totalOtherStoreDraftsElm && $(totalOtherStoreDraftsElm).val() != "")
+                    totalOtherStoreDraftPrice = parseFloat($(totalOtherStoreDraftsElm).val().replace(/,/g, ""), 0);
+
+                if (notConfirmedReturnAmountElm && $(notConfirmedReturnAmountElm).val() != "")
+                    notConfirmedReturnAmount = parseFloat($(notConfirmedReturnAmountElm).val().replace(/,/g, ""), 0);
+
+                if (workflowStatusElm && $(workflowStatusElm).val() != "")
+                    workflowStatus = $(workflowStatusElm).val();
+
+                posAmount = totalOtherStoreDraftPrice + notConfirmedReturnAmount;
+                if (workflowStatus == 0) {
+                    if (payMethod == '4') {
+                        posAmount += parseFloat($(totalElm).val().replace(/,/g, ""), 0);
+                    }
+                    else if (payMethod == '3') {
+                        posAmount += parseFloat($(bankPriceElm).val().replace(/,/g, ""), 0);
+                    }
+                }
+            }
+            //alert(posAmount);
+            if (posAmount <= 0) {
+                setTimeout(function () {
+                    window.close();
+                }, 1000);
+                alert('مقدار باید بزرگتر از صفر باشد.');
+                return;
+            }
+            $.connection.hub.url = serverIP + "/signalr";
+            var console = $.connection.SSP1126HUB;
+
+            $.connection.hub.error(function (err) {
+                $('#showresult').html('ارتباط با سرور پوز مقدور نیست');
+            });
+
+            $.connection.hub.start().done(function initialize() {
+
+                $('#showresult').html("");
+                $('#btn_pos').prop("disabled", false);
+                jQuery(window)
+                    .bind(
+                        "beforeunload",
+                        function () {
+                            window.opener.document.getElementsByClassName("ok")[0].focus();
+                            console.server.Reset();
+                        }
+                    );
+
+                $('#btn_pos').click(function () {
+                    serverMessage = '';
+                    $('#showresult').html('صبر کنید...');
+                    console.server.Initial('1', posIP, null, '0', '0', '0');
+
+                    setTimeout(function () {
+
+                        if (serverMessage == '0') {
+                            console.server.Request("3");
+                            $('#showresult').html('منتظر کشیدن کارت..');
+                            setTimeout(function () {
+                                // waite 18 second for card swiped
+                                if ($('#PCPOS_CardNumberMask').html() == '') {
+                                    console.server.Reset();
+                                    window.close();
+                                }
+                            }, 18000);
+                        } else {
+                            $('#showresult').html('خطایی رخ داده است');
+                        }
+
+                    }, delayInMilliseconds);
+                });
+                $('#btn_pos').click();
+            });
+
+            console.client.GetSystemResponse = function (message) {
+                serverMessage = '';
+                serverMessage = message;
+            }
+
+            console.client.GetCardSwiped = function (TerminalId, CardNumberHash, CardNumberMask, PurchaseTypes) {
+
+                $('#PCPOS_TerminalId').html(TerminalId);
+                $('#PCPOS_CardNumberMask').html(CardNumberMask);
+                $('#showresult').html('منتظر دریافت رمز ..');
+                var additional = null;
+
+                setTimeout(function () {
+                    console.server.SendAmount2Step(posAmount, null, additional, null, '0', null, terminal_ID);
+                }, delayInMilliseconds);
+            };
+
+            console.client.GetTransactionResponse = function (TerminalId, ResponseCode, SerialId, RRN, ResponseDescription, TxnDate) {
+
+                $('#PCPOS_TerminalId').html(TerminalId);
+                $('#PCPOS_ResponseCode').html(ResponseCode);
+                $('#PCPOS_SerialId').html(SerialId);
+                $('#PCPOS_RRN').html(RRN);
+                $('#PCPOS_ResponseDescription').html(ResponseDescription);
+                $('#PCPOS_TxnDate').html(TxnDate);
+                $('#showresult').html(ResponseCode + ' ' + ResponseDescription);
+                if (ResponseCode == 00 || ResponseCode == 98) { // success or user cancel
+                    setTimeout(function () {
+                        window.close();
+                    }, 1000);
+                } else {
+                    setTimeout(function () {
+                        window.close();
+                    }, 20000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

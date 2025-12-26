@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+</head>
+<body>
+    <div class="popupTitle">Lang.SMSCollection</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Type" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.SMSType</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="Type" name="Type" v="@Type" class="form-control input-sm">
+                                <option value="0">Lang.ListOfOwe</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="GroupingName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PersonnelGroup</label>
+                        <div class="col-xs-12 col-sm-8">
+                                <input id="GroupingName" type="text" name="GroupingName" value="@GroupingName" class="form-control input-sm" />
+                            <input id="GroupingID" type="hidden" name="GroupingID" value="@GroupingID"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

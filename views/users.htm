@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+
+    <div id='bar'>
+        <div class="filter-container">
+            <div id='filter' class="btn btn-xs btn-warning">
+                <span>Lang.FFilter</span>
+                <span class="popup-options-icon-filters"></span>
+            </div>
+        </div>
+    </div>
+    <!-- filter starts here -->
+    <div id="filterDiv">
+        <div id='fValues'>
+            <label for="fUsername">Lang.Username</label><input type="text" id="fUsername" q='Username' /><br />
+            <label for="fFullname">Lang.Fullname</label><input type="text" id="fFullname" q='Fullname' /><br />
+            <label for="fRoleName">Lang.Role</label><input type="text" id="fRoleName" q='RoleName' /><br />
+        </div>
+        <div id='fComb'>
+            <label>Lang.FCombination</label>
+            <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr' />
+            <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked' />
+        </div>
+        <div class="fButtons">
+            <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+        </div>
+    </div>
+    <!-- filter ends here -->
+    <table id="flexi" style="display: none;">
+    </table>
+<script type="text/javascript">
+    document.title = Lang.User;
+    function doCommand(com, grid) {
+        generalCommand(com, grid);
+    }
+    function run() {
+        checkAccess(['admin,users']);
+        $("#bar").prepend(breadcrumb({pageInfo: {pageTitle: _Context.title, parentTitle: Lang.Management, parentUrl: 'menu/admin.aspx'} }));
+        var _url = 'service.asmx/GetList?table=' + _Context.table + '&qd=' + _Context.query + appendTime();
+        //alert(_url);
+        $("#flexi").flexigrid
+        (
+        {
+            url: _url,
+            dataType: 'xml',
+            colModel:
+            [
+                { display: 'ID', name: 'ID', width: 10, sortable: false, align: 'left', hide: true },
+                { display: Lang.Row, name: 'ZeilNummer', sortable: false, css_class: 'row-cell'},
+                { display: Lang.Username, name: 'Username', sortable: true, css_class: 'width-250'},
+                { display: Lang.Name, name: 'Fullname', sortable: true},
+                { display: Lang.Enabled, name: 'Enabled', sortable: true, process: showBool, css_class: 'width-40 align-center' },
+                { display: '', name: 'NewStore', hide: true, css_class: 'news' },
+                { display: Lang.Edit, name: 'Edit', sortable: false, process: editLink, css_class: 'action-cell' },
+                { display: Lang.ColDel, name: 'Del', sortable: false, hide:true, process: delLink, css_class: 'action-cell' }
+            ],
+            buttons:
+            [
+                { name: Lang.GBNew, bclass: 'new', onpress: doCommand },
+                { name: Lang.Edit, bclass: 'edit', onpress: doCommand },
+                { name: Lang.ColDel, bclass: 'delete', onpress: doCommand},
+                { separator: true },
+                { name: Lang.GBExcel, bclass: 'excel', onpress: doCommand }
+            ],
+            searchitems: null,
+            sortname: "NewStore",
+            sortorder: "desc",
+            usepager: true,
+            useRp: true,
+            rp: gridRp,
+            showTableToggleBtn: gridToggle,
+            width: gridWidth,
+
+            height: gridHeight, resizable: gridResizable,
+            singleSelect: false,
+            onDoubleClick: function (row, grid, options) {
+                var id = row.id.substring(3);
+                show(id);
+            },
+            onSuccess: function (grid) {
+                colorNewStores();
+            }
+        });
+    }
+    function colorNewStores() {
+        $('#flexi tr .news').each(function () {
+            var news = $('div', this).html();
+            if (news === 'True')
+                $(this).closest('tr').find('td').css('background-color', '#F0AD4E');
+        });
+    }
+    function showcallback(v, m, f) {
+        var dataString = $("#detailForm").serialize();
+        var qry = (_Context.id == -1) ? 'userinsert' : 'userupdate';
+        return newMastercallback(v, m, f, 'Users', qry, 'UserRole', 'userroleupdate', 'userroleinsert', 'userroledelete', 'RoleID', null, show);
+
+
+    }
+    function show(id, celDiv, successCallback) {
+        _Context.id = id;
+        var _url = 'get.aspx?op=GetHtml&table=' + _Context.table + '&qd=' + _Context.query + '&id=' + id + appendTime();
+        showPopup(_url, showcallback, null, null, successCallback);
+    }
+    $(function () {
+        checkAccess(['admin,users']);
+        setClassManager();
+    });
+</script>
+</body>
+</html>

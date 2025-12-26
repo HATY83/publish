@@ -1,0 +1,10 @@
+diff a/welcome.aspx b/welcome.aspx	(rejected hunks)
+@@ -22,7 +22,7 @@
+                         <img src="<%= UIHelper.DummyImage() %>" class="sprites sprites-admin-32" />
+                     </div>
+                     <div class="text">
+-                        <asp:Label ID="Label11" runat="server" Text="Label">Lang.MManagement</asp:Label>
++                        <asp:Label ID="Label11" runat="server" Text="Label">Lang.Management</asp:Label>
+                     </div>
+                 </div>
+             </a>

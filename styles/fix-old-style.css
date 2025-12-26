@@ -1,0 +1,21 @@
+﻿.regular-form {
+    position: relative;
+    margin-top: 10px;
+}
+
+    .regular-form .form-group {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        margin-bottom: 0px;
+        position: relative;
+    }
+
+    .regular-form .form-col-without-padding {
+        width: 80%;
+    }
+
+    .regular-form label {
+        min-width: 100px;
+    }

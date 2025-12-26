@@ -1,0 +1,1891 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="0" />
+    <DataSources isList="true" count="2">
+      <InsuranceInformation Ref="2" type="DataTableSource" isKey="true">
+        <Alias>InsuranceInformation</Alias>
+        <Columns isList="true" count="15">
+          <value>ID,System.Int32</value>
+          <value>NoSerial,System.String</value>
+          <value>FactorDate,System.String</value>
+          <value>BookletSerial,System.String</value>
+          <value>DoctorNo,System.String</value>
+          <value>DoctorName,System.String</value>
+          <value>InsuranceContribution,System.Decimal</value>
+          <value>SecondInsuranceContribution,System.Decimal</value>
+          <value>PatientContribution,System.Decimal</value>
+          <value>Total,System.Decimal</value>
+          <value>PatientName,System.String</value>
+          <value>DoctorSpecialty,System.String</value>
+          <value>TechnicalRightInsurance,System.Decimal</value>
+          <value>InsuranceName,System.String</value>
+          <value>PatientNationalCode,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Key>b28db702d5ff498e91dabe94cf2dbc48</Key>
+        <Name>InsuranceInformation</Name>
+        <NameInSource>Tables.InsuranceInformation</NameInSource>
+      </InsuranceInformation>
+      <CompanyInformation Ref="3" type="DataTableSource" isKey="true">
+        <Alias>CompanyInformation</Alias>
+        <Columns isList="true" count="150">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>Surname,System.String</value>
+          <value>Father,System.String</value>
+          <value>GenderID,System.Int32</value>
+          <value>SpecialtyID,System.Int32</value>
+          <value>Type,System.Int32</value>
+          <value>Code,System.String</value>
+          <value>PersonneliNum,System.String</value>
+          <value>MaritalID,System.Int32</value>
+          <value>MarriageDate,System.DateTime</value>
+          <value>BirthDate,System.DateTime</value>
+          <value>PlaceofbirthID,System.Int32</value>
+          <value>IssueDate,System.DateTime</value>
+          <value>IDCardNo,System.String</value>
+          <value>NatinoalCode,System.String</value>
+          <value>IDCardSerial,System.String</value>
+          <value>EmploymentDate,System.DateTime</value>
+          <value>EmploymentTypeID,System.Int32</value>
+          <value>MilitaryStatusID,System.Int32</value>
+          <value>ChartID,System.Int32</value>
+          <value>EmployeeStatusID,System.Int32</value>
+          <value>NumChildren,System.Int32</value>
+          <value>NumDependants,System.Int32</value>
+          <value>EducationLevelID,System.Int32</value>
+          <value>JobID,System.Int32</value>
+          <value>JobCategoryID,System.Int32</value>
+          <value>GallantryStatusID,System.Int32</value>
+          <value>GallantryLevelID,System.Int32</value>
+          <value>EndDate,System.DateTime</value>
+          <value>RetirementDate,System.DateTime</value>
+          <value>AttendanceCode,System.Int32</value>
+          <value>HomeTelNum,System.String</value>
+          <value>CellNumber1,System.String</value>
+          <value>CellNumber2,System.String</value>
+          <value>EmergencyNum,System.String</value>
+          <value>HomeAddress,System.String</value>
+          <value>EmergencyAddress,System.String</value>
+          <value>Url,System.String</value>
+          <value>Email,System.String</value>
+          <value>GetMessage,System.Boolean</value>
+          <value>AccountNo,System.String</value>
+          <value>AccountTypeID,System.Int32</value>
+          <value>Enabled,System.Boolean</value>
+          <value>Source,System.Int32</value>
+          <value>Comments,System.String</value>
+          <value>KPercent,System.Double</value>
+          <value>TaxPercent,System.Double</value>
+          <value>Floor,System.Decimal</value>
+          <value>Bedridden,System.Boolean</value>
+          <value>Oncall,System.Boolean</value>
+          <value>Teacher,System.Boolean</value>
+          <value>InsuranceOrganizationID,System.Int32</value>
+          <value>PersonnelGroupID,System.Int32</value>
+          <value>Nature,System.Int32</value>
+          <value>MaxCredit,System.Decimal</value>
+          <value>CheckCredit,System.Decimal</value>
+          <value>DiscountPercent,System.Decimal</value>
+          <value>IssuePlaceID,System.Int32</value>
+          <value>StartDate,System.DateTime</value>
+          <value>IsarTypeID,System.Int32</value>
+          <value>DarsadJanbaziID,System.Int32</value>
+          <value>ModateEsaratID,System.Int32</value>
+          <value>ModateKhedmatID,System.Int32</value>
+          <value>DegreeFieldID,System.Int32</value>
+          <value>CooperationTypeID,System.Int32</value>
+          <value>DepartmentID,System.Int32</value>
+          <value>AdditionalInformation,System.Boolean</value>
+          <value>WorkGroup,System.Int32</value>
+          <value>PostID,System.Int32</value>
+          <value>PostCode,System.String</value>
+          <value>EducationID,System.Int32</value>
+          <value>CategoryID,System.Int32</value>
+          <value>UnTaxPersonID,System.Int32</value>
+          <value>InsuranceTypeID,System.Int32</value>
+          <value>NationalityID,System.Int32</value>
+          <value>WardID,System.Int32</value>
+          <value>InsuranceNo,System.String</value>
+          <value>BankCardNo,System.String</value>
+          <value>PCoding,System.String</value>
+          <value>PIdentify,System.String</value>
+          <value>Sanawat,System.Int32</value>
+          <value>CustomerRank,System.Int32</value>
+          <value>Latittude,System.String</value>
+          <value>Longitude,System.String</value>
+          <value>MonthlyFee,System.Decimal</value>
+          <value>OrderDefID,System.Int32</value>
+          <value>FishDefID,System.Int32</value>
+          <value>InformationTypeID,System.Int32</value>
+          <value>WorkPlace,System.String</value>
+          <value>WorkPlaceStatusID,System.Int32</value>
+          <value>ContractTypeID,System.Int32</value>
+          <value>PersonnelStatusID,System.Int32</value>
+          <value>LastLocationDate,System.DateTime</value>
+          <value>LastLatittude,System.String</value>
+          <value>LastLongitude,System.String</value>
+          <value>StateCode,System.Int32</value>
+          <value>CityCode,System.Int32</value>
+          <value>FromPreviousYear,System.Boolean</value>
+          <value>VendorID,System.Int32</value>
+          <value>TaxMemoryID,System.String</value>
+          <value>TaxUsername,System.String</value>
+          <value>TaxPassword,System.String</value>
+          <value>PersonType,System.Int32</value>
+          <value>PrivateKey,System.String</value>
+          <value>VisitorID,System.Int32</value>
+          <value>DateCreated,System.DateTime</value>
+          <value>CityID,System.Int32</value>
+          <value>SyncVer,System.Int64</value>
+          <value>TabletUniqueID,System.Int32</value>
+          <value>TabletSyncVer,System.Int32</value>
+          <value>TabletID,System.Int32</value>
+          <value>ProvinceID,System.Int32</value>
+          <value>EconomicCode,System.String</value>
+          <value>RegistrationNumber,System.String</value>
+          <value>Coding,System.String</value>
+          <value>GallantryLevelName,System.String</value>
+          <value>GallantryStatusName,System.String</value>
+          <value>JobCategoryName,System.String</value>
+          <value>JobName,System.String</value>
+          <value>EducationLevelName,System.String</value>
+          <value>EmployeeStatusName,System.String</value>
+          <value>MilitaryStatusName,System.String</value>
+          <value>EmploymentTypeName,System.String</value>
+          <value>PlaceofbirthName,System.String</value>
+          <value>GenderName,System.String</value>
+          <value>InsuranceOrganizationName,System.String</value>
+          <value>SpecialtyName,System.String</value>
+          <value>PersonnelGroupName,System.String</value>
+          <value>CooperationTypeName,System.String</value>
+          <value>Person,System.String</value>
+          <value>MaritalName,System.String</value>
+          <value>PostName,System.String</value>
+          <value>EducationName,System.String</value>
+          <value>CategoryName,System.String</value>
+          <value>UnTaxPersonName,System.String</value>
+          <value>InsuranceTypeName,System.String</value>
+          <value>InformationTypeName,System.String</value>
+          <value>WorkPlaceStatusName,System.String</value>
+          <value>ContractTypeName,System.String</value>
+          <value>PersonnelStatusName,System.String</value>
+          <value>IssuePlaceName,System.String</value>
+          <value>NationalityName,System.String</value>
+          <value>WardName,System.String</value>
+          <value>OrderDefName,System.String</value>
+          <value>FishDefName,System.String</value>
+          <value>IntCode,System.Decimal</value>
+          <value>FullSurName,System.String</value>
+          <value>CityName,System.String</value>
+          <value>ProvinceName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Key>7442fada5b1647789963a088a70ebf92</Key>
+        <Name>CompanyInformation</Name>
+        <NameInSource>Tables.CompanyInformation</NameInSource>
+      </CompanyInformation>
+    </DataSources>
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Resources isList="true" count="0" />
+    <Variables isList="true" count="6">
+      <value>,StartDate,StartDate,,System.String,_x0031_402_x002F_06_x002F_01,False,False,False,False</value>
+      <value>,EndDate,EndDate,,System.String,_x0031_403_x002F_06_x002F_07,False,False,False,False</value>
+      <value>,InsuranceID,InsuranceID,,System.Int32,_x002D_1,False,False,False,False</value>
+      <value>,SecondInsuranceID,SecondInsuranceID,,System.Int32,_x0031_,False,False,False,False</value>
+      <value>,InsuranceName,InsuranceName,,System.String,آزاد,False,False,False,False</value>
+      <value>,Today,Today,,System.String,_x0031_403_x002F_6_x002F_7,False,False,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <Key>fcf350d48c7a437eaf076a4c3b6df8d9</Key>
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="1">
+    <Page1 Ref="4" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="5">
+        <PageFooterBand1 Ref="5" type="PageFooterBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,11,7.9,0.3</ClientRectangle>
+          <Components isList="true" count="1">
+            <Text31 Ref="6" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3,0.1,1.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,10</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text31</Name>
+              <Page isRef="4" />
+              <Parent isRef="5" />
+              <Text>(صفحه {PageNumber} از {TotalPageCount})</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+            </Text31>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Name>PageFooterBand1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </PageFooterBand1>
+        <HeaderBand1 Ref="7" type="HeaderBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.2,7.9,0.9</ClientRectangle>
+          <Components isList="true" count="18">
+            <Text22 Ref="8" type="Text" isKey="true">
+              <Border>All;[65:65:65];2;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>7.5,0.7,0.4,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>edfafecd8b9244dd8c145180a54a0a22</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text22</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>ردیف</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text22>
+            <Text23 Ref="9" type="Text" isKey="true">
+              <Border>All;[65:65:65];2;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.2,0.7,1.3,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>daaa6d4ad7cb4403bdc7a8d9e9bc32c8</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text23</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>نام بیمار</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text23>
+            <Text24 Ref="10" type="Text" isKey="true">
+              <Border>All;[65:65:65];2;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>5.6,0.7,0.6,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>0ab8eca0895d482db4fd137c74b08ab7</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text24</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>کد ملی</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text24>
+            <Text25 Ref="11" type="Text" isKey="true">
+              <Border>All;[65:65:65];2;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.8,0.7,0.8,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>16abbe8fb1af4b5c85af4ffeefdd3971</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text25</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>تاریخ نسخه</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text25>
+            <Text26 Ref="12" type="Text" isKey="true">
+              <Border>All;[65:65:65];2;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.2,0.7,0.6,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>93ec1a9ea7eb47ca9d6cb640a32e65fa</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text26</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>شماره نظام</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text26>
+            <Text27 Ref="13" type="Text" isKey="true">
+              <Border>All;[65:65:65];2;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.9,0.7,1.3,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>eb616d9462a345c0805771465d417b36</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text27</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>نام پزشک</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text27>
+            <Text28 Ref="14" type="Text" isKey="true">
+              <Border>All;[65:65:65];2;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.1,0.7,0.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>d0be636e11b241e298282a5d875f0fa8</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text28</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>سهم بیمار</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextFormat Ref="15" type="NumberFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text28>
+            <Text29 Ref="16" type="Text" isKey="true">
+              <Border>All;[65:65:65];2;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.7,1.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>c2efed17f0b14ba0bf161d13b55475ed</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text29</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Printable>False</Printable>
+              <Text>مجموع مبلغ نسخه</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextFormat Ref="17" type="NumberFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text29>
+            <Text30 Ref="18" type="Text" isKey="true">
+              <Border>All;[65:65:65];2;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2,0.7,0.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>456d96eb96164c4c883a393fe3455e59</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text30</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>{IIF(InsuranceID&gt;0,"سهم سازمان","سهم بیمه نکمیلی")}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextFormat Ref="19" type="NumberFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text30>
+            <Text1 Ref="20" type="Text" isKey="true">
+              <AutoWidth>True</AutoWidth>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.94,0.05,1.4,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,16,Bold</Font>
+              <Guid>26f91778b62c45be9d019ea53154bd70</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>رسید {CompanyInformation.Name} {CompanyInformation.Surname}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text1>
+            <Text14 Ref="21" type="Text" isKey="true">
+              <Border>None;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.1,0.3,1.5,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text14</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>:گزارش ماهیانه نسخ بیمه</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text14>
+            <Text2 Ref="22" type="Text" isKey="true">
+              <AutoWidth>True</AutoWidth>
+              <Border>None;[0:0:0];1;Solid;False;4;[0:0:0]</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.8,0.3,1.3,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <Guid>8cebe91ddf2c4700a1eae4c986e21d2b</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>{InsuranceName}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text2>
+            <Text15 Ref="23" type="Text" isKey="true">
+              <Border>None;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.6,0.3,0.5,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <Guid>0508a31c2e6b482294fdeba63c65d854</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text15</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>:از تاریخ</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text15>
+            <Text3 Ref="24" type="Text" isKey="true">
+              <AutoWidth>True</AutoWidth>
+              <Border>None;[0:0:0];1;Solid;False;4;[0:0:0]</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.6,0.3,0.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <Guid>dc0c017875e94a108829cd1cd0ccd553</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text3</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>{StartDate}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text3>
+            <Text16 Ref="25" type="Text" isKey="true">
+              <Border>None;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1,0.3,0.5,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <Guid>fbb83ea54bcb4b1c9341f34b84047815</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text16</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>:تا تاریخ</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text16>
+            <Text4 Ref="26" type="Text" isKey="true">
+              <AutoWidth>True</AutoWidth>
+              <Border>None;[0:0:0];1;Solid;False;4;[0:0:0]</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.3,0.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <Guid>eb0415f71ea34b9e8927dd36e4e8799d</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text4</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <Text>{EndDate}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text4>
+            <StartPointPrimitive1 Ref="27" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
+              <ClientRectangle>0,0,0,0</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Name>StartPointPrimitive1</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <ReferenceToGuid>769088f0c2004f238216779fb68dbe3d</ReferenceToGuid>
+            </StartPointPrimitive1>
+            <EndPointPrimitive1 Ref="28" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
+              <ClientRectangle>7.9,0.7,0,0</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Name>EndPointPrimitive1</Name>
+              <Page isRef="4" />
+              <Parent isRef="7" />
+              <ReferenceToGuid>769088f0c2004f238216779fb68dbe3d</ReferenceToGuid>
+            </EndPointPrimitive1>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Name>HeaderBand1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </HeaderBand1>
+        <DataBand2 Ref="29" type="DataBand" isKey="true">
+          <BreakIfLessThan>70</BreakIfLessThan>
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,1.5,7.9,0.2</ClientRectangle>
+          <Components isList="true" count="9">
+            <Text5 Ref="30" type="Text" isKey="true">
+              <Border>All;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>7.5,0,0.4,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text5</Name>
+              <Page isRef="4" />
+              <Parent isRef="29" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{Line}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextOptions>,,RightToLeft=True,,,A=0</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text5>
+            <Text6 Ref="31" type="Text" isKey="true">
+              <Border>All;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>6.2,0,1.3,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text6</Name>
+              <NullValue>-</NullValue>
+              <Page isRef="4" />
+              <Parent isRef="29" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{InsuranceInformation.PatientName}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextOptions>,,RightToLeft=True,,,A=0</TextOptions>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text6>
+            <Text7 Ref="32" type="Text" isKey="true">
+              <Border>All;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>5.6,0,0.6,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text7</Name>
+              <NullValue>-</NullValue>
+              <Page isRef="4" />
+              <Parent isRef="29" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{InsuranceInformation.PatientNationalCode}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text7>
+            <Text8 Ref="33" type="Text" isKey="true">
+              <Border>All;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>4.8,0,0.8,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text8</Name>
+              <NullValue>-</NullValue>
+              <Page isRef="4" />
+              <Parent isRef="29" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{InsuranceInformation.FactorDate}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text8>
+            <Text9 Ref="34" type="Text" isKey="true">
+              <Border>All;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>4.2,0,0.6,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text9</Name>
+              <NullValue>-</NullValue>
+              <Page isRef="4" />
+              <Parent isRef="29" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{InsuranceInformation.DoctorNo}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text9>
+            <Text10 Ref="35" type="Text" isKey="true">
+              <Border>All;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>2.9,0,1.3,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text10</Name>
+              <NullValue>-</NullValue>
+              <Page isRef="4" />
+              <Parent isRef="29" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{InsuranceInformation.DoctorName}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text10>
+            <Text12 Ref="36" type="Text" isKey="true">
+              <Border>All;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>1.1,0,0.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text12</Name>
+              <Page isRef="4" />
+              <Parent isRef="29" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{InsuranceInformation.PatientContribution}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextFormat Ref="37" type="NumberFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </Text12>
+            <Text13 Ref="38" type="Text" isKey="true">
+              <Border>All;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>0,0,1.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text13</Name>
+              <Page isRef="4" />
+              <Parent isRef="29" />
+              <Printable>False</Printable>
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{InsuranceInformation.Total}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextFormat Ref="39" type="NumberFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </Text13>
+            <Text11 Ref="40" type="Text" isKey="true">
+              <Border>All;[65:65:65];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>2,0,0.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text11</Name>
+              <Page isRef="4" />
+              <Parent isRef="29" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{IIF(InsuranceID&gt;0,InsuranceInformation.InsuranceContribution,InsuranceInformation.SecondInsuranceContribution)}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextFormat Ref="41" type="NumberFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text11>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName isNull="true" />
+          <DataSourceName>InsuranceInformation</DataSourceName>
+          <Expressions isList="true" count="0" />
+          <Filters isList="true" count="0" />
+          <Name>DataBand2</Name>
+          <OddStyle>Gray 25%_Footer1</OddStyle>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Sort isList="true" count="0" />
+          <StartNewPageIfLessThan>70</StartNewPageIfLessThan>
+        </DataBand2>
+        <FooterBand1 Ref="42" type="FooterBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,2.1,7.9,1.2</ClientRectangle>
+          <Components isList="true" count="5">
+            <Text17 Ref="43" type="Text" isKey="true">
+              <Border>All;[0:0:0];1;Solid;False;4;[0:0:0]</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>2.9,0,5,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,11,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text17</Name>
+              <Page isRef="4" />
+              <Parent isRef="42" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>جمع کل</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text17>
+            <Text18 Ref="44" type="Text" isKey="true">
+              <Border>All;[0:0:0];1;Solid;False;4;[0:0:0]</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>2,0,0.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>2ae4bad677034aa3855a1712ee51aa68</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text18</Name>
+              <Page isRef="4" />
+              <Parent isRef="42" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{IIF(InsuranceID&gt;0,Sum(InsuranceInformation.InsuranceContribution),Sum(InsuranceInformation.SecondInsuranceContribution))}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextFormat Ref="45" type="NumberFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text18>
+            <Text19 Ref="46" type="Text" isKey="true">
+              <Border>All;[0:0:0];1;Solid;False;4;[0:0:0]</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>1.1,0,0.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>5ca652589eb4436f87a3e8d1dc26e6f7</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text19</Name>
+              <Page isRef="4" />
+              <Parent isRef="42" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{Sum(InsuranceInformation.PatientContribution)}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextFormat Ref="47" type="NumberFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <Type>Totals</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text19>
+            <Text20 Ref="48" type="Text" isKey="true">
+              <Border>All;[0:0:0];1;Solid;False;4;[0:0:0]</Border>
+              <Brush>Transparent</Brush>
+              <CanShrink>True</CanShrink>
+              <ClientRectangle>0,0,1.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>373398b3f8db4a49b8c0fbaab6acc05d</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text20</Name>
+              <Page isRef="4" />
+              <Parent isRef="42" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{Sum(InsuranceInformation.Total)}</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextFormat Ref="49" type="NumberFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <Type>Totals</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text20>
+            <Text21 Ref="50" type="Text" isKey="true">
+              <AutoWidth>True</AutoWidth>
+              <Border>None;[0:0:0];1;Solid;False;4;[0:0:0];True</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.9,0.4,2,0.7</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <LineSpacing>1.5</LineSpacing>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text21</Name>
+              <Page isRef="4" />
+              <Parent isRef="42" />
+              <Text>مهر و امضاء
+دکتر داروساز</Text>
+              <TextBrush>[0:0:0]</TextBrush>
+              <TextOptions>,,,,WordWrap=True,A=0</TextOptions>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text21>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Name>FooterBand1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+        </FooterBand1>
+        <RoundedRectanglePrimitive1 Ref="51" type="Stimulsoft.Report.Components.StiRoundedRectanglePrimitive" isKey="true">
+          <ClientRectangle>0,0.2,7.9,0.7</ClientRectangle>
+          <Color>Black</Color>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Guid>769088f0c2004f238216779fb68dbe3d</Guid>
+          <Name>RoundedRectanglePrimitive1</Name>
+          <Page isRef="4" />
+          <Parent isRef="4" />
+          <Round>0.1</Round>
+        </RoundedRectanglePrimitive1>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Expressions isList="true" count="0" />
+      <Guid>709e61b248fe463ba0246aa335d8e889</Guid>
+      <Margins>0.2,0.2,0.2,0.2</Margins>
+      <Name>Page1</Name>
+      <PageHeight>11.7</PageHeight>
+      <PageWidth>8.3</PageWidth>
+      <PaperSize>A4</PaperSize>
+      <Report isRef="0" />
+    </Page1>
+  </Pages>
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>8/24/2024 3:42:16 PM</ReportChanged>
+  <ReportCreated>8/24/2024 3:39:49 PM</ReportCreated>
+  <ReportFile>DrugstoreReceipt.mrt</ReportFile>
+  <ReportGuid>026547223a1c4c328bfaa62a22200f09</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Inches</ReportUnit>
+  <ReportVersion>2022.1.1.0</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}
+</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="54">
+    <Gray_x0020_25_x0025__Report_Title1 Ref="52" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item43 Ref="53" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>ReportTitle</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item43>
+      </Conditions>
+      <Font>Arial,14,Bold</Font>
+      <Name>Gray 25%_Report_Title1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Report_Title1>
+    <Gray_x0020_25_x0025__Report_Title2 Ref="54" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item45 Ref="55" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>ReportTitle</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item45>
+      </Conditions>
+      <Font>Arial,10,Bold</Font>
+      <Name>Gray 25%_Report_Title2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Report_Title2>
+    <Gray_x0020_25_x0025__Report_Summary1 Ref="56" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item47 Ref="57" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>ReportSummary</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item47>
+      </Conditions>
+      <Font>Arial,12,Bold</Font>
+      <Name>Gray 25%_Report_Summary1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Report_Summary1>
+    <Gray_x0020_25_x0025__Report_Summary2 Ref="58" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item49 Ref="59" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>ReportSummary</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item49>
+      </Conditions>
+      <Font>Arial,10,Bold</Font>
+      <Name>Gray 25%_Report_Summary2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Report_Summary2>
+    <Gray_x0020_25_x0025__Page_Header Ref="60" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item51 Ref="61" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>PageHeader</Placement>
+          <Type>ComponentType, Placement</Type>
+        </Item51>
+      </Conditions>
+      <Font>Arial,10</Font>
+      <Name>Gray 25%_Page_Header</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Page_Header>
+    <Gray_x0020_25_x0025__Page_Footer Ref="62" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item53 Ref="63" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>PageFooter</Placement>
+          <Type>ComponentType, Placement</Type>
+        </Item53>
+      </Conditions>
+      <Font>Arial,10</Font>
+      <Name>Gray 25%_Page_Footer</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Page_Footer>
+    <Gray_x0020_25_x0025__Group_Header1 Ref="64" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item55 Ref="65" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupHeader</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item55>
+      </Conditions>
+      <Font>Arial,13,Bold</Font>
+      <Name>Gray 25%_Group_Header1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[60:60:60]</TextBrush>
+    </Gray_x0020_25_x0025__Group_Header1>
+    <Gray_x0020_25_x0025__Group_Header2 Ref="66" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item57 Ref="67" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupHeader</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item57>
+      </Conditions>
+      <Font>Arial,12,Bold</Font>
+      <Name>Gray 25%_Group_Header2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[60:60:60]</TextBrush>
+    </Gray_x0020_25_x0025__Group_Header2>
+    <Gray_x0020_25_x0025__Group_Header3 Ref="68" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item59 Ref="69" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>GroupHeader</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item59>
+      </Conditions>
+      <Font>Arial,11,Bold</Font>
+      <Name>Gray 25%_Group_Header3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[60:60:60]</TextBrush>
+    </Gray_x0020_25_x0025__Group_Header3>
+    <Gray_x0020_25_x0025__Group_Footer1 Ref="70" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item61 Ref="71" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupFooter</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item61>
+      </Conditions>
+      <Font>Arial,13,Bold</Font>
+      <Name>Gray 25%_Group_Footer1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[60:60:60]</TextBrush>
+    </Gray_x0020_25_x0025__Group_Footer1>
+    <Gray_x0020_25_x0025__Group_Footer2 Ref="72" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item63 Ref="73" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupFooter</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item63>
+      </Conditions>
+      <Font>Arial,12,Bold</Font>
+      <Name>Gray 25%_Group_Footer2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[60:60:60]</TextBrush>
+    </Gray_x0020_25_x0025__Group_Footer2>
+    <Gray_x0020_25_x0025__Group_Footer3 Ref="74" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item65 Ref="75" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupFooter</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item65>
+      </Conditions>
+      <Font>Arial,11,Bold</Font>
+      <Name>Gray 25%_Group_Footer3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[60:60:60]</TextBrush>
+    </Gray_x0020_25_x0025__Group_Footer3>
+    <Gray_x0020_25_x0025__Header1 Ref="76" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[210:210:210]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item67 Ref="77" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Header</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item67>
+      </Conditions>
+      <Font>Arial,8,Bold</Font>
+      <Name>Gray 25%_Header1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Header1>
+    <Gray_x0020_25_x0025__Header2 Ref="78" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[243:243:243]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item69 Ref="79" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Header</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item69>
+      </Conditions>
+      <Font>Arial,8,Bold</Font>
+      <Name>Gray 25%_Header2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Header2>
+    <Gray_x0020_25_x0025__Header3 Ref="80" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item71 Ref="81" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>Header</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item71>
+      </Conditions>
+      <Font>Arial,8,Bold</Font>
+      <Name>Gray 25%_Header3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Header3>
+    <Gray_x0020_25_x0025__Data1 Ref="82" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item73 Ref="83" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Data</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item73>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Data1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Data1>
+    <Gray_x0020_25_x0025__Data1_Odd_x0020_Style Ref="84" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item75 Ref="85" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <Placement>DataOddStyle</Placement>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item75>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Data1_Odd Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Data1_Odd_x0020_Style>
+    <Gray_x0020_25_x0025__Data1_Even_x0020_Style Ref="86" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item77 Ref="87" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <Placement>DataEvenStyle</Placement>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item77>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Data1_Even Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Data1_Even_x0020_Style>
+    <Gray_x0020_25_x0025__Data2 Ref="88" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item79 Ref="89" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Data</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item79>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Data2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Data2>
+    <Gray_x0020_25_x0025__Data2_Odd_x0020_Style Ref="90" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item81 Ref="91" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <Placement>DataOddStyle</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item81>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Data2_Odd Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Data2_Odd_x0020_Style>
+    <Gray_x0020_25_x0025__Data2_Even_x0020_Style Ref="92" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item83 Ref="93" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <Placement>DataEvenStyle</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item83>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Data2_Even Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Data2_Even_x0020_Style>
+    <Gray_x0020_25_x0025__Data3 Ref="94" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item85 Ref="95" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>Data</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item85>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Data3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Data3>
+    <Gray_x0020_25_x0025__Data3_Odd_x0020_Style Ref="96" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item87 Ref="97" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>DataOddStyle</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item87>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Data3_Odd Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Data3_Odd_x0020_Style>
+    <Gray_x0020_25_x0025__Data3_Even_x0020_Style Ref="98" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item89 Ref="99" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>DataEvenStyle</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item89>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Data3_Even Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Data3_Even_x0020_Style>
+    <Gray_x0020_25_x0025__Footer1 Ref="100" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[230:230:230]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item91 Ref="101" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Footer</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item91>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Footer1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Footer1>
+    <Gray_x0020_25_x0025__Footer2 Ref="102" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item93 Ref="103" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Footer</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item93>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Footer2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Footer2>
+    <Gray_x0020_25_x0025__Footer3 Ref="104" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[110:110:110];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 25%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item95 Ref="105" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Footer</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item95>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 25%_Footer3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[10:10:10]</TextBrush>
+    </Gray_x0020_25_x0025__Footer3>
+    <Gray_x0020_50_x0025__Report_Title1 Ref="106" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item97 Ref="107" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>ReportTitle</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item97>
+      </Conditions>
+      <Font>Arial,14,Bold</Font>
+      <Name>Gray 50%_Report_Title1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Report_Title1>
+    <Gray_x0020_50_x0025__Report_Title2 Ref="108" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item99 Ref="109" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>ReportTitle</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item99>
+      </Conditions>
+      <Font>Arial,10,Bold</Font>
+      <Name>Gray 50%_Report_Title2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Report_Title2>
+    <Gray_x0020_50_x0025__Report_Summary1 Ref="110" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item101 Ref="111" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>ReportSummary</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item101>
+      </Conditions>
+      <Font>Arial,12,Bold</Font>
+      <Name>Gray 50%_Report_Summary1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Report_Summary1>
+    <Gray_x0020_50_x0025__Report_Summary2 Ref="112" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item103 Ref="113" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>ReportSummary</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item103>
+      </Conditions>
+      <Font>Arial,10,Bold</Font>
+      <Name>Gray 50%_Report_Summary2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Report_Summary2>
+    <Gray_x0020_50_x0025__Page_Header Ref="114" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item105 Ref="115" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>PageHeader</Placement>
+          <Type>ComponentType, Placement</Type>
+        </Item105>
+      </Conditions>
+      <Font>Arial,10</Font>
+      <Name>Gray 50%_Page_Header</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Page_Header>
+    <Gray_x0020_50_x0025__Page_Footer Ref="116" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item107 Ref="117" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>PageFooter</Placement>
+          <Type>ComponentType, Placement</Type>
+        </Item107>
+      </Conditions>
+      <Font>Arial,10</Font>
+      <Name>Gray 50%_Page_Footer</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Page_Footer>
+    <Gray_x0020_50_x0025__Group_Header1 Ref="118" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item109 Ref="119" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupHeader</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item109>
+      </Conditions>
+      <Font>Arial,13,Bold</Font>
+      <Name>Gray 50%_Group_Header1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[15:15:15]</TextBrush>
+    </Gray_x0020_50_x0025__Group_Header1>
+    <Gray_x0020_50_x0025__Group_Header2 Ref="120" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item111 Ref="121" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupHeader</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item111>
+      </Conditions>
+      <Font>Arial,12,Bold</Font>
+      <Name>Gray 50%_Group_Header2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[15:15:15]</TextBrush>
+    </Gray_x0020_50_x0025__Group_Header2>
+    <Gray_x0020_50_x0025__Group_Header3 Ref="122" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item113 Ref="123" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>GroupHeader</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item113>
+      </Conditions>
+      <Font>Arial,11,Bold</Font>
+      <Name>Gray 50%_Group_Header3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[15:15:15]</TextBrush>
+    </Gray_x0020_50_x0025__Group_Header3>
+    <Gray_x0020_50_x0025__Group_Footer1 Ref="124" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item115 Ref="125" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupFooter</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item115>
+      </Conditions>
+      <Font>Arial,13,Bold</Font>
+      <Name>Gray 50%_Group_Footer1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[15:15:15]</TextBrush>
+    </Gray_x0020_50_x0025__Group_Footer1>
+    <Gray_x0020_50_x0025__Group_Footer2 Ref="126" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item117 Ref="127" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupFooter</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item117>
+      </Conditions>
+      <Font>Arial,12,Bold</Font>
+      <Name>Gray 50%_Group_Footer2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[15:15:15]</TextBrush>
+    </Gray_x0020_50_x0025__Group_Footer2>
+    <Gray_x0020_50_x0025__Group_Footer3 Ref="128" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item119 Ref="129" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>GroupFooter</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item119>
+      </Conditions>
+      <Font>Arial,11,Bold</Font>
+      <Name>Gray 50%_Group_Footer3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[15:15:15]</TextBrush>
+    </Gray_x0020_50_x0025__Group_Footer3>
+    <Gray_x0020_50_x0025__Header1 Ref="130" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[165:165:165]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item121 Ref="131" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Header</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item121>
+      </Conditions>
+      <Font>Arial,8,Bold</Font>
+      <Name>Gray 50%_Header1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Header1>
+    <Gray_x0020_50_x0025__Header2 Ref="132" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[198:198:198]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item123 Ref="133" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Header</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item123>
+      </Conditions>
+      <Font>Arial,8,Bold</Font>
+      <Name>Gray 50%_Header2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Header2>
+    <Gray_x0020_50_x0025__Header3 Ref="134" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[231:231:231]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item125 Ref="135" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>Header</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item125>
+      </Conditions>
+      <Font>Arial,8,Bold</Font>
+      <Name>Gray 50%_Header3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Header3>
+    <Gray_x0020_50_x0025__Data1 Ref="136" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item127 Ref="137" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Data</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item127>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Data1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Data1>
+    <Gray_x0020_50_x0025__Data1_Odd_x0020_Style Ref="138" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item129 Ref="139" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <Placement>DataOddStyle</Placement>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item129>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Data1_Odd Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Data1_Odd_x0020_Style>
+    <Gray_x0020_50_x0025__Data1_Even_x0020_Style Ref="140" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[240:240:240]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item131 Ref="141" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <Placement>DataEvenStyle</Placement>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item131>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Data1_Even Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Data1_Even_x0020_Style>
+    <Gray_x0020_50_x0025__Data2 Ref="142" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item133 Ref="143" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Data</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item133>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Data2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Data2>
+    <Gray_x0020_50_x0025__Data2_Odd_x0020_Style Ref="144" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item135 Ref="145" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <Placement>DataOddStyle</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item135>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Data2_Odd Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Data2_Odd_x0020_Style>
+    <Gray_x0020_50_x0025__Data2_Even_x0020_Style Ref="146" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[250:250:250]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item137 Ref="147" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <Placement>DataEvenStyle</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item137>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Data2_Even Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Data2_Even_x0020_Style>
+    <Gray_x0020_50_x0025__Data3 Ref="148" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>Transparent</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item139 Ref="149" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>Data</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item139>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Data3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Data3>
+    <Gray_x0020_50_x0025__Data3_Odd_x0020_Style Ref="150" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item141 Ref="151" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>DataOddStyle</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item141>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Data3_Odd Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Data3_Odd_x0020_Style>
+    <Gray_x0020_50_x0025__Data3_Even_x0020_Style Ref="152" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[255:255:255]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item143 Ref="153" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <OperationPlacementNestedLevel>GreaterThanOrEqualTo</OperationPlacementNestedLevel>
+          <Placement>DataEvenStyle</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>Placement, PlacementNestedLevel</Type>
+        </Item143>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Data3_Even Style</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Data3_Even_x0020_Style>
+    <Gray_x0020_50_x0025__Footer1 Ref="154" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[185:185:185]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item145 Ref="155" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Footer</Placement>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item145>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Footer1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Footer1>
+    <Gray_x0020_50_x0025__Footer2 Ref="156" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[218:218:218]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item147 Ref="157" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Footer</Placement>
+          <PlacementNestedLevel>2</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item147>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Footer2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Footer2>
+    <Gray_x0020_50_x0025__Footer3 Ref="158" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[65:65:65];1;Solid;False;4;Black;True</Border>
+      <Brush>[251:251:251]</Brush>
+      <CollectionName>Gray 50%</CollectionName>
+      <Conditions isList="true" count="1">
+        <Item149 Ref="159" type="Stimulsoft.Report.StiStyleCondition" isKey="true">
+          <ComponentType>Text, Primitive, Image, CheckBox</ComponentType>
+          <Placement>Footer</Placement>
+          <PlacementNestedLevel>3</PlacementNestedLevel>
+          <Type>ComponentType, Placement, PlacementNestedLevel</Type>
+        </Item149>
+      </Conditions>
+      <Font>Arial,8</Font>
+      <Name>Gray 50%_Footer3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[0:0:0]</TextBrush>
+    </Gray_x0020_50_x0025__Footer3>
+  </Styles>
+</StiSerializer>

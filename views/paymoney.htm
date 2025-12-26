@@ -1,0 +1,122 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.PayMoney</div>
+    <div class="container full-width">
+        <form id="detailForm" width="800" class="label1">
+            <input type="hidden" id="ID" name="ID" value="@ID" />
+            <input type="hidden" id="Type" name="Type" value="1" />
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-6 form-group-container">
+                    <label for="DestinationPersonName" class="">Lang.To2 Lang.Buyer</label>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" id="DestinationPersonName" name="DestinationPersonName" value="@DestinationPersonName" class="validate[required] form-control input-sm" />
+                            <div class="input-group-btn">
+                                <input type="button" class="btn input-sm btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="false" value="▼" id="personDropdown" />
+                                <ul class="dropdown-menu dropdown-menu-right" role="menu">
+                                    <li>
+                                        <a id="NewPerson" class="fake-button" href="#">
+                                            <i class="fa fa-user"></i>
+                                            Lang.CreatePerson
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <input type="hidden" id="DestinationPersonID" name="DestinationPersonID" value="@DestinationPersonID" />
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <label for="Date" class="">Lang.Date</label>
+                    <input type="text" id="Date" name="Date" value="@Date" class="dateSelect validate[required] form-control input-sm" />
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <label for="SourceTreepathName" class="">Lang.AccountName</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" id="SourceTreepathName" name="SourceTreepathName" value="@SourceTreepathName" class="validate[required] form-control" />
+                        <input type="hidden" id="SourceTreepath" name="SourceTreepath" value="@SourceTreepath" />
+                        <span class="input-group-btn">
+                            <input type="button" id="SrcTreePath" value="..." class="btn btn-dark-grey" />
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="row personbalance">
+                <br />
+                <br />
+            </div>
+            <div class="row">
+                <div class="col-md-1 col-lg-1 form-group-container">
+                    <label for="SourceMonetaryName" class="">Lang.ExchangeofOrigin</label>
+                    <input type="text" id="SourceMonetaryName" name="SourceMonetaryName" value="@SourceMonetaryName" class="form-control input-sm validate[required]" />
+                    <input type="hidden" id="SourceMonetaryUnitID" name="SourceMonetaryUnitID" value="@SourceMonetaryUnitID" />
+                </div>
+                <div class="col-md-2 col-lg-2">
+                    <label for="Amount" class="">Lang.Amount</label>
+                    <input type="text" id="SourceAmount" name="SourceAmount" value="@SourceAmount" class="sourceamount validate[required,custom[integer]] monetary form-control input-sm" />
+                </div>
+                <div class="col-md-2 col-lg-2">
+                    <label for="ExchangeRate" class="">Lang.ExchangeRate</label>
+                    <input type="text" id="SourceExchangeRate" name="SourceExchangeRate" value="@SourceExchangeRate" class="sourceexchangerate validate[custom[integer]] monetary form-control input-sm" />
+                </div>
+                <div class="col-md-1 col-lg-1">
+                    <label for="SourceCommission">Lang.Commission</label>
+                    <input type="text" id="SourceCommission" name="SourceCommission" value="@SourceCommission" class="sourcecommission validate[custom[integer]] monetary form-control input-sm" />
+                </div>
+                <div class="col-md-1 col-lg-1">
+                    <label for="SourceIntermediaryCommission">Lang.IntermediaryCommission</label>
+                    <input type="text" id="SourceIntermediaryCommission" name="SourceIntermediaryCommission" value="@SourceIntermediaryCommission" class="sourceintermediarycommission validate[custom[integer]] monetary form-control input-sm" />
+                </div>
+                <div class="col-md-1 col-lg-1">
+                    <label for="SourceCommissionRemain">Lang.Remained Lang.Commission</label>
+                    <input type="text" id="SourceCommissionRemain" name="SourceCommissionRemain" value="@SourceCommissionRemain" class="sourcecommissionremain validate[custom[integer]] monetary form-control input-sm" />
+                </div>
+                <div class="col-md-2 col-lg-2">
+                    <label for="SourceTotalAmount" class="">Lang.TotalPrice</label>
+                    <input type="text" id="SourceTotalAmount" name="SourceTotalAmount" value="@SourceTotalAmount" class="sourcetotalamount validate[custom[integer]] monetary form-control input-sm" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-1 col-lg-1 form-group-container">
+                    <input type="text" id="DestinationMonetaryName" name="DestinationMonetaryName" value="@DestinationMonetaryName" class="form-control input-sm validate[required]" />
+                    <input type="hidden" id="DestinationMonetaryUnitID" name="DestinationMonetaryUnitID" value="@DestinationMonetaryUnitID" />
+                </div>
+                <div class="col-md-2 col-lg-2">
+                    <input type="text" id="DestinationAmount" name="DestinationAmount" value="@DestinationAmount" class="destinationamount validate[required,custom[integer]] monetary form-control input-sm" />
+                </div>
+                <div class="col-md-2 col-lg-2">
+                </div>
+                <div class="col-md-1 col-lg-1">
+                    <input type="text" id="DestinationCommission" name="DestinationCommission" value="@DestinationCommission" class="destinationcommission validate[custom[integer]] monetary form-control input-sm" />
+                </div>
+                <div class="col-md-1 col-lg-1">
+                    <input type="text" id="DestinationIntermediaryCommission" name="DestinationIntermediaryCommission" value="@DestinationIntermediaryCommission" class="destinationintermediarycommission validate[custom[integer]] monetary form-control input-sm" />
+                </div>
+                <div class="col-md-1 col-lg-1">
+                    <input type="text" id="DestinationCommissionRemain" name="DestinationCommissionRemain" value="@DestinationCommissionRemain" class="destinationcommissionremain validate[custom[integer]] monetary form-control input-sm" />
+                </div>
+                <div class="col-md-2 col-lg-2">
+                    <input type="text" id="DestinationTotalAmount" name="DestinationTotalAmount" value="@DestinationTotalAmount" class="destinationtotalamount validate[custom[integer]] monetary form-control input-sm" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-lg-12 col-md-12">
+                    <label for="Comments">Lang.Comments</label>
+                    <textarea id="Comments" name="Comments" class="form-control input-sm" rows="1">@Comments</textarea>
+                    <input type="checkbox" id="Status" name="Status" v="@Status" />
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

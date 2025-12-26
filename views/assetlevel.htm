@@ -1,0 +1,130 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.AssetLevel</div>
+    <div class="container">
+        <form id="detailForm" width="800" class="label1">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="Code" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Code</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Code" name="Code" value="@Code" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Title" name="Title" value="@Title" class="form-control input-sm validate[required]"/>
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="AssetLevelName" class="left-aligned-label col-xs-12 col-sm-4">Lang.AssetLevel</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="AssetLevelName" name="AssetLevelName" value="@AssetLevelName" class="form-control input-sm"/>
+                            <input type="hidden" id="AssetLevelID" name="AssetLevelID" value="@AssetLevelID"/>
+                        </div>
+                    </div>
+                </div>-->
+                <div class="col-xs-12 col-sm-6 form-group-container acc">
+                    <div class="form-group">
+                        <label for="AssetLevelTreePathName" class="left-aligned-label col-xs-12 col-one-sixth-aligned">Lang.AssetTreePathName</label>
+                        <div class="col-xs-12 col-five-sixth-aligned form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="AssetLevelTreePathName" name="AssetLevelTreePathName" value="@AssetLevelTreePathName" class="form-control validate[required]"/>
+                                <input type="hidden" id="AssetLevelTreePath" name="AssetLevelTreePath" value="@AssetLevelTreePath"/>
+                                <span class="input-group-btn">
+                                    <input type="button" id="AssetLevelSel" value="..." class="btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group-container acc">
+                    <div class="form-group">
+                        <label for="AssetLevelSumTreePathName" class="left-aligned-label col-xs-12 col-one-sixth-aligned">Lang.AssetSumTreePathName</label>
+                        <div class="col-xs-12 col-five-sixth-aligned form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="AssetLevelSumTreePathName" name="AssetLevelSumTreePathName" value="@AssetLevelSumTreePathName" class="form-control validate[required]"/>
+                                <input type="hidden" id="AssetLevelSumTreePath" name="AssetLevelSumTreePath" value="@AssetLevelSumTreePath"/>
+                                <span class="input-group-btn">
+                                    <input type="button" id="AssetLevelSumSel" value="..." class="btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group-container acc">
+                    <div class="form-group">
+                        <label for="AssetLevelCostTreePathName" class="left-aligned-label col-xs-12 col-one-sixth-aligned">Lang.CostTreePathName</label>
+                        <div class="col-xs-12 col-five-sixth-aligned form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="AssetLevelCostTreePathName" name="AssetLevelCostTreePathName" value="@AssetLevelCostTreePathName" class="form-control validate[required]"/>
+                                <input type="hidden" id="AssetLevelCostTreePath" name="AssetLevelCostTreePath" value="@AssetLevelCostTreePath"/>
+                                <span class="input-group-btn">
+                                    <input type="button" id="AssetLevelCostSel" value="..." class="btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group-container acc">
+                    <div class="form-group">
+                        <label for="AssetLevelProfitTreePathName" class="left-aligned-label col-xs-12 col-one-sixth-aligned">Lang.ProfitTreePathName</label>
+                        <div class="col-xs-12 col-five-sixth-aligned form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="AssetLevelProfitTreePathName" name="AssetLevelProfitTreePathName" value="@AssetLevelProfitTreePathName" class="form-control"/>
+                                <input type="hidden" id="AssetLevelProfitTreePath" name="AssetLevelProfitTreePath" value="@AssetLevelProfitTreePath"/>
+                                <span class="input-group-btn">
+                                    <input type="button" id="AssetLevelProfitSel" value="..." class="btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group-container acc">
+                    <div class="form-group">
+                        <label for="AssetLevelPrePaymentInsuranceTreePath" class="left-aligned-label col-xs-12 col-one-sixth-aligned">Lang.PrePaymentInsuranceTreePathName</label>
+                        <div class="col-xs-12 col-five-sixth-aligned form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="AssetLevelPrePaymentInsuranceTreePathName" name="AssetLevelPrePaymentInsuranceTreePathName" value="@AssetLevelPrePaymentInsuranceTreePathName" class="form-control"/>
+                                <input type="hidden" id="AssetLevelPrePaymentInsuranceTreePath" name="AssetLevelPrePaymentInsuranceTreePath" value="@AssetLevelPrePaymentInsuranceTreePath"/>
+                                <span class="input-group-btn">
+                                    <input type="button" id="AssetLevelPrePaymentInsuranceSel" value="..." class="btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group-container acc">
+                    <div class="form-group">
+                        <label for="AssetLevelInsuranceCostTreePathName" class="left-aligned-label col-xs-12 col-one-sixth-aligned">Lang.InsuranceCostTreePathName</label>
+                        <div class="col-xs-12 col-five-sixth-aligned form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="AssetLevelInsuranceCostTreePathName" name="AssetLevelInsuranceCostTreePathName" value="@AssetLevelInsuranceCostTreePathName" class="form-control"/>
+                                <input type="hidden" id="AssetLevelInsuranceCostTreePath" name="AssetLevelInsuranceCostTreePath" value="@AssetLevelInsuranceCostTreePath"/>
+                                <span class="input-group-btn">
+                                    <input type="button" id="AssetLevelInsuranceCostSel" value="..." class="btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+

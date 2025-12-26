@@ -1,0 +1,338 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript" ></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript" ></script>
+</head>
+<body>
+    <div class='popupTitle'>Lang.Basket</div>
+    <form id="detailForm">
+        <div class="container full-width">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+                        <input type="hidden" id="VendorID" name="VendorID" value="@VendorID" />
+                        <input type="hidden" id="DesiredEntryTaskID" name="DesiredEntryTaskID" value="@DesiredEntryTaskID" />
+                        <input type="hidden" id="IsBikeDelivery" name="IsBikeDelivery" value="@IsBikeDelivery" />
+                        <label for="NOSerial" class="left-aligned-label col-xs-12 col-sm-4">Lang.Code</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Code" name="Code" value="@Code" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Date" class="left-aligned-label col-xs-12 col-sm-4">Lang.BasketDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="BasketDate" name="BasketDate" value="@BasketDate" class="form-control input-sm dateSelect" />
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+        <div class="form-group">
+            <label for="Status" class="left-aligned-label tight col-xs-12 col-sm-4">Lang.Status</label>
+            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                <select id='Status' name='Status' v='@Status' disabled="disabled" class="chosen-select chosen-rtl">
+                    <option value='1'>Lang.GBNew2</option>
+                    <option value='2'>Lang.Confirmed</option>
+                    <option value='3'>Lang.BasketStatusCanceled</option>
+                </select>
+                <input type="hidden" id="HiddenStatus" name="Status" value="@Status"/>
+            </div>
+        </div>
+    </div>-->
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="AplicationType" class="left-aligned-label tight col-xs-12 col-sm-4">Lang.From</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select id='AplicationType' name='AplicationType' v='@AplicationType' disabled="disabled" class="chosen-select chosen-rtl">
+                                <option value='0'>Lang.WebSite</option>
+                                <option value='1'>Lang.AndroidApp</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PayStatus" class="left-aligned-label tight col-xs-12 col-sm-4">Lang.PayStatus</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select id='PayStatus' name='PayStatus' v='@PayStatus' disabled="disabled" class="chosen-select chosen-rtl">
+                                <option value='1'>Lang.NotPaid</option>
+                                <option value='2'>Lang.BasketPayStatusInPayment</option>
+                                <option value='3'>Lang.Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PayMethod" class="left-aligned-label tight col-xs-12 col-sm-4">Lang.PayMethod</label>
+                        <label class="lpaymethod hidden"></label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding hidden spaymethod">
+                            <select id='PayMethod' name='PayMethod' v='@PayMethod' class="chosen-select chosen-rtl">
+                                <option value='1'>Lang.BasketPayMethodOnline</option>
+                                <option value='2'>Lang.Wallet</option>
+                                <option value='3'>Lang.PayMethodCash</option>
+                                <option value='4'>Lang.PayMethodBank</option>
+                                <option value='5'>Lang.PayOnDelivery</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="UserName" class="left-aligned-label col-xs-12 col-sm-4">Lang.User</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="UserName" name="UserName" value="@UserName" readonly="readonly" class="form-control input-sm" />
+                            <input type="hidden" id="UserID" name="UserID" value="@UserID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DiscountCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.DiscountCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="DiscountCode" name="DiscountCode" value="@DiscountCode" readonly="readonly" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container basket">
+                    <div class="form-group">
+                        <label for="TotalNum" class="left-aligned-label col-xs-12 col-sm-4">Lang.TotalAmount</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TotalNum" name="TotalNum" value="@TotalNum" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TotalPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.TotalPrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TotalPrice" name="TotalPrice" value="@TotalPrice" readonly="readonly" class="monetary validate[custom[integer]] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="CouponPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.CouponPrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="CouponPrice" name="CouponPrice" value="@CouponPrice" class="form-control input-sm monetary validate[custom[integer]]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container basket">
+                    <div class="form-group">
+                        <label for="ShipmentPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.ShipmentPrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="ShipmentPrice" name="ShipmentPrice" value="@ShipmentPrice" class="form-control input-sm monetary validate[custom[integer]]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TotalDiscount" class="left-aligned-label col-xs-12 col-sm-4">Lang.TotalDiscount</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TotalDiscount" name="TotalDiscount" value="@TotalDiscount" readonly="readonly" class="monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TotalPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.PayPrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="FinalPrice" name="FinalPrice" value="@FinalPrice" readonly="readonly" class="monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TotalPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.PayAmount</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="PaidPrice" name="PaidPrice" value="@PaidPrice" class="monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container DesiredDocNo notguildtrustfrom basket">
+                    <div class="form-group">
+                        <label for="DeliveryTime" class="left-aligned-label col-xs-12 col-sm-4">Lang.DeliveryTime</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="DeliveryTime" name="DeliveryTime" value="@DeliveryTime" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container DesiredDocNo notguildtrustfrom basket">
+                    <div class="form-group">
+                        <label for="DeliveryTime" class="left-aligned-label col-xs-12 col-sm-4">Lang.SendOption</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="SendOption" name="SendOption" value="@SendOption" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container DesiredDocNo notguildtrustfrom basket">
+                    <div class="form-group">
+                        <label for="DeliveryTime" class="left-aligned-label col-xs-12 col-sm-4">Lang.Aggregate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="checkbox" id="MultiVendor" name="MultiVendor" v="@MultiVendor" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container DesiredDocNo notguildtrustfrom basket">
+                    <div class="form-group">
+                        <label for="DeliveryLongitude" class="left-aligned-label col-xs-12 col-sm-4">Lang.Longitude</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="DeliveryLongitude" name="DeliveryLongitude" value="@DeliveryLongitude" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container DesiredDocNo notguildtrustfrom basket">
+                    <div class="form-group">
+                        <label for="DeliveryLatitude" class="left-aligned-label col-xs-12 col-sm-4">Lang.Latitude</label>
+                        <div class="col-xs-12 col-sm-6 form-col-without-padding">
+                            <input type="text" id="DeliveryLatitude" name="DeliveryLatitude" value="@DeliveryLatitude" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                        <div class="col-xs-12 col-sm-2 form-col-without-padding">
+                            <a href="http://maps.google.com/maps?q=@DeliveryLatitude,@DeliveryLongitude" target="_blank"><img src='img/Map.png' /></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="row basket">
+            <div class="col-xs-12 form-group-container">
+                <div class="form-group">
+                    <label for="DeliveryAddress" class="left-aligned-label col-xs-12 col-one">Lang.DeliveryAddress</label>
+                    <div class="col-xs-12 col-eleven form-col-without-padding">
+                        <textarea id="DeliveryAddress" name="DeliveryAddress" class="baskettext form-control input-sm" rows="1">@DeliveryAddress</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row bikedelivery">
+            <div class="col-xs-12 form-group-container">
+                <div class="form-group">
+                    <label for="Beginning" class="left-aligned-label col-xs-12 col-one">Lang.Beginning</label>
+                    <div class="col-xs-12 col-eleven form-col-without-padding">
+                        <textarea id="Beginning" name="Beginning" class="baskettext form-control input-sm" rows="1">@Beginning</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row bikedelivery">
+            <div class="col-xs-12 form-group-container">
+                <div class="form-group">
+                    <label for="BeginningPhoneNumber" class="left-aligned-label col-xs-12 col-one">Lang.BeginningPhoneNumber</label>
+                    <div class="col-xs-12 col-eleven form-col-without-padding">
+                        <textarea id="BeginningPhoneNumber" name="BeginningPhoneNumber" class="baskettext form-control input-sm" rows="1">@BeginningPhoneNumber</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row bikedelivery">
+            <div class="col-xs-12 form-group-container">
+                <div class="form-group">
+                    <label for="Destination" class="left-aligned-label col-xs-12 col-one">Lang.Destination</label>
+                    <div class="col-xs-12 col-eleven form-col-without-padding">
+                        <textarea id="Destination" name="Destination" class="baskettext form-control input-sm" rows="1">@Destination</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="row bikedelivery">
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for="DestinationPhoneNumber" class="left-aligned-label col-xs-12 col-one">Lang.DestinationPhoneNumber</label>
+                        <div class="col-xs-12 col-eleven form-col-without-padding">
+                            <textarea id="DestinationPhoneNumber" name="DestinationPhoneNumber" class="baskettext form-control input-sm" rows="1">@DestinationPhoneNumber</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label col-xs-12 col-one">Lang.Comments</label>
+                        <div class="col-xs-12 col-eleven form-col-without-padding">
+                            <textarea id="Comments" name="Comments" class="baskettext form-control input-sm" rows="1">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for="VendorMsg" class="left-aligned-label col-xs-12 col-one">Lang.VendorMsg</label>
+                        <div class="col-xs-12 col-eleven form-col-without-padding">
+                            <textarea id="VendorMsg" name="VendorMsg" class="baskettext form-control input-sm" rows="1">@VendorMsg</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row basketitemsum">
+                <legend>Lang.BasketItemSum</legend>
+                <div class="col-xs-12">
+                    <table id="flexisum" style="display: none;"></table>
+                </div>
+            </div>
+        <div class="row margin-10-top margin-10-bottom basket">
+            <div class="col-xs-12 visible-xs-block visible-sm-block margin-5-bottom">
+                <a class="btn btn-sm btn-primary btn-block add">
+                    Lang.AddNewRow
+                    <span class="glyphicon glyphicon-plus"></span>
+                </a>
+            </div>
+            <div class="col-xs-12">
+                <div class="yscroll compact detail" style="max-height: 280px;">
+                    <div class="dummyth">
+                        <div></div>
+                    </div>
+                    <table id="tableItems" class="awesome-table table-with-border zebra headerfixed">
+                        <tr class='th'>
+                            <td class="row-cell">Lang.Row
+                                <div>Lang.Row</div></td>
+                            <td class="width-200 align-center vendorname">Lang.Vendor
+                                <div>Lang.Vendor</div></td>
+                            <td class="width-200 align-center">Lang.Service
+                                <div>Lang.Service</div></td>
+                            <td class="width-140 align-center">
+                                <div>Lang.Num</div></td>
+                            <td class="width-100 acc align-center">
+                                <div>Lang.Price</div></td>
+                            <td class="width-100 acc align-center">
+                                <div>Lang.TotalPrice</div></td>
+                            <td class="action-cell">
+                                <div><img src="img/add.gif" class="add"/>
+                                </div></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="row alert-warning">
+            <!--<div class="col-xs-12 col-sm-6 col-md-6 col-lg-5 form-group-container transDiv">
+                <div class="form-group">
+                    <label for="Comments" class="left-aligned-label col-xs-12 col-two">Lang.ConfirmTaskMsg</label>
+                    <div class="col-xs-12 col-ten form-col-without-padding">
+                        <textarea id="ConfirmTaskMsg" name="ConfirmTaskMsg" class="form-control input-sm" rows="1" placeholder="Lang.ConfirmTaskMsgPH"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 form-group-container transDiv">
+                <div class="form-group">
+                    <label for="ChooseFile" class="left-aligned-label col-xs-12 col-two">Lang.FileName</label>
+                    <div class="col-xs-12 col-ten form-col-without-padding">
+                        <input type="file" id="ChooseFile" name="ChooseFile" class='' /><a href='#' id='StartUpload'>Lang.Send</a>
+                        <input type="hidden" id="FileName" name="FileName" />
+                        <span id="FileNameDisplay"></span>
+                    </div>
+                </div>
+            </div>-->
+            <div class="col-lg-12 col-xs-12" id="workflowtasks">
+            </div>
+        </div>
+        </div>
+    </form>
+</body>
+</html>

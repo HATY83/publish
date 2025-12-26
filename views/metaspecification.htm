@@ -1,0 +1,55 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.MetaSpecification</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="Parent" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Parent</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Parent" name="Parent" value="@Parent" class="form-control input-sm" />
+                            <input id="ParentID" type="hidden" name="ParentID" value="@ParentID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Title" name="Title" value="@Title" class="validate[required] form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="SelectionType" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.SelectionType</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="SelectionType" name="SelectionType" v="@SelectionType" class="chosen-select chosen-rtl">
+                                <option value="0">تک مقداری</option>
+                                <option value="1">چند مقداری</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Priority" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Priority</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Priority" name="Priority" value="@Priority" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

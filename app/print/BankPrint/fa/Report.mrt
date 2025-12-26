@@ -1,0 +1,228 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="1">
+      <PayCheckView Ref="2" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>PayCheckView</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="22">
+          <value>Amount,مبلغ_x0020_چک_x0020_به_x0020_عدد,System.Decimal</value>
+          <value>AmountText,مبلغ_x0020_چک_x0020_به_x0020_حروف,System.String</value>
+          <value>DueDate,تاریخ_x0020_سررسید_x0020_چک_x0020_میلادی,System.DateTime</value>
+          <value>DueDateJalali,تاریخ_x0020_سررسید_x0020_چک_x0020_شمسی,System.String</value>
+          <value>DueDateJalaliText,تاریخ_x0020_سررسید_x0020_چک_x0020_شمسی_x0020_به_x0020_حروف,System.String</value>
+          <value>ReceiverID,System.Int32</value>
+          <value>ReceiverName,گیرنده_x0020_چک,System.String</value>
+          <value>BankPrintID,System.Int32</value>
+          <value>BankPrintTitle,System.String</value>
+          <value>BaseTemplate,System.String</value>
+          <value>UserID,System.Int32</value>
+          <value>No,System.String</value>
+          <value>PayDate,System.DateTime</value>
+          <value>PayDateJalali,System.String</value>
+          <value>Serial,System.String</value>
+          <value>Comments,System.String</value>
+          <value>BranchName,System.String</value>
+          <value>RealBankName,System.String</value>
+          <value>ReceiverRealName,System.String</value>
+          <value>PersonForPrint,System.String</value>
+          <value>RecieverOrPersonForPrint,System.String</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>019cd5ca2fd34fdb9a38d3c2226f8264</Guid>
+        <Name>PayCheckView</Name>
+      </PayCheckView>
+    </BusinessObjects>
+    <Databases isList="true" count="0" />
+    <DataSources isList="true" count="0" />
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Variables isList="true" count="5">
+      <value>,ActualRemain,ActualRemain,System.Decimal,_x0030_.00,False,False</value>
+      <value>,Logo,Logo,System.String,http:_x002F__x002F_192.168.2.36_x002F_latest_x002F_files_x002F_config_x002F_mercedes.png,False,False</value>
+      <value>,Comment,Comment,System.String,,False,False</value>
+      <value>,ReportTitle,ReportTitle,System.String,BankPrint,False,False</value>
+      <value>,Today,Today,System.String,_x0031_394_x002F_12_x002F_22,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="1">
+    <Page1 Ref="3" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="7">
+        <imgCheck Ref="4" type="Image" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>5.04,2.19,6.25,3.34</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Enabled>False</Enabled>
+          <Image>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/j//ALgf8H/lj/o/+F/7n/iwO33pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgD/Ou9OTyBf7pcfsUYM/Mz9YeQQF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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</Image>
+          <Locked>True</Locked>
+          <Name>imgCheck</Name>
+          <Page isRef="3" />
+          <Parent isRef="3" />
+          <Printable>False</Printable>
+        </imgCheck>
+        <Text1 Ref="5" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>10.3,3.1,0.7,0.35</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,14</Font>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text1</Name>
+          <Page isRef="3" />
+          <Parent isRef="3" />
+          <Text>{PayCheckView.DueDateJalali}</Text>
+          <TextBrush>Black</TextBrush>
+          <VertAlignment>Center</VertAlignment>
+        </Text1>
+        <Text2 Ref="6" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>6.6,3.1,3,0.35</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,14</Font>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text2</Name>
+          <Page isRef="3" />
+          <Parent isRef="3" />
+          <Text>{PayCheckView.DueDateJalaliText}</Text>
+          <TextBrush>Black</TextBrush>
+          <VertAlignment>Center</VertAlignment>
+        </Text2>
+        <Text3 Ref="7" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>6.8,3.5,3.3,0.35</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,14</Font>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text3</Name>
+          <Page isRef="3" />
+          <Parent isRef="3" />
+          <Text>{PayCheckView.AmountText}</Text>
+          <TextBrush>Black</TextBrush>
+          <VertAlignment>Center</VertAlignment>
+        </Text3>
+        <Text4 Ref="8" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>7.3,3.85,3.3,0.35</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,14</Font>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text4</Name>
+          <Page isRef="3" />
+          <Parent isRef="3" />
+          <Text>{PayCheckView.RecieverOrPersonForPrint}</Text>
+          <TextBrush>Black</TextBrush>
+          <VertAlignment>Center</VertAlignment>
+        </Text4>
+        <Text5 Ref="9" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>9.5,4.31,1.4,0.35</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,14</Font>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text5</Name>
+          <Page isRef="3" />
+          <Parent isRef="3" />
+          <Text>{PayCheckView.Amount}***</Text>
+          <TextBrush>Black</TextBrush>
+          <TextFormat Ref="10" type="CustomFormat" isKey="true">
+            <StringFormat>###,###.####</StringFormat>
+          </TextFormat>
+          <VertAlignment>Center</VertAlignment>
+        </Text5>
+        <Text6 Ref="11" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>5.1,5.2,3.4,0.3</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,14</Font>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text6</Name>
+          <Page isRef="3" />
+          <Parent isRef="3" />
+          <Text>/چک بدون خط خوردگی و پشت نویسی می باشد/</Text>
+          <TextBrush>Black</TextBrush>
+          <VertAlignment>Center</VertAlignment>
+        </Text6>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>0656bb89fa664ccdb21222fb1de04da6</Guid>
+      <Margins>0.4,0,0.4,0.39</Margins>
+      <Name>Page1</Name>
+      <Orientation>Landscape</Orientation>
+      <PageHeight>8.27</PageHeight>
+      <PageWidth>11.69</PageWidth>
+      <PaperSize>A4</PaperSize>
+      <Report isRef="0" />
+      <Watermark Ref="12" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+  </Pages>
+  <PrinterSettings Ref="13" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>7/2/2016 12:47:44 PM</ReportChanged>
+  <ReportCreated>4/26/2015 9:22:15 AM</ReportCreated>
+  <ReportFile>E:\projects\accounting\app\print\BankPrint\fa\Report.mrt</ReportFile>
+  <ReportGuid>7b55503546e4418d9fca514264ff0ce9</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Inches</ReportUnit>
+  <ReportVersion>2012.1.1300</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="1">
+    <Mitra Ref="14" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,14</Font>
+      <Name>Mitra</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra>
+  </Styles>
+</StiSerializer>

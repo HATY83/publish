@@ -1,0 +1,61 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.PercentagePricing</div>
+    <div class="container">
+        <form id="detailForm">
+            <div id="Message" class="successMessage"></div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="STIDs" name="STIDs" value="@STIDs" />
+                        <label for="ServiceTypeName" class="left-aligned-label col-xs-12 col-sm-4"><input type="radio" name="rowSelector" value="row1" onclick="toggleRow('row1')" checked=checked /> Lang.ServiceType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="ServiceTypeName" name="ServiceTypeName" value="@ServiceTypeName" class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="ServiceTypeCode" name="ServiceTypeCode" value="@ServiceTypeCode" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="GMIDs" name="GMIDs" value="@GMIDs" />
+                        <label for="GroupingMemberName" class="left-aligned-label col-xs-12 col-sm-4"><input type="radio" name="rowSelector" value="row2" onclick="toggleRow('row2')" /> Lang.CommoditisGroupLable</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="GroupingMemberName" name="GroupingMemberName" value="@GroupingMemberName" disabled=disabled class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="GroupingMemberCode" name="GroupingMemberCode" value="@GroupingMemberCode" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Percentage" class="left-aligned-label col-xs-12 col-sm-4">Lang.PercentageOfPriceIncrease</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Percentage" name="Percentage" value="@Percentage" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script>
+        function toggleRow(rowId) {
+            $("#ServiceTypeName").prop('disabled', rowId === 'row1' ? false : true);
+            $("#GroupingMemberName").prop('disabled', rowId === 'row2' ? false : true);
+            $("#ServiceTypeName").val('');
+            $("#ServiceTypeCode").val('');
+            $("#GroupingMemberName").val('');
+            $("#GroupingMemberCode").val('');
+        }
+    </script>
+</body>
+</html>

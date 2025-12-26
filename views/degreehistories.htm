@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <table id="flexi" style="display: none;">
+    </table>
+    <script type="text/javascript">
+        function doCommand(com, grid) {
+            generalCommand(com, grid);
+        }
+        function run() {
+            var _url = 'service.asmx/GetList?table=' + _Context.table + '&qd=' + _Context.query + appendTime();
+            //alert(_url);
+            $("#flexi").flexigrid
+                (
+                {
+                    url: _url,
+                    dataType: 'xml',
+                    colModel:
+                    [
+                        { display: 'ID', name: 'ID', width: 10, sortable: false, align: 'left', hide: true },
+                        { display: Lang.Row, name: 'ZeilNummer', width: 20, sortable: false, align: 'left' },
+                        { display: Lang.StartDate, name: 'StartDate', width: 120, sortable: true, align: 'left' },
+                        { display: Lang.EndDate, name: 'EndDate', width: 120, sortable: true, align: 'left' },
+                        { display: Lang.DegreeField, name: 'DegreeFieldName', width: 120, sortable: true, align: 'left' },
+                        { display: Lang.Confirm, name: 'Accepted', width: 40, sortable: false, align: 'left', process: editLink },
+                        { display: Lang.Enabled, name: 'Enabled', width: 40, sortable: false, align: 'left', hide: hideColumn("personnel", "degreehistory", "edit"), process: editLink },
+                        { display: Lang.Edit, name: 'Edit', width: 40, sortable: false, align: 'left', hide: hideColumn("personnel", "degreehistory", "delete"), process: editLink },
+                        { display: Lang.ColDel, name: 'Del', width: 40, sortable: false, align: 'left', process: delLink }
+                    ],
+                    buttons:
+                    [
+                       { name: Lang.GBNew, bclass: 'new', onpress: doCommand, onaccess: hasAccess("personnel", "degreehistory", "new") },
+                       { name: Lang.Edit, bclass: 'edit', onpress: doCommand, onaccess: hasAccess("personnel", "degreehistory", "edit") },
+                       { name: Lang.ColDel, bclass: 'delete', onpress: doCommand, onaccess: hasAccess("personnel", "degreehistory", "delete") },
+                       { name: Lang.GBExcel, bclass: 'excel', onpress: doCommand }
+                    ],
+                    searchitems:
+                    [
+                        { display: Lang.Personnel, name: 'PersonnelName', isdefault: true }
+                    ],
+                    sortname: "PersonnelName",
+                    sortorder: "asc",
+                    usepager: true,
+                    title: _Context.title,
+                    useRp: true,
+                    rp: gridRp,
+                    showTableToggleBtn: gridToggle,
+                    width: gridWidth,
+                    height: gridHeight, resizable: gridResizable,
+                    singleSelect: false,
+                    onDoubleClick: function (row, grid, options) {
+                        var id = row.id.substring(3);
+                        show(id);
+                    }
+                }
+                );
+        }
+
+        function showcallback(v, m, f) {
+            return generalShowcallback(v, m, f, 'degreehistoryupdate', 'degreehistoryinsert', _Context.table);
+        }
+        function show(id) {
+            _Context.id = id;
+            var _url = 'get.aspx?op=GetHtml&table=' + _Context.table + '&qd=' + _Context.query + '&id=' + id + appendTime();
+            var btns = getDefaultButtons();
+            $.ajax({
+                url: _url,
+                type: 'GET',
+                success: function (html) {
+                    $.prompt(html, {
+                        submit: showcallback,
+                        buttons: btns,
+                        focus: 1
+                    });
+                },
+                error: ajaxError
+            });
+        }
+        $(function () {
+            $('.body').addClass('basics');
+        });
+    </script>
+</body>
+</html>

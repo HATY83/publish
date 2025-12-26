@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+</head>
+<body>
+
+    <div id='bar' class="mb-3">  </div>
+    <div class="branchname">
+        <input type="hidden" id="BranchID" name="BranchID" value="@BranchID" />
+        <label id="BranchError" class="error-title"></label>
+        <span class="choosBranchLabel">Lang.SelectBranch</span>
+    </div>
+    <div class="first-distance">
+        <span>Lang.FirstPeriod</span>
+        <div class="row">
+            <div class="col-lg-4 form-group-container">
+                <div class="form-group">
+                    <label for='toDate' class="left-aligned-label col-xs-12 col-sm-4">Lang.FromDate</label>
+                    <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                        <input type="text" id="fromDate" name="fromDate" value="@fromDate" class='validate[required] dateSelect form-control input-sm' />
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 form-group-container">
+                <div class="form-group">
+                    <label for='toDate' class="left-aligned-label col-xs-12 col-sm-4">Lang.ToDate</label>
+                    <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                        <input type="text" id="toDate" name="toDate" value="@toDate" class='validate[required] dateSelect form-control input-sm' />
+                    </div>
+                    <div class="col-xs-12 col-sm-1 form-col-without-padding">
+                        &nbsp;
+                        <input type="checkbox" id="CalcOnFirstPeriod" title="Lang.CalcOnFirstPeriod" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="second-distance">
+        <span>Lang.SecondPeriod</span>
+        <div class="row">
+            <div class="col-lg-4 form-group-container">
+                <div class="form-group">
+                    <label for='toDate2' class="left-aligned-label col-xs-12 col-sm-4">Lang.FromDate</label>
+                    <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                        <input type="text" id="fromDate2" name="fromDate2" value="@fromDate2" class='validate[required] dateSelect form-control input-sm' />
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 form-group-container">
+                <div class="form-group">
+                    <label for='toDate2' class="left-aligned-label col-xs-12 col-sm-4">Lang.ToDate</label>
+                    <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                        <input type="text" id="toDate2" name="toDate2" value="@toDate2" class='validate[required] dateSelect form-control input-sm' />
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 form-group-container">
+                <button type="button" id="LoadReviewReport" class="btn btn-info btn-xs w-100">
+                    Lang.Show
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="loader-gif position-relative">
+        <img src="img/spinner.gif" />
+    </div>
+    <div class="container-fluid centered-tds handle-width">
+        <!--<hr style="height:3px; border-width: 2px;margin-left:20px;margin-right:20px;" />-->
+        <table id="Services" class="table table-striped table-bordered" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th>Lang.Row</th>
+                    <th>Lang.Type</th>
+                    <th>Lang.Code</th>
+                    <th>Lang.GenericCode</th>
+                    <th>Lang.Title</th>
+                    <th>Lang.Sale Lang.FirstPeriod</th>
+                    <th>Lang.Sale Lang.SecondPeriod</th>
+                    <th>Lang.TotalInventory</th>
+                    <th id="RequiredAmount">Lang.ExcessOrDeficit Lang.Ratio Lang.To2 Lang.SecondPeriod</th>
+                    <th id="Deterioration">Lang.Deterioration Lang.Ratio Lang.To2 Lang.SecondPeriod</th>
+                    <th>Lang.Branch</th>
+                </tr>
+            </thead>
+            <tfoot style="display:table-header-group !important;">
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</body>
+</html>

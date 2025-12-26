@@ -1,0 +1,81 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle"></div>
+    <div class="container">
+        <form id="detailForm1" class="regular-form modern-form position-relative">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-4"></div>
+                <div class="col-xs-12 col-sm-10 col-md-4">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 form-group-container">
+                            <div class="form-group d-flex align-items-center margin-0-bottom position-relative">
+                                <input type="hidden" id="ID" name="ID" value="@ID" />
+                                <label for="Title" class="left-aligned-label control-label width-10-percent">Lang.Parent</label>
+                                <div class="form-col-without-padding full-width">
+                                    <input type="text" id="ParentGroupName" name="ParentGroupName" value="@ParentGroupName" class="form-control input-sm" />
+                                    <input id="ParentGroupID" type="hidden" name="ParentGroupID" value="@ParentGroupID" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 form-group-container">
+                            <div class="form-group d-flex align-items-center margin-0-bottom position-relative">
+                                <label for="Title" class="left-aligned-label control-label width-10-percent">Lang.Name</label>
+                                <div class="form-col-without-padding full-width">
+                                    <input type="text" id="Title" name="Title" value="@Title" class="validate[required] form-control input-sm" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 form-group-container">
+                            <div class="form-group d-flex align-items-center margin-0-bottom position-relative">
+                                <label for="Code" class="left-aligned-label control-label width-10-percent">Lang.Code</label>
+                                <div class="form-col-without-padding full-width">
+                                    <input type="text" id="Code" name="Code" value="@Code" class="form-control input-sm" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 form-group-container">
+                            <div class="form-group d-flex align-items-center margin-0-bottom position-relative">
+                                <label for="Color" class="left-aligned-label control-label width-10-percent">Lang.Color</label>
+                                <div class="form-col-without-padding full-width">
+                                    <input type="text" id="Color" name="Color" value="@Color" class="color form-control input-sm" style="background-color:#@Color" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 form-group-container">
+                            <div class="form-group d-flex align-items-center margin-0-bottom position-relative">
+                                <label for="Comments" class="left-aligned-label control-label width-10-percent">Lang.Comments</label>
+                                <div class="form-col-without-padding full-width">
+                                    <textarea id="Comments" name="Comments" rows="3" class="form-control">@Comments</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-4"></div>
+            </div>
+            <script language="javascript">
+                function autoPostPack(event, data, formatted) {
+                    $(event.target).next().val(data[0]);
+                }
+                $(function () {
+                    $('.popupTitle').html(_Context.title);
+                    if (_Context.isAccountingVer) {
+                        $('.noacc').hide();
+                        $('.noacc').removeClass('validate[required,numeric]');
+                    }
+
+                    autoComplete('PersonnelGroup', 'personnelgroupparentauto', "#ParentGroupName", "#ParentGroupID", autoPostPack);
+                    insertValidation();
+                });
+            </script>
+        </form>
+    </div>
+</body>
+</html>

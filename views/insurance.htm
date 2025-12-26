@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript" />
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript" />
+</head>
+<body>
+    <div class='popupTitle'>Lang.Insurance</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <input type="hidden" id="ID" name="ID" value="@ID" />
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Title" name="Title" value="@Title" class="form-control input-sm validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="InsuranceOrganizationName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InsuranceOrganization</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="InsuranceOrganizationName" name="InsuranceOrganizationName" value="@InsuranceOrganizationName" class="form-control input-sm validate[required] ac_input" />
+                            <input type="hidden" id="InsuranceOrganizationID" name="InsuranceOrganizationID" value="@InsuranceOrganizationID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Code</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Code" name="Code" value="@Code" class="form-control input-sm validate[required]" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StandardCode" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.StandardCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="StandardCode" name="StandardCode" value="@StandardCode" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="InsuranceTypeName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InsuranceType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="InsuranceTypeName" name="InsuranceTypeName" value="@InsuranceTypeName" class="form-control input-sm ac_input validate[required]" />
+                            <input type="hidden" id="InsuranceTypeID" name="InsuranceTypeID" value="@InsuranceTypeID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="FranchisType" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.FranchisType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select name="FranchisType" id="FranchisType" v="@FranchisType" class="form-control input-sm">
+                                <option value="0">Lang.Price</option>
+                                <option value="1">Lang.Percent</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="FranchisB" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.BedriddenFrunshize</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="FranchisB" name="FranchisB" value="@FranchisB" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="FranchisS" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.SandalFrunshize</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="FranchisS" name="FranchisS" value="@FranchisS" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="GovDifference" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.GovDifference</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="GovDifference" name="GovDifference" value="@GovDifference" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DiskCode" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DiscetCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="DiskCode" name="DiskCode" value="@DiskCode" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DiskFileName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.FileName</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="DiskFileName" name="DiskFileName" value="@DiskFileName" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <div class="col-sm-4">&nbsp;</div>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <label class="pull-left-sm pull-left-md pull-left-lg">
+                                <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.Enabled</span>
+                                <input type="checkbox" id="Enabled" name="Enabled" v="@Enabled" class="ios-switch" />
+                                <div class="switch"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 form-group-container">
+                    <div class="form-group">
+                        <label for="TreePathName" class="left-aligned-label control-label col-xs-12 col-sm-2">Lang.Topic</label>
+                        <div class="col-xs-12 col-sm-10 form-col-without-padding">
+                            <input type="text" id="TreePathName" name="TreePathName" value="@TreePathName" class="form-control input-sm ac_input" />
+                            <input type="hidden" id="TreePath" name="TreePath" value="@TreePath" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <script language="javascript">
+                $(function () {
+                    setChecked("#Enabled");
+                    // ------------------------------------------
+                    autoComplete('InsuranceOrganization', 'enumauto', '#InsuranceOrganizationName', '#InsuranceOrganizationID');
+                    autoComplete('InsuranceType', 'enumauto', '#InsuranceTypeName', '#InsuranceTypeID');
+
+                    autoComplete('Trees', 'treesauto', '#TreePathName', '#TreePath');
+                    setValue("#FranchisType");
+                    // binds form submission and fields to the validation engine
+                    insertValidation();
+                });
+            </script>
+        </form>
+    </div>
+</body>
+</html>

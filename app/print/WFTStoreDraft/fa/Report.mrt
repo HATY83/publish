@@ -1,0 +1,1066 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="4">
+      <StoreDraftView Ref="2" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>StoreDraftView</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="106">
+          <value>ID,System.Int32</value>
+          <value>Date,System.DateTime</value>
+          <value>DateJalali,System.String</value>
+          <value>PersonnelID,System.Int32</value>
+          <value>StoreID,System.Int32</value>
+          <value>Comments,System.String</value>
+          <value>FileServiceID,System.Int32</value>
+          <value>WardID,System.Int32</value>
+          <value>AccepterID,System.Int32</value>
+          <value>FinanceYearID,System.Int32</value>
+          <value>IsTrust,System.Boolean</value>
+          <value>NOSerial,System.String</value>
+          <value>UserID,System.Int32</value>
+          <value>WorkflowStatus,System.Int32</value>
+          <value>BuyerID,System.Int32</value>
+          <value>OweTreePath,System.String</value>
+          <value>DueTreePath,System.String</value>
+          <value>TotalPrice,System.Decimal</value>
+          <value>TotalDiscount,System.Decimal</value>
+          <value>TotalTax,System.Decimal</value>
+          <value>VAT,System.Decimal</value>
+          <value>ShipmentPrice,System.Decimal</value>
+          <value>SellerShipment,System.Boolean</value>
+          <value>VisitorID,System.Int32</value>
+          <value>Pursant,System.Decimal</value>
+          <value>PayMethod,System.Int32</value>
+          <value>PayMethodText,System.String</value>
+          <value>CheckProps,System.String</value>
+          <value>FactorDate,System.DateTime</value>
+          <value>FactorDateJalali,System.String</value>
+          <value>FactorDateTime,System.String</value>
+          <value>StoreKeeperID,System.Int32</value>
+          <value>AccountantID,System.Int32</value>
+          <value>CheckID,System.Int32</value>
+          <value>IsInternal,System.Boolean</value>
+          <value>ProgramID,System.Int32</value>
+          <value>CashPrice,System.Decimal</value>
+          <value>CashTreePath,System.String</value>
+          <value>CheckPrice,System.Decimal</value>
+          <value>CheckTreePath,System.String</value>
+          <value>OwedPrice,System.Decimal</value>
+          <value>OwedTreePath,System.String</value>
+          <value>ShipmentTreePath,System.String</value>
+          <value>DesiredEntryTaskID,System.Int32</value>
+          <value>OfferDiscount,System.Decimal</value>
+          <value>PayAllowedDays,System.Int32</value>
+          <value>OweTreePathName,System.String</value>
+          <value>OweTopicCode,System.String</value>
+          <value>OweTopicTitle,System.String</value>
+          <value>DueTreePathName,System.String</value>
+          <value>DueTopicCode,System.String</value>
+          <value>DueTopicTitle,System.String</value>
+          <value>PersonnelName,System.String</value>
+          <value>StoreName,System.String</value>
+          <value>WardName,System.String</value>
+          <value>AccepterName,System.String</value>
+          <value>TaskName,System.String</value>
+          <value>FinanceYearName,System.String</value>
+          <value>VisitorName,System.String</value>
+          <value>BuyerName,System.String</value>
+          <value>StoreKeeperName,System.String</value>
+          <value>AccountantName,System.String</value>
+          <value>CheckName,System.String</value>
+          <value>TotalAmount,System.Double</value>
+          <value>VoucherID,System.Int32</value>
+          <value>VoucherNo,System.String</value>
+          <value>CashTreePathName,System.String</value>
+          <value>CashTopicCode,System.String</value>
+          <value>CashTopicTitle,System.String</value>
+          <value>CheckTreePathName,System.String</value>
+          <value>CheckTopicCode,System.String</value>
+          <value>CheckTopicTitle,System.String</value>
+          <value>OwedTreePathName,System.String</value>
+          <value>OwedTopicCode,System.String</value>
+          <value>OwedTopicTitle,System.String</value>
+          <value>ShipmentTreePathName,System.String</value>
+          <value>ShipmentTopicCode,System.String</value>
+          <value>OfferCashPrice,System.Decimal</value>
+          <value>OfferBankPrice,System.Decimal</value>
+          <value>OfferCheck1Price,System.Decimal</value>
+          <value>OfferCheck2Price,System.Decimal</value>
+          <value>BuyerNameComment,System.String</value>
+          <value>WorkFlowStatusText,System.String</value>
+          <value>IsTrusText,System.String</value>
+          <value>IsInternalText,System.String</value>
+          <value>SumDeliveredAmount,System.Double</value>
+          <value>SumTotalPrice,System.Decimal</value>
+          <value>GrandTotalText,System.String</value>
+          <value>CashDiscount,System.Decimal</value>
+          <value>BankDiscount,System.Decimal</value>
+          <value>Check1Discount,System.Decimal</value>
+          <value>Check2Discount,System.Decimal</value>
+          <value>OfferCashPriceTotal,System.Decimal</value>
+          <value>OfferBankPriceTotal,System.Decimal</value>
+          <value>OfferCheck1PriceTotal,System.Decimal</value>
+          <value>OfferCheck2PriceTotal,System.Decimal</value>
+          <value>SumDiscount,System.Decimal</value>
+          <value>SumActualDiscount,System.Decimal</value>
+          <value>SumTax,System.Decimal</value>
+          <value>SumActualTax,System.Decimal</value>
+          <value>SumSingleVAT,System.Decimal</value>
+          <value>SumActualSingleVAT,System.Decimal</value>
+          <value>GrandTotal,System.Decimal</value>
+          <value>ShellerShipmentText,System.String</value>
+          <value>AppName,System.String</value>
+          <value>ShipmentTopicTitle,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>fd4faaaacd1446abbe81b110c8e6fdaf</Guid>
+        <Name>StoreDraftView</Name>
+      </StoreDraftView>
+      <Items Ref="3" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>Items</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="30">
+          <value>ID,System.Int32</value>
+          <value>StoreDraftID,System.Int32</value>
+          <value>DistReportID,System.Int32</value>
+          <value>RequestedAmount,System.Double</value>
+          <value>DeliveredAmount,System.Double</value>
+          <value>UnitID,System.Int32</value>
+          <value>Price,System.Decimal</value>
+          <value>Discount,System.Decimal</value>
+          <value>Tax,System.Decimal</value>
+          <value>Comments,System.String</value>
+          <value>SingleVAT,System.Decimal</value>
+          <value>Source,System.Int32</value>
+          <value>UnitCurrencyConverter,System.Int32</value>
+          <value>SalesManCommission,System.Decimal</value>
+          <value>BasePrice,System.Decimal</value>
+          <value>Profit,System.Decimal</value>
+          <value>SaleTypeID,System.Int32</value>
+          <value>StoreServiceName,System.String</value>
+          <value>UnitName,System.String</value>
+          <value>SaleTypeName,System.String</value>
+          <value>ServiceID,System.Int32</value>
+          <value>Code,System.String</value>
+          <value>ActualDiscount,System.Decimal</value>
+          <value>ActualTax,System.Decimal</value>
+          <value>DistGrateDeliverAmount,System.Double</value>
+          <value>DistDeliverAmount,System.Double</value>
+          <value>ActualSingleVAT,System.Decimal</value>
+          <value>TotalPrice,System.Decimal</value>
+          <value>AppName,System.String</value>
+          <value>StoreServiceID,System.Int32</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>8534c4e45e3e42d88381f289831d0d0c</Guid>
+        <Name>Items</Name>
+      </Items>
+      <Seller Ref="4" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>Seller</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="119">
+          <value>AccountNo,System.String</value>
+          <value>AccountTypeID,System.Int32</value>
+          <value>AdditionalInformation,System.Boolean</value>
+          <value>AttendanceCode,System.Int32</value>
+          <value>BankCardNo,System.String</value>
+          <value>Bedridden,System.Boolean</value>
+          <value>BirthDate,System.DateTime</value>
+          <value>BirthDateJalali,System.String</value>
+          <value>CategoryID,System.Int32</value>
+          <value>CategoryName,System.String</value>
+          <value>CellNumber1,System.String</value>
+          <value>CellNumber2,System.Int32</value>
+          <value>ChartID,System.Int32</value>
+          <value>CheckCredit,System.Decimal</value>
+          <value>Code,System.String</value>
+          <value>Coding,System.String</value>
+          <value>Comments,System.String</value>
+          <value>CooperationTypeID,System.Int32</value>
+          <value>CooperationTypeName,System.String</value>
+          <value>DarsadJanbaziID,System.Int32</value>
+          <value>DegreeFieldID,System.Int32</value>
+          <value>DepartmentID,System.Int32</value>
+          <value>DiscountPercent,System.Decimal</value>
+          <value>EducationID,System.Int32</value>
+          <value>EducationLevelID,System.Int32</value>
+          <value>EducationLevelName,System.String</value>
+          <value>EducationName,System.String</value>
+          <value>Email,System.String</value>
+          <value>EmergencyAddress,System.String</value>
+          <value>EmergencyNum,System.Int32</value>
+          <value>EmployeeStatusID,System.Int32</value>
+          <value>EmployeeStatusName,System.String</value>
+          <value>EmploymentDate,System.DateTime</value>
+          <value>EmploymentDateJalali,System.String</value>
+          <value>EmploymentTypeID,System.Int32</value>
+          <value>EmploymentTypeName,System.String</value>
+          <value>Enabled,System.Boolean</value>
+          <value>EndDate,System.DateTime</value>
+          <value>EndDateJalali,System.String</value>
+          <value>Father,System.String</value>
+          <value>Floor,System.Decimal</value>
+          <value>GallantryLevelID,System.Int32</value>
+          <value>GallantryLevelName,System.String</value>
+          <value>GallantryStatusID,System.Int32</value>
+          <value>GallantryStatusName,System.String</value>
+          <value>GenderID,System.Int32</value>
+          <value>GenderName,System.String</value>
+          <value>GetMessage,System.Boolean</value>
+          <value>HomeAddress,System.String</value>
+          <value>HomeTelNum,System.String</value>
+          <value>ID,System.Int32</value>
+          <value>IDCardNo,System.String</value>
+          <value>IDCardSerial,System.String</value>
+          <value>InsuranceNo,System.String</value>
+          <value>InsuranceOrganizationID,System.Int32</value>
+          <value>InsuranceOrganizationName,System.String</value>
+          <value>InsuranceTypeID,System.Int32</value>
+          <value>InsuranceTypeName,System.String</value>
+          <value>IsarTypeID,System.Int32</value>
+          <value>IssueDate,System.DateTime</value>
+          <value>IssueDateJalali,System.String</value>
+          <value>IssuePlaceID,System.Int32</value>
+          <value>IssuePlaceName,System.String</value>
+          <value>JobCategoryID,System.Int32</value>
+          <value>JobCategoryName,System.String</value>
+          <value>JobID,System.Int32</value>
+          <value>JobName,System.String</value>
+          <value>KPercent,System.Double</value>
+          <value>MaritalID,System.Int32</value>
+          <value>MaritalName,System.String</value>
+          <value>MarriageDate,System.DateTime</value>
+          <value>MarriageDateJalali,System.String</value>
+          <value>MaxCredit,System.Decimal</value>
+          <value>MilitaryStatusID,System.Int32</value>
+          <value>MilitaryStatusName,System.String</value>
+          <value>ModateEsaratID,System.Int32</value>
+          <value>ModateKhedmatID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>NatinoalCode,System.String</value>
+          <value>NationalityID,System.Int32</value>
+          <value>NationalityName,System.String</value>
+          <value>Nature,System.Int32</value>
+          <value>NumChildren,System.Int32</value>
+          <value>NumDependants,System.Int32</value>
+          <value>Oncall,System.Boolean</value>
+          <value>PCoding,System.String</value>
+          <value>Person,System.String</value>
+          <value>PersonnelGroupID,System.Int32</value>
+          <value>PersonnelGroupName,System.String</value>
+          <value>PersonneliNum,System.String</value>
+          <value>PIdentify,System.String</value>
+          <value>PlaceofbirthID,System.Int32</value>
+          <value>PlaceofbirthName,System.String</value>
+          <value>PostCode,System.String</value>
+          <value>PostID,System.Int32</value>
+          <value>PostName,System.String</value>
+          <value>RetirementDate,System.DateTime</value>
+          <value>RetirementDateJalali,System.String</value>
+          <value>Source,System.Int32</value>
+          <value>SpecialtyID,System.Int32</value>
+          <value>SpecialtyName,System.String</value>
+          <value>StartDate,System.DateTime</value>
+          <value>StartDateJalali,System.String</value>
+          <value>Surname,System.String</value>
+          <value>SyncVer,System.Int64</value>
+          <value>TaxPercent,System.Double</value>
+          <value>Teacher,System.Boolean</value>
+          <value>Type,System.Int32</value>
+          <value>UnTaxPersonID,System.Int32</value>
+          <value>UnTaxPersonName,System.String</value>
+          <value>Url,System.String</value>
+          <value>WardID,System.Int32</value>
+          <value>WardName,System.String</value>
+          <value>WorkGroup,System.Int32</value>
+          <value>Remain,System.Decimal</value>
+          <value>NotPassedChecks,System.Int32</value>
+          <value>FullName,System.String</value>
+          <value>FullAddressAndIdentity,System.String</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>043d9b2401534e70a00d2b0d0df33b60</Guid>
+        <Name>Seller</Name>
+      </Seller>
+      <Buyer Ref="5" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>Buyer</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="119">
+          <value>AccountNo,System.String</value>
+          <value>AccountTypeID,System.Int32</value>
+          <value>AdditionalInformation,System.Boolean</value>
+          <value>AttendanceCode,System.Int32</value>
+          <value>BankCardNo,System.String</value>
+          <value>Bedridden,System.Boolean</value>
+          <value>BirthDate,System.DateTime</value>
+          <value>BirthDateJalali,System.String</value>
+          <value>CategoryID,System.Int32</value>
+          <value>CategoryName,System.String</value>
+          <value>CellNumber1,System.String</value>
+          <value>CellNumber2,System.Int32</value>
+          <value>ChartID,System.Int32</value>
+          <value>CheckCredit,System.Decimal</value>
+          <value>Code,System.String</value>
+          <value>Coding,System.String</value>
+          <value>Comments,System.String</value>
+          <value>CooperationTypeID,System.Int32</value>
+          <value>CooperationTypeName,System.String</value>
+          <value>DarsadJanbaziID,System.Int32</value>
+          <value>DegreeFieldID,System.Int32</value>
+          <value>DepartmentID,System.Int32</value>
+          <value>DiscountPercent,System.Decimal</value>
+          <value>EducationID,System.Int32</value>
+          <value>EducationLevelID,System.Int32</value>
+          <value>EducationLevelName,System.String</value>
+          <value>EducationName,System.String</value>
+          <value>Email,System.String</value>
+          <value>EmergencyAddress,System.String</value>
+          <value>EmergencyNum,System.Int32</value>
+          <value>EmployeeStatusID,System.Int32</value>
+          <value>EmployeeStatusName,System.String</value>
+          <value>EmploymentDate,System.DateTime</value>
+          <value>EmploymentDateJalali,System.String</value>
+          <value>EmploymentTypeID,System.Int32</value>
+          <value>EmploymentTypeName,System.String</value>
+          <value>Enabled,System.Boolean</value>
+          <value>EndDate,System.DateTime</value>
+          <value>EndDateJalali,System.String</value>
+          <value>Father,System.String</value>
+          <value>Floor,System.Decimal</value>
+          <value>GallantryLevelID,System.Int32</value>
+          <value>GallantryLevelName,System.String</value>
+          <value>GallantryStatusID,System.Int32</value>
+          <value>GallantryStatusName,System.String</value>
+          <value>GenderID,System.Int32</value>
+          <value>GenderName,System.String</value>
+          <value>GetMessage,System.Boolean</value>
+          <value>HomeAddress,System.String</value>
+          <value>HomeTelNum,System.String</value>
+          <value>ID,System.Int32</value>
+          <value>IDCardNo,System.String</value>
+          <value>IDCardSerial,System.String</value>
+          <value>InsuranceNo,System.String</value>
+          <value>InsuranceOrganizationID,System.Int32</value>
+          <value>InsuranceOrganizationName,System.String</value>
+          <value>InsuranceTypeID,System.Int32</value>
+          <value>InsuranceTypeName,System.String</value>
+          <value>IsarTypeID,System.Int32</value>
+          <value>IssueDate,System.DateTime</value>
+          <value>IssueDateJalali,System.String</value>
+          <value>IssuePlaceID,System.Int32</value>
+          <value>IssuePlaceName,System.String</value>
+          <value>JobCategoryID,System.Int32</value>
+          <value>JobCategoryName,System.String</value>
+          <value>JobID,System.Int32</value>
+          <value>JobName,System.String</value>
+          <value>KPercent,System.Double</value>
+          <value>MaritalID,System.Int32</value>
+          <value>MaritalName,System.String</value>
+          <value>MarriageDate,System.DateTime</value>
+          <value>MarriageDateJalali,System.String</value>
+          <value>MaxCredit,System.Decimal</value>
+          <value>MilitaryStatusID,System.Int32</value>
+          <value>MilitaryStatusName,System.String</value>
+          <value>ModateEsaratID,System.Int32</value>
+          <value>ModateKhedmatID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>NatinoalCode,System.String</value>
+          <value>NationalityID,System.Int32</value>
+          <value>NationalityName,System.String</value>
+          <value>Nature,System.Int32</value>
+          <value>NumChildren,System.Int32</value>
+          <value>NumDependants,System.Int32</value>
+          <value>Oncall,System.Boolean</value>
+          <value>PCoding,System.String</value>
+          <value>Person,System.String</value>
+          <value>PersonnelGroupID,System.Int32</value>
+          <value>PersonnelGroupName,System.String</value>
+          <value>PersonneliNum,System.String</value>
+          <value>PIdentify,System.String</value>
+          <value>PlaceofbirthID,System.Int32</value>
+          <value>PlaceofbirthName,System.String</value>
+          <value>PostCode,System.String</value>
+          <value>PostID,System.Int32</value>
+          <value>PostName,System.String</value>
+          <value>RetirementDate,System.DateTime</value>
+          <value>RetirementDateJalali,System.String</value>
+          <value>Source,System.Int32</value>
+          <value>SpecialtyID,System.Int32</value>
+          <value>SpecialtyName,System.String</value>
+          <value>StartDate,System.DateTime</value>
+          <value>StartDateJalali,System.String</value>
+          <value>Surname,System.String</value>
+          <value>SyncVer,System.Int64</value>
+          <value>TaxPercent,System.Double</value>
+          <value>Teacher,System.Boolean</value>
+          <value>Type,System.Int32</value>
+          <value>UnTaxPersonID,System.Int32</value>
+          <value>UnTaxPersonName,System.String</value>
+          <value>Url,System.String</value>
+          <value>WardID,System.Int32</value>
+          <value>WardName,System.String</value>
+          <value>WorkGroup,System.Int32</value>
+          <value>Remain,System.Decimal</value>
+          <value>NotPassedChecks,System.Int32</value>
+          <value>FullName,System.String</value>
+          <value>FullAddressAndIdentity,System.String</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>fce8661e6715426ea4e6c1609979696e</Guid>
+        <Name>Buyer</Name>
+      </Buyer>
+    </BusinessObjects>
+    <Databases isList="true" count="0" />
+    <DataSources isList="true" count="0" />
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Variables isList="true" count="5">
+      <value>,ReportTitle,ReportTitle,System.String,حواله_x0020_انبار,False,False</value>
+      <value>,ActualRemain,ActualRemain,System.Decimal,_x0031_889.0000,False,False</value>
+      <value>,Logo,Logo,System.String,http:_x002F__x002F_localhost:1256_x002F__x002F_files_x002F_config_x002F_Windows-7-CA-wp2.jpg,False,False</value>
+      <value>,Comment,Comment,System.String,شماره_x0020_حسال_x0020__x0028_ملی0336875296000_x0029__x0028_ملت4336892843_x0029__x0028_صادرات0104913857006_x0029_و_x0020_شماره_x0020_کارت6037991880644079و6037694026081814بنام_x0020_عدنان_x0020_کاردانی_x0020_تلفن33384287و33384288و33383938برگشتی_x0020_تا_x0020_یک_x0020_هفته_x0020_قابل_x0020_قبول_x0020_است_x0028_اجناساین_x0020_فاکتور_x0020_نزد_x0020_شما_x0020_تا_x0020_پرداخت_x0020_وجه_x0020_یا_x0020_وصول_x0020_چک_x0020_آن_x0020_به_x0020_صورت_x0020_امانی_x0020_باقی_x0020_میماند_x0029_,False,False</value>
+      <value>,Today,Today,System.String,_x0031_395_x002F_4_x002F_12,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="1">
+    <Page1 Ref="6" type="Page" isKey="true">
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="4">
+        <PageHeaderBand1 Ref="7" type="PageHeaderBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.2,7.49,1.9</ClientRectangle>
+          <Components isList="true" count="15">
+            <Text1 Ref="8" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.25,0.2,5,0.9</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,32,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>حواله خروج</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+            </Text1>
+            <Text2 Ref="9" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>5,1.2,1.4,0.2</ClientRectangle>
+              <ComponentStyle>Mitra</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>{StoreDraftView.NOSerial}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text2>
+            <Text3 Ref="10" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.4,1.2,1,0.2</ClientRectangle>
+              <ComponentStyle>Mitra bold</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text3</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>:شماره فاکتور</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text3>
+            <Text5 Ref="11" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.5,1.2,1,0.2</ClientRectangle>
+              <ComponentStyle>Mitra</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text5</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>{StoreDraftView.FactorDateJalali}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text5>
+            <Text6 Ref="12" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.5,1.2,0.9,0.2</ClientRectangle>
+              <ComponentStyle>Mitra bold</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text6</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>:تاريخ فاکتور</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text6>
+            <Text8 Ref="13" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.9,1.4,0.6,0.2</ClientRectangle>
+              <ComponentStyle>Mitra bold</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text8</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>:ويزيتور</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text8>
+            <Text22 Ref="14" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.4,1.4,2.5,0.2</ClientRectangle>
+              <ComponentStyle>Mitra</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text22</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>{StoreDraftView.BuyerNameComment}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text22>
+            <Text23 Ref="15" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.9,1.4,0.5,0.2</ClientRectangle>
+              <ComponentStyle>Mitra bold</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text23</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>:خريدار</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text23>
+            <Text24 Ref="16" type="Text" isKey="true">
+              <AllowHtmlTags>True</AllowHtmlTags>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,1.6,7.4,0.2</ClientRectangle>
+              <ComponentStyle>Mitra</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text24</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>&lt;b&gt;آدرس:&lt;/b&gt; {Buyer.FullAddressAndIdentity}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextQuality>Wysiwyg</TextQuality>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text24>
+            <Image1 Ref="17" type="Image" isKey="true">
+              <AspectRatio>True</AspectRatio>
+              <Border>All;[184:184:184];1;Solid;False;4;[0:0:0]</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.1,0,1.15,1.15</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <DataColumn isNull="true" />
+              <HorAlignment>Center</HorAlignment>
+              <ImageURL>{Logo}</ImageURL>
+              <Name>Image1</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Stretch>True</Stretch>
+              <VertAlignment>Center</VertAlignment>
+            </Image1>
+            <Text7 Ref="18" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.1,1.4,1.8,0.2</ClientRectangle>
+              <ComponentStyle>Mitra</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text7</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>{StoreDraftView.VisitorName}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text7>
+            <Text26 Ref="19" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.7,1.2,1.2,0.2</ClientRectangle>
+              <ComponentStyle>Mitra</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text26</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>{Buyer.CellNumber1}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text26>
+            <Text27 Ref="20" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.9,1.2,0.6,0.2</ClientRectangle>
+              <ComponentStyle>Mitra bold</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text27</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>:موبایل</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text27>
+            <Text29 Ref="21" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.8,1.4,0.6,0.2</ClientRectangle>
+              <ComponentStyle>Mitra bold</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text29</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>:تلفن</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text29>
+            <Text28 Ref="22" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.6,1.4,1.2,0.2</ClientRectangle>
+              <ComponentStyle>Mitra</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text28</Name>
+              <Page isRef="6" />
+              <Parent isRef="7" />
+              <Text>{Buyer.HomeTelNum}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text28>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>PageHeaderBand1</Name>
+          <Page isRef="6" />
+          <Parent isRef="6" />
+        </PageHeaderBand1>
+        <HeaderBand1 Ref="23" type="HeaderBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,2.5,7.49,0.2</ClientRectangle>
+          <Components isList="true" count="4">
+            <Text35 Ref="24" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.8,0,5.7,0.2</ClientRectangle>
+              <ComponentStyle>First cell Header</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,11,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text35</Name>
+              <Page isRef="6" />
+              <Parent isRef="23" />
+              <Text>نام کالا</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text35>
+            <Text38 Ref="25" type="Text" isKey="true">
+              <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.7,0,0.5,0.2</ClientRectangle>
+              <ComponentStyle>CellHeader</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,11,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text38</Name>
+              <Page isRef="6" />
+              <Parent isRef="23" />
+              <Text>واحد</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text38>
+            <Text42 Ref="26" type="Text" isKey="true">
+              <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,0.7,0.2</ClientRectangle>
+              <ComponentStyle>CellHeader</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,11,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text42</Name>
+              <Page isRef="6" />
+              <Parent isRef="23" />
+              <Text>تعداد/مقدار</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text42>
+            <Text20 Ref="27" type="Text" isKey="true">
+              <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.2,0,0.6,0.2</ClientRectangle>
+              <ComponentStyle>CellHeader</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,11,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text20</Name>
+              <Page isRef="6" />
+              <Parent isRef="23" />
+              <Text>کد کالا</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text20>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>HeaderBand1</Name>
+          <Page isRef="6" />
+          <Parent isRef="6" />
+        </HeaderBand1>
+        <DataBand1 Ref="28" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid>8534c4e45e3e42d88381f289831d0d0c</BusinessObjectGuid>
+          <ClientRectangle>0,3.1,7.49,0.2</ClientRectangle>
+          <Components isList="true" count="5">
+            <Text34 Ref="29" type="Text" isKey="true">
+              <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.8,0,5.4,0.2</ClientRectangle>
+              <ComponentStyle>CellData</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,11</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,4,0,0</Margins>
+              <Name>Text34</Name>
+              <Page isRef="6" />
+              <Parent isRef="28" />
+              <ShrinkFontToFit>True</ShrinkFontToFit>
+              <Text>{Items.StoreServiceName}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextOptions>HotkeyPrefix=None, LineLimit=False, RightToLeft=True, Trimming=None, WordWrap=False, Angle=0, FirstTabOffset=40, DistanceBetweenTabs=20,</TextOptions>
+              <VertAlignment>Center</VertAlignment>
+            </Text34>
+            <Text36 Ref="30" type="Text" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>7.2,0,0.3,0.2</ClientRectangle>
+              <ComponentStyle>FirstCellData</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,11</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text36</Name>
+              <Page isRef="6" />
+              <Parent isRef="28" />
+              <Text>{Line}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text36>
+            <Text37 Ref="31" type="Text" isKey="true">
+              <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.7,0,0.5,0.2</ClientRectangle>
+              <ComponentStyle>CellData</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,11</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text37</Name>
+              <Page isRef="6" />
+              <Parent isRef="28" />
+              <Text>{Items.UnitName}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text37>
+            <Text41 Ref="32" type="Text" isKey="true">
+              <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,0.7,0.2</ClientRectangle>
+              <ComponentStyle>CellData</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,11</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text41</Name>
+              <Page isRef="6" />
+              <Parent isRef="28" />
+              <Text>{Items.UnitCurrencyConverter} ✕ {Items.DeliveredAmount}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="33" type="CustomFormat" isKey="true">
+                <StringFormat>#.####</StringFormat>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </Text41>
+            <Text19 Ref="34" type="Text" isKey="true">
+              <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.2,0,0.6,0.2</ClientRectangle>
+              <ComponentStyle>CellData</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,11</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text19</Name>
+              <Page isRef="6" />
+              <Parent isRef="28" />
+              <Text>{Items.Code}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text19>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataSourceName isNull="true" />
+          <Filters isList="true" count="0" />
+          <Name>DataBand1</Name>
+          <Page isRef="6" />
+          <Parent isRef="6" />
+          <Sort isList="true" count="0" />
+        </DataBand1>
+        <FooterBand1 Ref="35" type="FooterBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,3.7,7.49,1.9</ClientRectangle>
+          <Components isList="true" count="5">
+            <Text55 Ref="36" type="Text" isKey="true">
+              <Border>Left, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,0.7,0.2</ClientRectangle>
+              <ComponentStyle>Sum</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,14,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text55</Name>
+              <Page isRef="6" />
+              <Parent isRef="35" />
+              <Text>{StoreDraftView.SumDeliveredAmount}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="37" type="CustomFormat" isKey="true">
+                <StringFormat>#.####</StringFormat>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </Text55>
+            <Text14 Ref="38" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.3,0.3,1,0.2</ClientRectangle>
+              <ComponentStyle>Mitra bold</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text14</Name>
+              <Page isRef="6" />
+              <Parent isRef="35" />
+              <Text>:امضای فروشنده</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text14>
+            <Text15 Ref="39" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.6,0.3,1,0.2</ClientRectangle>
+              <ComponentStyle>Mitra bold</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,12,Bold</Font>
+              <Margins>5,0,0,0</Margins>
+              <Name>Text15</Name>
+              <Page isRef="6" />
+              <Parent isRef="35" />
+              <Text>:امضای خریدار</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text15>
+            <Text21 Ref="40" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.2,1.6,7.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,10</Font>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text21</Name>
+              <Page isRef="6" />
+              <Parent isRef="35" />
+              <Text>{Comment}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text21>
+            <HorizontalLinePrimitive1 Ref="41" type="HorizontalLinePrimitive" isKey="true">
+              <ClientRectangle>0,1.5,7.5,0.01</ClientRectangle>
+              <Color>DarkGray</Color>
+              <EndCap Ref="42" type="Cap" isKey="true">
+                <Color>Black</Color>
+              </EndCap>
+              <Name>HorizontalLinePrimitive1</Name>
+              <Page isRef="6" />
+              <Parent isRef="35" />
+              <StartCap Ref="43" type="Cap" isKey="true">
+                <Color>Black</Color>
+              </StartCap>
+            </HorizontalLinePrimitive1>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>FooterBand1</Name>
+          <Page isRef="6" />
+          <Parent isRef="6" />
+        </FooterBand1>
+      </Components>
+      <ComponentStyle>Mitra</ComponentStyle>
+      <Conditions isList="true" count="0" />
+      <Guid>9ba2de40c5bc4d3782b6f0690c669420</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>Page1</Name>
+      <PageHeight>11.69</PageHeight>
+      <PageWidth>8.27</PageWidth>
+      <PaperSize>A4</PaperSize>
+      <Report isRef="0" />
+      <RightToLeft>True</RightToLeft>
+      <Watermark Ref="44" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+  </Pages>
+  <PrinterSettings Ref="45" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>12/23/2018 9:01:41 AM</ReportChanged>
+  <ReportCreated>12/20/2014 12:47:41 PM</ReportCreated>
+  <ReportFile>D:\projects\accounting\app\print\WFTStoreDraft\fa\Report.mrt</ReportFile>
+  <ReportGuid>709b0c7a16fd42f68c98a977a8ce0c18</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Inches</ReportUnit>
+  <ReportVersion>2012.2.1304</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="7">
+    <Mitra Ref="46" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12</Font>
+      <Name>Mitra</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra>
+    <Mitra_x0020_bold Ref="47" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12,Bold</Font>
+      <Name>Mitra bold</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra_x0020_bold>
+    <CellHeader Ref="48" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellHeader</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellHeader>
+    <First_x0020_cell_x0020_Header Ref="49" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>First cell Header</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </First_x0020_cell_x0020_Header>
+    <CellData Ref="50" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellData>
+    <FirstCellData Ref="51" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Right</HorAlignment>
+      <Name>FirstCellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </FirstCellData>
+    <Sum Ref="52" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Left, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,14,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>Sum</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Sum>
+  </Styles>
+</StiSerializer>

@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle"></div>
+    <form id="detailForm">
+        <div class="row">
+            <input type="hidden" id="ID" name="ID" value="@ID" />
+            <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                <div class="form-group">
+                    <label for="Description" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Comments</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <textarea id="Description" name="Description" rows="5" class="form-control">@Description</textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                <div class="form-group">
+                    <label for="Type" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Type</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <select id="Type" name="Type" v="@Type" class="chosen-select chosen-rtl">
+                            <!--<option value="0">Lang.WFTTransfer</option>
+    <option value="1">Lang.WFTRequest</option>
+    <option value="2">Lang.Purchase</option>
+    <option value="3">Lang.PurchaseRequest</option>-->
+                            <option value="4">Lang.WFTReturn</option>
+                            <!--<option value="5">Lang.WFTRefuse</option>
+    <option value="6">Lang.StoreDraft</option>
+    <option value="7">Lang.BuildOrder</option>
+    <option value="8">Lang.DocumentAccounting</option>
+    <option value="9">Lang.Basket</option>-->
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                <div class="form-group">
+                    <label class="block">
+                        <span class="control-label left-aligned-label col-sm-4">Lang.Enabled</span>
+                        <div class="col-xs-12 col-sm-8 padding-5-right">
+                            <input type="checkbox" id="Enabled" name="Enabled" v="@Enabled" class="ios-switch"/>
+                            <div class="switch"></div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

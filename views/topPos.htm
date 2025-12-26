@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html>
+<meta charset="UTF-8">
+<head>
+    <title>Hello PCPOS</title>
+    <script src="../js/jquery-1.12.4.min.js"></script>
+</head>
+<body id="TopPosBudy">
+    <div style="direction: rtl">
+        <section id="Info">
+            <div>URLs:</div>
+            <input type="text" placeholder="URL" value="http://127.0.0.1:8080/pcpos" id="pcpos_url" />
+            <button id="search">Do It</button>
+        </section>
+        <br />
+        <section id="result" style="color: red; font-size: 20px; direction: rtl"></section>
+    </div>
+</body>
+<script>
+    var doPCPOS = function () {
+        document.getElementById("TopPosBudy").removeEventListener('keyup', doc_keyUp);
+        document.getElementById("TopPosBudy").addEventListener('keyup', doc_keyUp);
+        function doc_keyUp(e) {
+            var key = e.key;
+            if (key == "+") {
+                var plusElm = window.opener.document.getElementById("PlusKeyUp");
+                $(plusElm).click();
+            }
+            //$('.printlog').first().parent().click();
+        };
+
+
+        var req_params = new Object();
+        //req_params.PR = $('#pr_code').val();
+        if (window.opener != null && !window.opener.closed) {
+            var totalElm = window.opener.document.getElementById("Total");
+            var payMethodElm = window.opener.document.getElementById("PayMethod");
+            var bankPriceElm = window.opener.document.getElementById("BankPrice");
+            var totalOtherStoreDraftsElm = window.opener.document.getElementById("TotalOtherStoreDrafts");
+            var workflowStatusElm = window.opener.document.getElementById("WorkflowStatus");
+            var notConfirmedReturnAmountElm = window.opener.document.getElementById("NotConfirmedReturnAmount");
+            var payMethod = $(payMethodElm).val();
+
+            var totalOtherStoreDraftPrice = 0;
+            var workflowStatus = 0;
+            var notConfirmedReturnAmount = 0;
+            if (totalOtherStoreDraftsElm && $(totalOtherStoreDraftsElm).val() != "")
+                totalOtherStoreDraftPrice = parseFloat($(totalOtherStoreDraftsElm).val().replace(/,/g, ""), 0);
+
+            if (notConfirmedReturnAmountElm && $(notConfirmedReturnAmountElm).val() != "")
+                notConfirmedReturnAmount = parseFloat($(notConfirmedReturnAmountElm).val().replace(/,/g, ""), 0);
+
+            if (workflowStatusElm && $(workflowStatusElm).val() != "")
+                workflowStatus = $(workflowStatusElm).val();
+
+            req_params.AM = totalOtherStoreDraftPrice + notConfirmedReturnAmount;
+            if (workflowStatus == 0) {
+                if (payMethod == '4') {
+                    req_params.AM += parseFloat($(totalElm).val().replace(/,/g, ""), 0);
+                }
+                else if (payMethod == '3') {
+                    req_params.AM += parseFloat($(bankPriceElm).val().replace(/,/g, ""), 0);
+                }
+            }
+        }
+        
+         //alert(req_params.AM);
+        if (req_params.AM <= 0) {
+                setTimeout(function () {
+                    window.close();
+                }, 1000);
+                alert('مقدار باید بزرگتر از صفر باشد.');
+                return;
+        }
+
+        req_params.AD = "";
+        req_params.PD = "1";
+        req_params.ST = [];
+        req_params.AV = [];
+        $('#result').empty();
+        $('#result').append("منتظر کشیدن کارت ....");
+        $.ajax({
+            type: "POST",
+            url: $('#pcpos_url').val(),
+            data: JSON.stringify(req_params),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            timeout: 120 * 1000,
+            success: doSuccess,
+            failure: function (errMsg) {
+                alert(errMsg);
+            }
+        });
+
+    }
+
+    jQuery(window)
+        .bind(
+            "beforeunload",
+            function () {
+                window.opener.document.getElementsByClassName("container")[0].focus();
+                if (ajax) {
+                    ajax.abort();
+                }
+            });
+
+    var doSuccess = function (data) {
+        $('#result').empty();
+        // var obj = JSON.parse(data);
+        if (data.resp_tlv != null) {
+            var children = data.resp_tlv.children;
+            var responseCode = children[0].value;
+            if (responseCode == '00') {
+                $('#result').append("با موفقیت انجام شد");
+                setTimeout(function () {
+                    window.close();
+                    window.opener.document.getElementsByClassName("container")[0].focus();
+                },
+                    1000);
+            } else if (responseCode == '55') {
+                $('#result').append("رمز کارت نامعتبر");
+            } else if (responseCode == '99') {
+                setTimeout(function () {
+                    window.close();
+                    window.opener.document.getElementsByClassName("container")[0].focus();
+                },
+                    1000);
+                $('#result').append("لغو درخواست");
+            } else if (responseCode == '50') {
+                $('#result').append("عدم برقراری ارتباط با مرکز");
+            } else if (responseCode == '56') {
+                $('#result').append("کارت نامعتبر");
+            } else if (responseCode == '51') {
+                $('#result').append("موجودی کافی نمی باشد");
+            } else {
+                $('#result').append(JSON.stringify(data, null, "\t"));
+            }
+        } else {
+            $('#result').append(JSON.stringify(data, null, "\t"));
+        }
+        setTimeout(function () {
+            window.close();
+            window.opener.document.getElementsByClassName("container")[0].focus();
+        }, 20000);
+    }
+
+    $('#search').click(doPCPOS);
+    $('#search').click();
+</script>
+</html>

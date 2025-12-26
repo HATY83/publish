@@ -1,0 +1,122 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+
+    <div id='bar'>
+        <div class="filter-container">
+            <div id='filter' class="btn btn-xs btn-warning">
+                <span>Lang.FFilter</span>
+                <span class="popup-options-icon-filters"></span>
+            </div>
+        </div>
+    </div>
+    <!-- filter starts here -->
+    <div id="filterDiv">
+        <div id='fValues'>
+            <label for="fTitle">Lang.Name</label><input type="text" id="fTitle" q='Title' /><br />
+            <label for="fCode">Lang.Code</label><input type="text" id="fCode" q='Code' /><br />
+            <label for="fComments">Lang.Comments</label><input type="text" id="fComments" q='Comments' /><br />
+        </div>
+        <div id='fComb'>
+            <label>Lang.FCombination</label>
+            <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr' />
+            <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked' />
+        </div>
+        <div class="fButtons">
+            <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+        </div>
+    </div>
+    <!-- filter ends here -->
+    <table id="flexi" style="display: none;"></table>
+    <script type="text/javascript">
+        document.title = Lang.PersonnelGroup;
+        function doCommand(com, grid) {
+            generalCommand(com, grid);
+        }
+        function run() {
+            setPTitle();
+            var _url = 'service.asmx/GetList?table=' + _Context.table + '&qd=' + _Context.query + appendTime();
+            //alert(_url);
+            $("#flexi").flexigrid
+                (
+                {
+                    url: _url,
+                    dataType: 'xml',
+                    colModel:
+                    [
+                        { display: 'ID', name: 'ID', width: 10, sortable: false, align: 'left', hide: true },
+                        { display: Lang.Row, name: 'ZeilNummer', sortable: false, css_class: 'row-cell'},
+                        { display: Lang.Name, name: 'TitleAndParentTitle', sortable: true, css_class: 'width-200'},
+                        { display: Lang.Code, name: 'Code', sortable: true, css_class: 'width-100 align-center'},
+                        { display: Lang.Color, name: 'Color', sortable: true, process: showColor, css_class: 'color-cell' },
+                        { display: Lang.Comments, name: 'Comments', sortable: true},
+                        { display: Lang.DuePercent, name: 'DuePercent', sortable: true, hide: _Context.isAccountingVer },
+                        { display: Lang.Edit, name: 'Edit', sortable: false, hide: hideColumn("manager", "enums", "edit"), process: editLink, css_class: 'action-cell' },
+                        { display: Lang.ColDel, name: 'Del', sortable: false, hide: hideColumn("manager", "enums", "delete"), process: delLink, css_class: 'action-cell' }
+                    ],
+                    buttons:
+                    [
+                        { name: Lang.GBNew, bclass: 'new', onpress: doCommand },
+                        { name: Lang.Edit, bclass: 'edit', onpress: doCommand },
+                        { name: Lang.ColDel, bclass: 'delete', onpress: doCommand },
+                        { separator: true },
+                        { name: Lang.Print, bclass: 'print', onpress: doCommand },
+                        { name: Lang.GBExcel, bclass: 'excel', onpress: doCommand }
+                    ],
+                    searchitems: null,
+                    sortname: "Code",
+                    sortorder: "asc",
+                    usepager: true,
+                    //title: _Context.title,
+                    useRp: true,
+                    rp: gridRp,
+                    showTableToggleBtn: _options.gridToggle,
+                    width: _options.gridWidth,
+
+                    height: _options.gridHeight, resizable: _options.gridResizable,
+                    singleSelect: false,
+                    onDoubleClick: function (row, grid, options) {
+                        var id = row.id.substring(3);
+                        show(id);
+                    },
+                    onSuccess: function (grid) {
+                        restoreSelectedRows('#flexi');
+                    }
+                }
+                );
+        }
+        function showcallback(v, m, f) {
+            return newShowcallback(v, m, f, 'personnelgroupupdate', 'personnelgroupinsert', _Context.table, '#detailForm1', show);
+        }
+        function show(id, celDiv, successCallback) {
+            _Context.id = id;
+            saveSelectedRows('#flexi');
+            var _url = 'get.aspx?op=GetHtml&table=' + _Context.table + '&qd=' + _Context.query + '&id=' + id + appendTime();
+            showPopup(_url, showcallback, null, null, function () {
+                jscolor.init();
+                if (successCallback)
+                    successCallback();
+            });
+        }
+        function setPTitle() {
+        }
+        $(function () {
+            checkAccess(['accounting,chart', 'basicdefinitions,chart']);
+            $("#bar").prepend(breadcrumb({ pageInfo: { pageTitle: Lang.PersonnelGroup, parentTitle: Lang.Accounting, parentUrl: 'menu/accounting.aspx' } }));
+            if (_options.viewController == interfaceEnum.TaxPayer) {
+                setClassBasic();
+            } else
+            {
+                setClassAccounting();
+            }
+
+        });
+    </script>
+</body>
+</html>

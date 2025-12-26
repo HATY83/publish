@@ -1,0 +1,769 @@
+﻿<!DOCTYPE HTML PUBLIC
+          "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.Task</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+                        <input type="hidden" id="WorkflowType" name="WorkflowType" value="@WorkflowType" />
+                        <label for="WorkflowName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Workflow</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="WorkflowName" name="WorkflowName" value="@WorkflowName" class="validate[required] form-control input-sm" readonly="readonly" />
+                            <input type="hidden" id="WorkflowID" name="WorkflowID" value="@WorkflowID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Title" name="Title" value="@Title" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="BtnTitle" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.BtnTitle</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="BtnTitle" name="BtnTitle" value="@BtnTitle" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Color" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Color</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Color" name="Color" value="@Color" class="color form-control input-sm" style="background-color:#@Color" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="State" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Role</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select id="State" name="State" v="@State" class="chosen-select chosen-rtl">
+                                <option value="0">Lang.TaskStateStart</option>
+                                <option value="1">Lang.TaskStateMiddle</option>
+                                <option value="2">Lang.Final</option>
+                                <option value="3">Lang.TaskStateSingle</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-3 form-group-container itsdocumentcreationstatecheckbox display-none">
+                    <div class="form-group">
+                        <label class="block">
+                            <span class="col-sm-6 control-label left-aligned-label">Lang.CreateDocs</span>
+                            <div class="col-xs-12 col-sm-6 form-col-without-padding">
+                                <input type="checkbox" id="ItsDocumentCreationState" name="ItsDocumentCreationState" v="@ItsDocumentCreationState" class="ios-switch" />
+                                <div class="switch"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-3 form-group-container">
+                    <div class="form-group">
+                        <label class="block">
+                            <span class="col-sm-4 control-label left-aligned-label">Lang.InheritRoles</span>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <input type="checkbox" id="InheritRoles" name="InheritRoles" v="@InheritRoles" class="ios-switch" />
+                                <div class="switch"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-3 form-group-container">
+                    <div class="form-group">
+                        <label class="block">
+                            <span class="col-sm-4 control-label left-aligned-label">Lang.AllowPrint</span>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <input type="checkbox" id="AllowPrint" name="AllowPrint" v="@AllowPrint" class="ios-switch" />
+                                <div class="switch"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-3 form-group-container itsforproduction display-none">
+                    <div class="form-group">
+                        <label class="block">
+                            <span class="col-sm-8 control-label left-aligned-label">Lang.ItsForProduction</span>
+                            <div class="col-xs-12 col-sm-4 form-col-without-padding">
+                                <input type="checkbox" id="ItsForProduction" name="ItsForProduction" v="@ItsForProduction" class="ios-switch" />
+                                <div class="switch"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-3 form-group-container buyandsaletopiccheckbox display-none">
+                    <div class="form-group">
+                        <label class="block">
+                            <span class="col-sm-8 control-label left-aligned-label">Lang.BuyAndSaleTopics</span>
+                            <div class="col-xs-12 col-sm-4 form-col-without-padding">
+                                <input type="checkbox" id="BuyAndSaleTopics" name="BuyAndSaleTopics" v="@BuyAndSaleTopics" class="ios-switch" />
+                                <div class="switch"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-10 col-md-3 form-group-container hidden">
+                    <div class="form-group">
+                        <label class="block">
+                            <span class="col-sm-7 control-label left-aligned-label">Lang.RequestRejectState</span>
+                            <div class="col-xs-12 col-sm-5 form-col-without-padding">
+                                <input type="checkbox" id="RequestRejectState" name="RequestRejectState" v="@RequestRejectState" class="ios-switch" />
+                                <div class="switch"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nostarting">
+                    <div class="form-group">
+                        <label for="StoreName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Store</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="MainStoreName" name="MainStoreName" value="@MainStoreName" class="form-control input-sm" />
+                            <input type="hidden" id="MainStoreID" name="MainStoreID" value="@MainStoreID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nostarting">
+                    <div class="form-group">
+                        <label for="NoStarting" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.NoStarting</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="NoStarting" name="NoStarting" value="@NoStarting" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="AccFinalStateDiv">
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                        <div class="form-group">
+                            <label for="AccStartTaskName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.AccStartTask</label>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <input type="text" id="AccStartTaskName" name="AccStartTaskName" value="@AccStartTaskName" class="form-control input-sm" />
+                                <input type="hidden" id="AccStartTaskID" name="AccStartTaskID" value="@AccStartTaskID" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                        <div class="form-group">
+                            <label for="AccNextTaskName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.AccNextTask</label>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <input type="text" id="AccNextTaskName" name="AccNextTaskName" value="@AccNextTaskName" class="form-control input-sm" />
+                                <input type="hidden" id="AccNextTaskID" name="AccNextTaskID" value="@AccNextTaskID" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="FinalStateDiv">
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                        <div class="form-group">
+                            <label for="FactorRole" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.FactorRole</label>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <select id="FactorRole" name="FactorRole" v="@FactorRole" class="chosen-select chosen-rtl">
+                                    <option value="0">Lang.None</option>
+                                    <option value="1">Lang.Sale</option>
+                                    <option value="2">Lang.Buy</option>
+                                    <option value="3">Lang.PurchaseRequest</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container starttask">
+                        <div class="form-group">
+                            <label for="StartTaskName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.StartTask</label>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <input type="text" id="StartTaskName" name="StartTaskName" value="@StartTaskName" class="validate[required] form-control input-sm" />
+                                <input type="hidden" id="StartTaskID" name="StartTaskID" value="@StartTaskID" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nexttask">
+                        <div class="form-group">
+                            <label for="NextTaskName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.NextTask</label>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <input type="text" id="NextTaskName" name="NextTaskName" value="@NextTaskName" class="form-control input-sm" />
+                                <input type="hidden" id="NextTaskID" name="NextTaskID" value="@NextTaskID" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container" id="VirtualStoreDiv">
+                        <div class="form-group">
+                            <label for="StoreName" class="left-aligned-label col-xs-12 col-sm-4">Lang.VirtualStore</label>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <input type="text" id="StoreName" name="StoreName" value="@StoreName" class="form-control input-sm" />
+                                <input type="hidden" id="StoreID" name="StoreID" value="@StoreID" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="SecondFinalStateDiv">
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                        <div class="form-group">
+                            <label for="SecondFactorRole" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.FactorRole</label>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <select id="SecondFactorRole" name="SecondFactorRole" v="@SecondFactorRole" class="chosen-select chosen-rtl">
+                                    <option value="0">Lang.None</option>
+                                    <option value="1">Lang.Sale</option>
+                                    <option value="2">Lang.Buy</option>
+                                    <option value="3">Lang.PurchaseRequest</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container secondstarttask">
+                        <div class="form-group">
+                            <label for="SecondStartTaskName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.StartTask</label>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <input type="text" id="SecondStartTaskName" name="SecondStartTaskName" value="@SecondStartTaskName" class="validate[required] form-control input-sm" />
+                                <input type="hidden" id="SecondStartTaskID" name="SecondStartTaskID" value="@SecondStartTaskID" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container secondnexttask">
+                        <div class="form-group">
+                            <label for="SecondNextTaskName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.NextTask</label>
+                            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                <input type="text" id="SecondNextTaskName" name="SecondNextTaskName" value="@SecondNextTaskName" class="form-control input-sm" />
+                                <input type="hidden" id="SecondNextTaskID" name="SecondNextTaskID" value="@SecondNextTaskID" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row comments">
+                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 form-group-container acc">
+                    <div class="form-group">
+                        <label for="CardexComment" class="left-aligned-label col-xs-12 col-sm-2">Lang.CardexComments</label>
+                        <div class="col-xs-12 col-sm-10 form-col-without-padding">
+                            <input type="text" id="CardexComment" name="CardexComment" value="@CardexComment" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 form-group-container acc">
+                    <div class="form-group">
+                        <label for="DocumentAccountingComment" class="left-aligned-label col-xs-12 col-sm-2">Lang.DocumentDescription</label>
+                        <div class="col-xs-12 col-sm-10 form-col-without-padding">
+                            <input type="text" id="DocumentAccountingComment" name="DocumentAccountingComment" value="@DocumentAccountingComment" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div> 
+            <div class="row drugstorewebserviceinfo">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Tamin_Token_User" class="left-aligned-label control-label col-xs-12 col-sm-4">Tamin_U</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Tamin_Token_User" name="Tamin_Token_User" value="@Tamin_Token_User" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Tamin_Token_Pass" class="left-aligned-label control-label col-xs-12 col-sm-4">Tamin_P</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Tamin_Token_Pass" name="Tamin_Token_Pass" value="@Tamin_Token_Pass" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Salamat_Token_User" class="left-aligned-label control-label col-xs-12 col-sm-4">Salamat_U</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Salamat_Token_User" name="Salamat_Token_User" value="@Salamat_Token_User" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Salamat_Token_Pass" class="left-aligned-label control-label col-xs-12 col-sm-4">Salamat_P</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Salamat_Token_Pass" name="Salamat_Token_Pass" value="@Salamat_Token_Pass" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label class="block">
+                            <span class="col-sm-5 control-label left-aligned-label">Lang.NotCalcTechnicalRight</span>
+                            <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                                <input type="checkbox" id="NotCalcTechnicalRight" name="NotCalcTechnicalRight" v="@NotCalcTechnicalRight" class="ios-switch" />
+                                <div class="switch"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="row formaccessrole display-none">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 form-group-container">
+                    <div class="form-group">
+                        <div class="col-sm-1"></div>
+                        <div class="col-xs-12 col-sm-11 form-col-without-padding">
+                            <label for="ChangeNum">Lang.Change  Lang.Amount</label>
+                            <input type="checkbox" id="ChangeNum" name="ChangeNum" v="@ChangeNum" />
+                            <label for="ChangeAmount">Lang.Change  Lang.Amount</label>
+                            <input type="checkbox" id="ChangeAmount" name="ChangeAmount" v="@ChangeAmount" />
+                            <label for="ChangeMainFields">Lang.Change  Lang.MainFields</label>
+                            <input type="checkbox" id="ChangeMainFields" name="ChangeMainFields" v="@ChangeMainFields" />
+                            <label for="ChangePayMethod">Lang.Change  Lang.PayMethod</label>
+                            <input type="checkbox" id="ChangePayMethod" name="ChangePayMethod" v="@ChangePayMethod" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row saletreepath display-none">
+                <div class="col-xs-12">
+                    <fieldset>
+                        <div class="margin-20-bottom">
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="OweSaleTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.OweSaleTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="OweSaleTreePathName" name="OweSaleTreePathName" value="@OweSaleTreePathName" class="form-control" />
+                                            <input type="hidden" id="OweSaleTreePath" name="OweSaleTreePath" value="@OweSaleTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="OweSaleSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="SaleTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.DueTopicName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="SaleTreePathName" name="SaleTreePathName" value="@SaleTreePathName" class="form-control" />
+                                            <input type="hidden" id="SaleTreePath" name="SaleTreePath" value="@SaleTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="SaleSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="SemiMadeTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.SemiMadeTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="SemiMadeTreePathName" name="SemiMadeTreePathName" value="@SemiMadeTreePathName" class="form-control" />
+                                            <input type="hidden" id="SemiMadeTreePath" name="SemiMadeTreePath" value="@SemiMadeTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="SemiMadeSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="OverheadDueTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.OverheadDueTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="OverheadDueTreePathName" name="OverheadDueTreePathName" value="@OverheadDueTreePathName" class="form-control" />
+                                            <input type="hidden" id="OverheadDueTreePath" name="OverheadDueTreePath" value="@OverheadDueTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="OverheadDueSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="DirectSalaryDueTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.DirectSalaryDueTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="DirectSalaryDueTreePathName" name="DirectSalaryDueTreePathName" value="@DirectSalaryDueTreePathName" class="form-control" />
+                                            <input type="hidden" id="DirectSalaryDueTreePath" name="DirectSalaryDueTreePath" value="@DirectSalaryDueTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="DirectSalaryDueSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="EndedPriceOweTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.EndedPriceOweTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="EndedPriceOweTreePathName" name="EndedPriceOweTreePathName" value="@EndedPriceOweTreePathName" class="form-control" />
+                                            <input type="hidden" id="EndedPriceOweTreePath" name="EndedPriceOweTreePath" value="@EndedPriceOweTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="EndedPriceOweSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="EndedPriceDueTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.EndedPriceDueTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="EndedPriceDueTreePathName" name="EndedPriceDueTreePathName" value="@EndedPriceDueTreePathName" class="form-control" />
+                                            <input type="hidden" id="EndedPriceDueTreePath" name="EndedPriceDueTreePath" value="@EndedPriceDueTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="EndedPriceDueSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="SaleAwarezTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.SaleAwarezTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="SaleAwarezTreePathName" name="SaleAwarezTreePathName" value="@SaleAwarezTreePathName" class="form-control" />
+                                            <input type="hidden" id="SaleAwarezTreePath" name="SaleAwarezTreePath" value="@SaleAwarezTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="SaleAwarezSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="SaleTaxTreePathName" class="left-aligned-label col-sm-4">Lang.SaleTaxTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="SaleTaxTreePathName" name="SaleTaxTreePathName" value="@SaleTaxTreePathName" class="form-control" />
+                                            <input type="hidden" id="SaleTaxTreePath" name="SaleTaxTreePath" value="@SaleTaxTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="SaleTaxSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="SalePursantTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.SalePursantTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="SalePursantTreePathName" name="SalePursantTreePathName" value="@SalePursantTreePathName" class="form-control" />
+                                            <input type="hidden" id="SalePursantTreePath" name="SalePursantTreePath" value="@SalePursantTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="SalePursantSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="SaleDiscountTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.SaleDiscountTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="SaleDiscountTreePathName" name="SaleDiscountTreePathName" value="@SaleDiscountTreePathName" class="form-control" />
+                                            <input type="hidden" id="SaleDiscountTreePath" name="SaleDiscountTreePath" value="@SaleDiscountTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="SalePursantSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="SaleShipmentTreePathOweName" class="left-aligned-label col-xs-12  col-sm-4">Lang.SaleShipmentOwe</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="SaleShipmentTreePathOweName" name="SaleShipmentTreePathOweName" value="@SaleShipmentTreePathOweName" class="form-control" />
+                                            <input type="hidden" id="SaleShipmentTreePathOwe" name="SaleShipmentTreePathOwe" value="@SaleShipmentTreePathOwe" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="SaleShipmentOweSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="SaleShipmentTreePathDueName" class="left-aligned-label col-xs-12 col-sm-4">Lang.SaleShipmentDue</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="SaleShipmentTreePathDueName" name="SaleShipmentTreePathDueName" value="@SaleShipmentTreePathDueName" class="form-control" />
+                                            <input type="hidden" id="SaleShipmentTreePathDue" name="SaleShipmentTreePathDue" value="@SaleShipmentTreePathDue" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="SaleShipmentDueSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="SaleOtherCostsTreePathOweName" class="left-aligned-label col-xs-12 col-sm-4">Lang.OtherCost</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="SaleOtherCostsTreePathOweName" name="SaleOtherCostsTreePathOweName" value="@SaleOtherCostsTreePathOweName" class="form-control" />
+                                            <input type="hidden" id="SaleOtherCostsTreePathOwe" name="SaleOtherCostsTreePathOwe" value="@SaleOtherCostsTreePathOwe" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="SaleOtherCostsSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row buytreepath display-none">
+                <div class="col-xs-12">
+                    <fieldset>
+                        <div class="margin-20-bottom">
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="BuyTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.Buy</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="BuyTreePathName" name="BuyTreePathName" value="@BuyTreePathName" class="form-control" />
+                                            <input type="hidden" id="BuyTreePath" name="BuyTreePath" value="@BuyTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="BuySel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="BuyDueTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.BuyDueTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="BuyDueTreePathName" name="BuyDueTreePathName" value="@BuyDueTreePathName" class="form-control" />
+                                            <input type="hidden" id="BuyDueTreePath" name="BuyDueTreePath" value="@BuyDueTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="BuyDueSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="BuyDiscountTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.BuyDiscountTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="BuyDiscountTreePathName" name="BuyDiscountTreePathName" value="@BuyDiscountTreePathName" class="form-control" />
+                                            <input type="hidden" id="BuyDiscountTreePath" name="BuyDiscountTreePath" value="@BuyDiscountTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="BuyDiscountSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="BuyAwarezTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.BuyAwarezTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="BuyAwarezTreePathName" name="BuyAwarezTreePathName" value="@BuyAwarezTreePathName" class="form-control" />
+                                            <input type="hidden" id="BuyAwarezTreePath" name="BuyAwarezTreePath" value="@BuyAwarezTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="BuyAwarezSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="BuyTaxTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.BuyTaxTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="BuyTaxTreePathName" name="BuyTaxTreePathName" value="@BuyTaxTreePathName" class="form-control" />
+                                            <input type="hidden" id="BuyTaxTreePath" name="BuyTaxTreePath" value="@BuyTaxTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="BuyTaxSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="BuyShipmentTreePathOweName" class="left-aligned-label col-xs-12 col-sm-4">Lang.BuyShipmentOwe</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="BuyShipmentTreePathOweName" name="BuyShipmentTreePathOweName" value="@BuyShipmentTreePathOweName" class="form-control" />
+                                            <input type="hidden" id="BuyShipmentTreePathOwe" name="BuyShipmentTreePathOwe" value="@BuyShipmentTreePathOwe" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="BuyShipmentSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="BuyOtherCostsTreePathOweName" class="left-aligned-label col-xs-12 col-sm-4">Lang.OtherCost</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="BuyOtherCostsTreePathOweName" name="BuyOtherCostsTreePathOweName" value="@BuyOtherCostsTreePathOweName" class="form-control" />
+                                            <input type="hidden" id="BuyOtherCostsTreePathOwe" name="BuyOtherCostsTreePathOwe" value="@BuyOtherCostsTreePathOwe" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="BuyOtherCostsSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row returntreepath display-none">
+                <div class="col-xs-12">
+                    <fieldset>
+                        <div class="margin-20-bottom">
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="ReturnTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.ReturnTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="ReturnTreePathName" name="ReturnTreePathName" value="@ReturnTreePathName" class="form-control" />
+                                            <input type="hidden" id="ReturnTreePath" name="ReturnTreePath" value="@ReturnTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="ReturnSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="ReturnDiscountTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.ReturnDiscountTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="ReturnDiscountTreePathName" name="ReturnDiscountTreePathName" value="@ReturnDiscountTreePathName" class="form-control" />
+                                            <input type="hidden" id="ReturnDiscountTreePath" name="ReturnDiscountTreePath" value="@ReturnDiscountTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="ReturnDiscountSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="ReturnEndedPriceOweTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.EndedPriceOweTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="ReturnEndedPriceOweTreePathName" name="ReturnEndedPriceOweTreePathName" value="@ReturnEndedPriceOweTreePathName" class="form-control" />
+                                            <input type="hidden" id="ReturnEndedPriceOweTreePath" name="ReturnEndedPriceOweTreePath" value="@ReturnEndedPriceOweTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="ReturnEndedPriceOweSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="ReturnEndedPriceDueTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.EndedPriceDueTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="ReturnEndedPriceDueTreePathName" name="ReturnEndedPriceDueTreePathName" value="@ReturnEndedPriceDueTreePathName" class="form-control" />
+                                            <input type="hidden" id="ReturnEndedPriceDueTreePath" name="ReturnEndedPriceDueTreePath" value="@ReturnEndedPriceDueTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="ReturnEndedPriceDueSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row refusetreepath display-none">
+                <div class="col-xs-12">
+                    <fieldset>
+                        <div class="margin-20-bottom">
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="RefuseTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.RefuseTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="RefuseTreePathName" name="RefuseTreePathName" value="@RefuseTreePathName" class="form-control" />
+                                            <input type="hidden" id="RefuseTreePath" name="RefuseTreePath" value="@RefuseTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="RefuseSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 form-group-container acc">
+                                <div class="form-group">
+                                    <label for="RefuseDiscountTreePathName" class="left-aligned-label col-xs-12 col-sm-4">Lang.RefuseDiscountTreePathName</label>
+                                    <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="RefuseDiscountTreePathName" name="RefuseDiscountTreePathName" value="@RefuseDiscountTreePathName" class="form-control" />
+                                            <input type="hidden" id="RefuseDiscountTreePath" name="RefuseDiscountTreePath" value="@RefuseDiscountTreePath" />
+                                            <span class="input-group-btn">
+                                                <input type="button" id="RefuseDiscountSel" value="..." class="btn btn-dark-grey" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+
+            <div class="row margin-10-top">
+                <div class="col-xs-12">
+                    <div class="yscroll compact" style="max-height: 230px;">
+                        <table id="tableItems" class="full-width table-with-border awesome-table zebra">
+                            <tr class="th">
+                                <td class="row-cell">
+                                    Lang.Row
+                                </td>
+                                <td>
+                                    Lang.Role
+                                </td>
+                                <td class="action-cell">
+                                    <img src="img/add.gif" class="addRole" />
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                        <a class="btn btn-primary btn-xs btn-block addRole">
+                            <span>Lang.AddNewRow</span>
+                            <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

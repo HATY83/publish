@@ -1,0 +1,43 @@
+﻿<%@ master language="C#" autoeventwireup="true" inherits="print_PrintMaster, accounting" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head runat="server">
+    <title></title>
+    <link href="../styles/print.css" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveClientUrl("~/") %>js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+        <asp:ContentPlaceHolder ID="CP1" runat="server"></asp:ContentPlaceHolder>
+        <table width="100%" align="center" border="0" id='buttons'>
+            <tbody>
+                <tr>
+                    <td align="middle">
+                        <input id="PrintButt" type="button" value="print"
+                            name="PrintButt" />
+                        &nbsp;&nbsp;&nbsp;
+                    <input id="Close" onclick="window.close()" type="button" value="cancel" name="Close" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <script>
+            $(function () {
+                // $('#PrintButt').attr('value', Lang.Print);
+                $('#PrintButt').click(function () {
+                    $('#buttons').remove();
+                    window.print();
+                    return false;
+                });
+               // $("#Close").attr('vlue', Lang.Cancel);
+            });
+        </script>
+    </form>
+</body>
+</html>

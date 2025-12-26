@@ -1,0 +1,148 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.StoreDraftTaxInvoice</div>
+    <div class="container">
+        <form id="detailFormTax">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <input type="hidden" id="StoreDraftID" name="StoreDraftID" value="@StoreDraftID" />
+                        <input type="hidden" id="InvoiceRecordType" name="InvoiceRecordType" value="@InvoiceRecordType" />
+                        <label for="No" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.FactorNo</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="No" name="No" value="@No" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+                    <div class="form-group">
+                        <label for="Status" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Status</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="InvoiceStatus" name="InvoiceStatus" v="@Status" class="chosen-select chosen-rtl InvoiceStatus" disabled>
+                                <option value="0">Lang.NotSend</option>
+                                <option value="1">Lang.SmsStatusSent</option>
+                                <option value="2">Lang.Sending</option>
+                                <option value="3">Lang.SmsStatusFailed</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+                    <div class="form-group">
+                        <label for="InvoiceType" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InvoiceType</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="InvoiceType" name="InvoiceType" v="@Type" class="chosen-select chosen-rtl InvoiceType">
+                                <option value="1">Lang.FirstType</option>
+                                <option value="2">Lang.SecondType</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+                    <div class="form-group">
+                        <label for="Subject" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Subject</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="Subject" name="Subject" v="@Subject" class="chosen-select chosen-rtl Subject">
+                                <option value="1">Lang.RecordStatusNew</option>
+                                <option value="2">Lang.Reformative</option>
+                                <option value="3">Lang.Cancellation</option>
+                                <option value="4">Lang.ReturnInvoice</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+                    <div class="form-group">
+                        <label for="Template" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InvoiceTemplate</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="Template" name="Template" v="@Template" class="chosen-select chosen-rtl Template">
+                                <option value="1">Lang.Sale</option>
+                                <option value="2">Lang.SaleCurrency</option>
+                                <option value="3">Lang.Jewelry</option>
+                                <option value="4">Lang.Contracting</option>
+                                <option value="5">Lang.UtilityBills</option>
+                                <option value="6">Lang.Airfare</option>
+                                <option value="7">Lang.Export</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+                    <div class="form-group">
+                        <label for="SettlementMethod" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.SettlementMethod</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="SettlementMethod" name="SettlementMethod" v="@SettlementMethod" class="chosen-select chosen-rtl SettlementMethod">
+                                <option value="1">Lang.PayMethodCash</option>
+                                <option value="2">Lang.Debt</option>
+                                <option value="3">Lang.CashDebt</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+                    <div class="form-group">
+                        <label for="PayMethodInvoice" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PayMethodName</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="PayMethodInvoice" name="InvoicePayMethod" v="@PayMethod" class="chosen-select chosen-rtl PayMethodInvoice">
+                                <option value="1">Lang.Check</option>
+                                <option value="2">Lang.Tahator</option>
+                                <option value="3">Lang.PayMethodCash</option>
+                                <option value="4">Lang.POS</option>
+                                <option value="5">Lang.BasketPayMethodOnline</option>
+                                <option value="6">Lang.CardToCard</option>
+                                <option value="7">Lang.MoveToAccount</option>
+                                <option value="8">Lang.Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-40-top clear">
+                    <div class="col-xs-12 col-sm-6 form-group-container hasTax">
+                        <div class="form-group">
+                            <label for="TaxID" class="left-aligned-label control-label col-xs-12 col-sm-3">Lang.TaxID</label>
+                            <div class="col-xs-12 col-sm-9">
+                                <input type="text" id="TaxID" name="TaxID" value="@TaxID" class="form-control input-sm" readonly="readonly" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 form-group-container hasTax">
+                        <div class="form-group">
+                            <label for="ReferenceNumber" class="left-aligned-label control-label col-xs-12 col-sm-3">Lang.TrackingCode</label>
+                            <div class="col-xs-12 col-sm-9">
+                                <input type="text" id="ReferenceNumber" name="ReferenceNumber" value="@ReferenceNumber" class="form-control input-sm" readonly="readonly" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 form-group-container hasTax">
+                        <div class="form-group">
+                            <label for="ReferenceTaxID" class="left-aligned-label control-label col-xs-12 col-sm-3">Lang.ReferenceTaxID</label>
+                            <div class="col-xs-12 col-sm-9">
+                                <input type="text" id="ReferenceTaxID" name="ReferenceTaxID" value="@ReferenceTaxID" class="form-control input-sm" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row clear margin-20-top">
+                    <div class="col-xs-12 form-group-container has-error">
+                        <div class="form-group">
+                            <label for="ErrorMessage" class="left-aligned-label control-label col-xs-12 col-sm-1">Lang.Errors</label>
+                            <div class="col-xs-12 col-sm-11">
+                                <textarea id="ErrorMessage" name="ErrorMessage" rows="8" class="form-control">@ErrorMessage</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="OtherInvoices"></div>
+        </form>
+    </div>
+</body>
+</html>

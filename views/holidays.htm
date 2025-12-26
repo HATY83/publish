@@ -1,0 +1,89 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link type="text/css" href="../styles/calendar.css" rel="stylesheet" />
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div id="calendar">
+        <script type="text/javascript">
+            $(document).ready(function() {
+                var holiDays = [], visitorPlanDays = [];
+                var holiDaysXml = fillTable("get.aspx?op=GetXml&qd=holidays", null, null);
+                $(holiDaysXml).find("R").each(function () {
+                    var node = $(this);
+                    holiDays.push(getNodeVal(node, 'Date'));
+
+                });
+                for (h = 0; h < holiDays.length; h++) {
+                    var holiDay = holiDays[h];
+                    if (holiDay && holiDay != "") {
+                        holiDay = holiDay.split('/');
+
+                        if (_options.dateType != "fa") {
+                            var hx = holiDay[0];
+                            holiDay[0] = holiDay[2];
+                            holiDay[2] = hx;
+                        }
+
+                        holiDay[1] = removeZeroInDateString(holiDay[1]);
+                        holiDay[2] = removeZeroInDateString(holiDay[2]);
+                        holiDays[h] = holiDay[0] + "/" + holiDay[1] + "/" + holiDay[2];
+                    }
+                }
+                if (_options.dateType != "fa") {
+                    visitorRefreshDatePickerGregorian(holiDays, visitorPlanDays, 0, 0, 0);
+                } else {
+                    visitorRefreshDatePicker(holiDays, visitorPlanDays, 0, 0, 0);
+                }
+            });
+        </script>
+    </div>
+    <script type="text/javascript">
+        document.title = Lang.Holidays;
+        function onClickFunc(el, date) {
+            //for currect date format in c#
+            if (_options.dateType != "fa") {
+                var dateArr = date.split("/");
+                date = dateArr[2] + "/" + dateArr[1] + "/" + dateArr[0];
+            }
+            if (el.className == 'V-dpTDHover') {
+                runQuery('holidaysinsert', 'HoliDays', '&Date=' + date);
+                el.className = 'V-dpTDClick';
+            }
+            else if (el.className == 'V-dpTDClick' + ' ' + 'V-dpTDHover') {
+                runQuery('holidaysdelete', 'HoliDays', '&Date=' + date);
+                el.className = 'dpTD';
+            } else {
+                el.className = el.className;
+            }
+        };
+
+        function onMouseOutFunc(el) {
+            if (el.className == 'V-dpTDHover') {
+                el.className = 'dpTD';
+            } else {
+                el.className = el.className;
+            }
+        };
+
+        function onMouseOverFunc(el) {
+            if (el.className == 'V-dpTDClick') {
+                el.className = 'V-dpTDClick' + ' ' + 'V-dpTDHover';
+            }
+            else if (el.className == 'dpTD') {
+                el.className = 'V-dpTDHover';
+            } else {
+                el.className = el.className;
+            }
+        };
+        function run() {
+            setClassManager();
+        }
+    </script>
+</body>
+</html>

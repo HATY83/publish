@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <div class="popupTitle">@Display</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="Name" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Name" name="Name" value="@Name" class="validate[required] form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Display" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Title</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Display" name="Display" value="@Display" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Value" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Value</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="hidden" id="Value" name="Value" value="@Value" class="form-control input-sm" />
+                            <input type="text" id="DisplayValue" name="DisplayValue" value="@DisplayValue" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="Type" name="Type" value="@Type" />
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

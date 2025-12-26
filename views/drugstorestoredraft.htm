@@ -1,0 +1,686 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="loader-gif position-relative">
+        <img src="img/spinner.gif" />
+    </div>
+    <div class='popupTitle'>Lang.DrugStoreStoreDraft</div>
+    <form id="detailForm" class="" style="overflow: visible;">
+        <div class="container full-width" id="MainDiv">
+            <div class="row" id="TolTipDiv">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+                        <input type="hidden" id="UserID" name="UserID" value="@UserID" />
+                        <input type="hidden" id="FinanceYearID" name="FinanceYearID" value="@FinanceYearID" />
+                        <input type="hidden" id="DesiredEntryTaskID" name="DesiredEntryTaskID" value="@DesiredEntryTaskID" />
+                        <input type="button" id="PlusKeyUp" class="hidden" />
+                        <input type="hidden" id="PrintTrigger" name="PrintTrigger" value="0" />
+                        <input type="hidden" id="NumPrints" name="NumPrints" value="@NumPrints" />
+                        <input type="hidden" id="PreScriptionTrackingCode" name="PreScriptionTrackingCode" value="@PreScriptionTrackingCode" />
+                        <input type="hidden" id="PreScriptionTemporarySubmittingCode" name="PreScriptionTemporarySubmittingCode" value="@PreScriptionTemporarySubmittingCode" />
+                        <input type="hidden" id="PreScriptionSubmittingCode" name="PreScriptionSubmittingCode" value="@PreScriptionSubmittingCode" />
+                        <input type="hidden" id="PreScriptionWebServiceType" name="PreScriptionWebServiceType" value="@PreScriptionWebServiceType" />
+                        <input type="hidden" id="IsChecked" name="IsChecked" value="@IsChecked" />
+                        <input type="hidden" id="WorkflowStatus" name="WorkflowStatus" value="@WorkflowStatus" />
+                        <input type="hidden" id="InsuranceObligation" name="InsuranceObligation" value="@InsuranceObligation" />
+                        <input type="hidden" id="SecondInsuranceObligation" name="SecondInsuranceObligation" value="@SecondInsuranceObligation" />
+                        <input type="hidden" id="ChangeSearchTitle" value="0" />
+                        <label for="NOSerial" class="left-aligned-label col-xs-12 col-sm-4">Lang.FactorNo</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="NOSerial" name="NOSerial" value="@NOSerial" class='form-control input-sm validate[number]' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container display-none">
+                    <div class="form-group">
+                        <label for='WorkflowStatus' class="left-aligned-label col-xs-12 col-sm-4 tight">Lang.WorkflowStatus</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select id='WorkflowStatus' name='WorkflowStatus' v='@WorkflowStatus' disabled="disabled" class="form-control input-sm">
+                                <option value='0'>Lang.WFStatusInProgress</option>
+                                <option value='1'>Lang.Final</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for='FactorDate' class="left-aligned-label col-xs-12 col-sm-4">Lang.FactorDate</label>
+                        <div class="col-xs-12 col-sm-4 form-col-without-padding">
+                            <input type="text" id="FactorDate" name="FactorDate" value="@FactorDate" title="@FactorDate" class='validate[required] dateSelect form-control input-sm' />
+                            <input type="hidden" id="Date" name="Date" value="@Date" class='form-control input-sm' />
+                        </div>
+                        <div class="col-xs-12 col-sm-4 form-col-without-padding">
+                            <input type="text" id="DateTime" name="DateTime" value="@DateTime" title="Lang.SaveTime : @DateTime" readonly="readonly" class='form-control input-sm' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label for='StoreName' class="left-aligned-label col-xs-12 col-sm-4">Lang.Store</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div>
+                                <input type="text" id="StoreName" name="StoreName" value="@StoreName" class="validate[required] form-control input-sm" />
+                                <input type="hidden" id="StoreID" name="StoreID" value="@StoreID" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StoreDraftType" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.StoreDraftType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select id="StoreDraftType" name="StoreDraftType" v="@StoreDraftType" class="chosen-select chosen-rtl form-control input-sm">
+                                <option value="0">Lang.Normaly</option>
+                                <option value="7">Lang.CloseStore</option>
+                                <!--<option value="2">Lang.GuildTrust</option>-->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container ">
+                    <div class="form-group">
+                        <label for="BuyerName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Buyer</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group">
+                                <input type="text" id="BuyerName" name="BuyerName" value="@BuyerName" class="form-control input-sm validate[required]" />
+                                <div class="input-group-btn">
+                                    <input type="button" class="btn input-sm btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="false" value="▼" id="personDropdown" />
+                                    <ul class="dropdown-menu dropdown-menu-right" role="menu">
+                                        <li>
+                                            <a id="NewPerson" class="fake-button" href="#">
+                                                <i class="fa fa-user"></i>
+                                                Lang.CreatePerson
+                                            </a>
+                                            <input type="hidden" id="PeNeed" name="PeNeed" />
+                                        </li>
+                                        <li>
+                                            <input type="hidden" id="BuyerID" name="BuyerID" value="@BuyerID" />
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore">
+                    <div class="form-group">
+                        <label for="InsuranceTypeName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InsuranceType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="InsuranceTypeName" name="InsuranceTypeName" value="@InsuranceTypeName" class="form-control input-sm" />
+                            <input type="hidden" id="InsuranceTypeID" name="InsuranceTypeID" value="@InsuranceTypeID" />
+                            <input type="hidden" id="OfflineInsuranceEnabled" name="OfflineInsuranceEnabled" value="@OfflineInsuranceEnabled" />
+                            <input type="hidden" id="InsurancePercentEditable" name="InsurancePercentEditable" value="@InsurancePercentEditable" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore">
+                    <div class="form-group">
+                        <label for="SecondInsuranceTypeName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.SecondInsuranceTypeName</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <!--<div class="input-group">
+                            -->
+                            <input type="text" id="SecondInsuranceTypeName" name="SecondInsuranceTypeName" value="@SecondInsuranceTypeName" class="form-control input-sm" />
+                            <input type="hidden" id="SecondInsuranceTypeID" name="SecondInsuranceTypeID" value="@SecondInsuranceTypeID" class="form-control input-sm" />
+                            <!--<input type="hidden" id="SecondInsurancePercent" name="SecondInsurancePercent" value="@SecondInsurancePercent" class="" />-->
+                            <!--<div class="input-group-btn">
+                                    <input type="button" class="btn input-sm btn-dark-grey" value="Lang.Calculate" id="CalcSecondInsurance" />
+                                </div>
+                            </div>-->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PatientName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PatientName</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group">
+                                <input type="text" id="PatientName" name="PatientName" value="@PatientName" class="form-control input-sm" />
+                                <input type="hidden" id="PatientID" name="PatientID" value="@PatientID" class="form-control input-sm" />
+                                <div class="input-group-btn">
+                                    <input type="button" class="btn input-sm btn-dark-grey" value="..." id="NewPatient" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PatientMobile" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Mobile</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group">
+                                <input type="text" id="PatientMobile" name="PatientMobile" value="@PatientMobile" class="form-control input-sm" />
+                                <div class="input-group-btn">
+                                    <input type="button" class="btn input-sm btn-success" value="..." id="MobileRegister" title="Lang.RegisterMobileForPatient" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container hidden" id="OtpCodediv">
+                    <div class="form-group">
+                        <!--<label for="PatientMobileOtp" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Mobile</label>-->
+                        <div class="col-xs-12 col-sm-4"></div>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group">
+                                <div class="input-group-btn">
+                                    <input type="button" class="btn input-sm btn-dark-grey" value="Lang.OtpRequest" title="Lang.OtpRequest" id="OtpRequest" />
+                                </div>
+                                <input type="text" id="OtpCode" name="OtpCode" value="@OtpCode" placeholder="OtpCode" class="form-control input-sm" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container offlineinsurance hidden">
+                    <div class="form-group">
+                        <label for="PatientNationalCode" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.BookletSerial</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="BookletSerial" name="BookletSerial" value="@BookletSerial" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DoctorName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DoctorName</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group">
+                                <input type="text" id="DoctorName" name="DoctorName" value="@DoctorName" class="form-control input-sm" />
+                                <input type="hidden" id="DoctorID" name="DoctorID" value="@DoctorID" class="form-control input-sm" />
+                                <input type="hidden" id="SType" name="SType" value="@SType" class="form-control input-sm" />
+                                <div class="input-group-btn">
+                                    <input type="button" class="btn input-sm btn-dark-grey" value="..." id="NewDoctor" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container hidden" id="CalcOfflineInsuranceDiv">
+                    <label for="CalcOfflineInsurance" class="col-xs-12 col-sm-4"></label>
+                    <div class="col-xs-12 col-sm-8 padding-0">
+                        <input type="button" class="form-control input-sm btn btn-success" id="CalcOfflineInsurance" value="Lang.CalcOfflineInsurance" />
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label control-label col-xs-12 col-sm-2">Lang.Comments</label>
+                        <div class="col-xs-12 col-sm-10 form-col-without-padding">
+                            <input type="text" id="Comments" name="Comments" value="@Comments" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 form-group-container" id="PrescriptionRefer">
+                    <div class="form-group">
+                        <label for="ReferReason" class="left-aligned-label control-label col-xs-12 col-sm-2">Lang.Refer</label>
+                        <div class="col-xs-12 col-sm-10 form-col-without-padding">
+                            <div class="input-group">
+                                <input class="form-control input-sm" id="ReferReason" placeholder="Lang.ReferReason" value="" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="ReferToDoctor" class="btn btn-dark-grey input-sm" value="Lang.ReferToDoctor" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container hidden" id="CalcSecondInsuranceDiv">
+                    <label for="CalcSecondInsurance" class="col-xs-12 col-sm-4"></label>
+                    <div class="col-xs-12 col-sm-8 padding-0">
+                        <input type="button" class="form-control input-sm btn btn-success" id="CalcSecondInsurance" value="Lang.CalcSecondInsurance" />
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="col-xs-12 col-sm-8"></div>
+                    <div class="col-xs-12 col-sm-2 padding-0">
+                        <input type="checkbox" id="SearchByTitle2" title="Lang.ChangeSearchTitleShortcut" />
+                    </div>
+                    <div class="col-xs-12 col-sm-2 padding-0">
+                        <input type="checkbox" id="ServiceNameDirectionBaseOnLanguage" title="Lang.ServiceNameDirectionBaseOnLanguage" />
+                    </div>
+                </div>
+            </div>
+            <div class="row align-center">
+                <div class="align-center width-80-percent col-lg-offset-1" id="Warning">
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <input type="hidden" id="EnteryUserID" name="EnteryUserID" value="@EnteryUserID" />
+                    <input type="hidden" id="Status" name="Status" value="@Status" />
+                    <div class="yscroll compact detail" style="max-height: 280px;">
+                        <div class="dummyth"><div></div></div>
+                        <table id="tableItems" class="awesome-table table-with-border zebra headerfixed">
+                            <tr class='th'>
+                                <td class="width-20 align-center">Lang.Row<div>Lang.Row</div></td>
+                                <td class="width-90 align-center"><div>Lang.GenericCode</div></td>
+                                <td><div>Lang.CommodityName<span class="searchTitleType red"></span></div></td>
+                                <td class="width-150 align-center" id="ItemComment"><div>Lang.Directions</div></td>
+                                <td class="width-90 align-center hidden"><div>Lang.Units</div></td>
+                                <td class="width-80 align-center"><div>Lang.NumOrValue</div></td>
+                                <td class="acc width-100 align-center"><div>Lang.Price</div></td>
+                                <!-- <td class="acc width-100 align-center">Lang.BuyPrice</td>
+                                <td class="acc width-100 align-center display-none">Lang.SalesManCommission</td>-->
+                                <td class="acc width-110 align-center"><div>Lang.TotalPrice</div></td>
+                                <td class="acc width-110 align-center not_ku_drugstore"><div>Lang.PatientContribution</div></td>
+                                <td class="acc width-250 align-center hidden insuranceedit not_ku_drugstore"><div> max &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; price &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; %  &nbsp;&nbsp;&nbsp; %ت </div></td>
+                                <td class="acc width-110 align-center not_ku_drugstore"><div id="InsuranceEdit1" class=""><label class="input-sm padding-0 margin-0">Lang.InsuranceContribution &nbsp;&nbsp; ... </label></div></td>
+                                <td class="acc width-110 align-center"><div>Lang.Discount</div></td>
+                                <td class="width-100 align-center hidden" id="SubScriptionCheck"><div>Lang.PrescriptionItemCheck</div></td>
+                                <td class="acc width-50 align-center returnedcolumn"><div>Lang.Returned</div></td>
+                                <td class="center width-30 align-center"><div><img src="img/add.gif" class="add" /></div></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row acc margin-10-top">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TotalAmount" class="left-aligned-label col-xs-12 col-sm-4">Lang.TotalAmount</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TotalAmount" name="TotalAmount" value="@TotalAmount" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TotalPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.SumSalePrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TotalPrice" name="TotalPrice" value="@TotalPrice" readonly="readonly" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore">
+                    <div class="form-group">
+                        <label for="PreScriptionTechnicalRight" class="left-aligned-label col-xs-12 col-sm-4">Lang.TechnicalRights</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="PreScriptionTechnicalRight" name="PreScriptionTechnicalRight" value="@PreScriptionTechnicalRight" class="validate[custom[integer]] monetary form-control input-sm" />
+                            <input type="hidden" id="TechnicalRightObligation" name="TechnicalRightObligation" value="@TechnicalRightObligation" class="validate[custom[integer]] form-control input-sm" />
+                            <input type="hidden" id="SecondTechnicalRightObligation" name="SecondTechnicalRightObligation" value="@SecondTechnicalRightObligation" class="validate[custom[integer]] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore">
+                    <div class="form-group">
+                        <label for="TotalInsuranceContribution" class="left-aligned-label col-xs-12 col-sm-4 i_contribution">Lang.InsuranceContribution</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding i_contribution">
+                            <div class="input-group">
+                                <input type="text" id="TotalInsuranceContribution" name="TotalInsuranceContribution" value="@TotalInsuranceContribution" readonly="readonly" class="validate[custom[integer]] monetary form-control input-sm" />
+                                <div class="input-group-btn i_contribution">
+                                    <input type="button" class="btn input-sm btn-dark-grey" value="..." id="TotalInsuranceContributionIcon" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-4 form-col-without-padding insurance hidden">
+                        </div>
+                        <div class="col-xs-12 col-sm-4 form-col-without-padding insurance hidden">
+                            <div class="form-group">
+                                <label for="Insurance" class="left-aligned-label col-xs-4">Lang.Insurance</label>
+                                <div class="col-xs-8 form-col-without-padding">
+                                    <input type="text" id="Insurance" name="Insurance" readonly="readonly" value="@Insurance" class="validate[custom[integer]] monetary form-control input-sm" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4 form-col-without-padding exchange hidden">
+                            <div class="form-group">
+                                <label for="Exchange" class="left-aligned-label col-xs-12 col-xs-4">Lang.PrefExchangePricePart</label>
+                                <div class="col-xs-8 form-col-without-padding">
+                                    <input type="text" id="Exchange" name="Exchange" value="@Exchange" readonly="readonly" class="validate[custom[integer]] monetary form-control input-sm" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore">
+                    <div class="form-group">
+                        <label for="SecondInsuranceContribution" class="left-aligned-label col-xs-12 col-sm-4">Lang.SecondInsuranceContribution</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="SecondInsuranceContribution" name="SecondInsuranceContribution" value="@SecondInsuranceContribution" readonly="readonly" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore">
+                    <div class="form-group">
+                        <label for="TotalPatientContribution" class="left-aligned-label col-xs-12 col-sm-4">Lang.PatientContribution</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TotalPatientContribution" name="TotalPatientContribution" value="@TotalPatientContribution" readonly="readonly" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TotalDiscount" class="left-aligned-label col-xs-12 col-sm-4">Lang.TotalDiscount</label>
+                        <div class="col-xs-12 col-sm-4 form-col-without-padding">
+                            <input type="text" id="FactorTotalDiscount" name="FactorTotalDiscount" value="@FactorTotalDiscount" class="validate[custom[integer]] percent monetary form-control input-sm" />
+                        </div>
+                        <div class="col-xs-12 col-sm-4 form-col-without-padding">
+                            <input type="text" id="TotalDiscount" name="TotalDiscount" value="@TotalDiscount" readonly="readonly" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Total" class="left-aligned-label col-xs-12 col-sm-4">Lang.PayPrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Total" name="MainTotal" readonly="readonly" class="validate[custom[integer],min[0]] monetary form-control input-sm finalprice" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="NotConfirmedReturnAmount" class="left-aligned-label col-xs-12 col-sm-4">Lang.Returned</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="NotConfirmedReturnAmount" name="NotConfirmedReturnAmount" readonly="readonly" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container totalotherstoredrafts hidden">
+                    <div class="form-group">
+                        <label for="TotalOtherStoreDrafts" class="left-aligned-label col-xs-12 col-sm-4">Lang.TotalOtherStoreDrafts</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TotalOtherStoreDrafts" name="TotalOtherStoreDrafts" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container otherstoredraftpaycode hidden">
+                    <div class="form-group">
+                        <input type="hidden" id="NotConfirmedReturnID" name="NotConfirmedReturnID" />
+                        <input type="hidden" id="OtherPayStoreDraftID" name="OtherPayStoreDraftID" />
+                        <label for="OtherStoreDraft" class="left-aligned-label col-xs-12 col-sm-4">Lang.OtherStoreDraftPayCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group">
+                                <input type="text" id="OtherStoreDraft" name="OtherStoreDraft" class="form-control input-sm finalprice" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="OtherConfirm" value="Lang.Payment" class="btn btn-danger form-control input-sm disabled" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container totalotherstoredrafts hidden">
+                    <div class="form-group">
+                        <label for="Difference" class="left-aligned-label col-xs-12 col-sm-4">Lang.TheDifference</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Difference" name="Difference" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container display-none">
+                    <div class="form-group">
+                        <div class="col-xs-12 form-col-without-padding">
+                            <label for="OtcTechnicalRight" class="col-xs-12 col-sm-4"></label>
+                            <button type="button" id="OtcTechnicalRight" class="btn btn-xs btn-primary">
+                                <span class="fa margin-5-left" aria-hidden="true"></span>
+                                Lang.OtcTechnicalRight
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <hr class="tiny" />
+                </div>
+            </div>
+            <div class="row acc">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container notguildtrust paymethod hidden">
+                    <div class="form-group">
+                        <label for="PayMethod" class="left-aligned-label col-xs-12 col-sm-4">Lang.PayMethod</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <select id="PayMethod" name="PayMethod" v="@PayMethod">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container notguildtrustfrom acc topics hidden">
+                    <div class="form-group">
+                        <label for="OweTopicTitle" class="left-aligned-label col-xs-12 col-sm-4">Lang.OweTreePath</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="OweTopicTitle" name="OweTopicTitle" value="@OweTopicTitle" class='form-control input-sm validate[required]' placeholder="Lang.TopicTitle" />
+                            <input type="hidden" id="OweTreePath" name="OweTreePath" value="@OweTreePath" />
+                            <input type="hidden" id="OweTopicCode" name="OweTopicCode" value="@OweTopicCode" class="form-control input-sm" placeholder="Lang.TopicCode" />
+                            <div class="duetopic">
+                                <div>
+                                    <label for="DueTopicCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.DueTreePath</label>
+                                    <div>
+                                        <input type="text" id="DueTopicCode" name="DueTopicCode" value="@DueTopicCode" class="form-control input-sm" placeholder="Lang.TopicCode" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="duetopic">
+                                <div class="input-group input-group-sm">
+                                    <input type="text" id="DueTopicTitle" name="DueTopicTitle" value="@DueTopicTitle" title="@DueTreePathName" class='form-control validate[required]' placeholder="Lang.TopicTitle" />
+                                    <input type="hidden" id="DueTreePath" name="DueTreePath" value="@DueTreePath" />
+                                    <span class="input-group-btn">
+                                        <input type="button" id="DueSel" value="..." class="btn btn-dark-grey" />
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container complextemp">
+                    <div class="form-group">
+                        <label for="CashTopicTitle" class="left-aligned-label col-xs-12 col-sm-4">Lang.Fund</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="CashTopicTitle" name="CashTopicTitle" value="@CashTopicTitle" title="@CashTreePathName" class='form-control input-sm validate[required]' placeholder="Lang.TopicTitle" />
+                            <input type="hidden" id="CashTreePath" name="CashTreePath" value="@CashTreePath" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container newCheck notguildtrust">
+                    <div class="form-group">
+                        <label for="CheckName" class="left-aligned-label col-xs-12 col-sm-4">Lang.Check</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="CheckName" name="CheckName" value="@CheckName" class="form-control" />
+                                <input type="hidden" id="CheckID" name="CheckID" value="@CheckID" />
+                                <span class="input-group-btn">
+                                    <input type="button" id="newCheck" value="..." class="acc noprint btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container display-none">
+                    <div class="form-group">
+                        <label for="CashTopicCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.CashTreePath</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="CashTopicCode" name="CashTopicCode" value="@CashTopicCode" class="form-control input-sm" placeholder="Lang.TopicCode" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row acc complex notguildtrust">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="OwedPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.OwedPrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="OwedPrice" name="OwedPrice" value="@OwedPrice" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="BankPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.Bank</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="BankPrice" name="BankPrice" value="@BankPrice" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="CashPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.CashPrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="CashPrice" name="CashPrice" value="@CashPrice" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="CheckPrice" class="left-aligned-label col-xs-12 col-sm-4">Lang.CheckPrice</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="CheckPrice" name="CheckPrice" value="@CheckPrice" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row acc complex notguildtrust">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container display-none">
+                    <div class="form-group">
+                        <label for="CheckTopicCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.CheckTreePath</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="CheckTopicCode" name="CheckTopicCode" value="@CheckTopicCode" class="form-control input-sm" placeholder="Lang.TopicCode" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group-container display-none">
+                    <div class="form-group">
+                        <div class="col-xs-12 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="CheckTopicTitle" name="CheckTopicTitle" value="@CheckTopicTitle" title="@CheckTreePathName" class='form-control validate[required]' placeholder="Lang.TopicTitle" />
+                                <input type="hidden" id="CheckTreePath" name="CheckTreePath" value="@CheckTreePath" />
+                                <span class="input-group-btn">
+                                    <input type="button" id="CheckSel" value="..." class="btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row acc complex display-none">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container display-none">
+                    <div class="form-group">
+                        <label for="OwedTopicCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.OwedTreePath</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="OwedTopicCode" name="OwedTopicCode" value="@OwedTopicCode" class="form-control input-sm" placeholder="Lang.TopicCode" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group-container display-none">
+                    <div class="form-group">
+                        <div class="col-xs-12 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="OwedTopicTitle" name="OwedTopicTitle" value="@OwedTopicTitle" title="@OwedTreePathName" class='form-control validate[required]' placeholder="Lang.TopicTitle" />
+                                <input type="hidden" id="OwedTreePath" name="OwedTreePath" value="@OwedTreePath" />
+                                <span class="input-group-btn">
+                                    <input type="button" id="OwedSel" value="..." class="btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-5 form-group-container transDiv notrestaurant display-none">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label col-xs-12 col-two">Lang.ConfirmTaskMsg</label>
+                        <div class="col-xs-12 col-ten form-col-without-padding">
+                            <textarea id="ConfirmTaskMsg" name="ConfirmTaskMsg" class="form-control input-sm" rows="1" placeholder="Lang.ConfirmTaskMsgPH"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 form-group-container transDiv notrestaurant display-none">
+                    <div class="form-group">
+                        <!--<label for="ChooseFile" class="left-aligned-label col-xs-12 col-two">Lang.FileName</label>
+                        <div class="col-xs-12 col-ten form-col-without-padding">
+                            <input type="file" id="ChooseFile" name="ChooseFile" class=''/><a href='#' id='StartUpload'>Lang.Send</a>
+                            <input type="hidden" id="FileName" name="FileName"/>
+                            <span id="FileNameDisplay"></span>
+                        </div>-->
+                        <div class="thumbnailimgdiv col-xs-12 col-sm-10 col-md-6" id="ImageUpload">
+                            <input type="file" class="hidden file" name="files" />
+                            <input type="hidden" class="filename" id="FileName" name="FileName" value="@FileName" />
+                            <input type="button" value="Lang.ChooseFile" class="btn btn-warning btn-sm chooseimgbtn" style="display: inline-block;" />
+                            <div class="pleasewait" style="display: none;">
+                                <img src="/img/ajax-loader.gif" class="pleasewaitimg" />
+                            </div>
+                            <div class="preview-file"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container sendToCardDiv">
+                    <div class="form-group">
+                        <label class="col-xs-12 col-sm-4"></label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="SelectedPosName" name="SelectedPosName" value="@SelectedPosName" class='form-control' placeholder="Lang.POS" />
+                                <input type="hidden" id="SelectedPosID" name="SelectedPosID" value="@SelectedPosID" />
+                                <input type="hidden" id="SelectedPosType" name="SelectedPosType" value="@SelectedPosType" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-success btn-lg" id="sendToCard">Lang.Send F10 <i class="fa fa-upload fa-lg" aria-hidden="true"></i></button>
+                                    <!--<input type="button" id="DueSel" value="..." class="btn btn-dark-grey" />-->
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container" id="PrescriptionConfirmBtns">
+                    <label for="PrescriptionConfirm" class="col-xs-12 col-sm-4"></label>
+                    <div class="col-xs-12 col-sm-8 padding-0">
+                        <input type="button" class="form-control input-sm btn btn-success hidden" id="PrescriptionConfirm" value="Lang.PrescriptionConfirm" />
+                        <input type="button" class="form-control input-sm btn btn-warning hidden" id="PrescriptionConfirmWithWarning" value="Lang.PrescriptionConfirmWithWarning" />
+                        <input type="button" class="form-control input-sm btn btn-danger hidden" id="PrescriptionDelete" value="Lang.PrescriptionDelete" />
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container hidden deleterowswithouttick">
+                    <label for="DeleteRowsWithoutTick" class="col-xs-12 col-sm-4"></label>
+                    <div class="col-xs-12 col-sm-8 padding-0">
+                        <input type="button" class="form-control input-sm btn btn-danger" id="DeleteRowsWithoutTick" value="Lang.DeleteRowsWithoutTick" />
+                    </div>
+                </div>
+                <!--<div id="FactorProfitDiv" class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container notrestaurant">
+                    <div class="form-group">
+                        <div class="col-xs-12 col-sm-4">&nbsp;</div>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <a id="FactorProfit" class="btn btn-xs btn-primary btn-block">
+                                <span class="fa fa-refresh margin-5-left" aria-hidden="true"></span>
+                                Lang.FactorProfit
+                            </a>
+                            <input type="text" id="SumProfit" name="SumProfit" value="@SumProfit" class="display-none validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-xs-6 alert-warning" id="workflowtasks">
+                </div>
+                <div class="col-lg-1 col-xs-1">
+
+                </div>
+                <div class="col-lg-5 col-xs-5">
+                    <span id="ReturnedColorHelper" class="returnedcolorhelper hidden">Lang.Returned</span>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <span id="IsDangerousDrugColorHelper" class="isdangerousdrugcolorhelper hidden">Lang.IsDangerousDrug</span>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <span id="NeedToTtacRegisterColorHelper" class="needtottacregistercolorhelper hidden">Lang.NeedToTTACRegister</span>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <span id="CoverPriceColorHelper" class="coverpricecolorhelper hidden">Lang.CoverPrice</span>
+                </div>
+            </div>
+            <div class="row acc complex">
+                <div class="col-xs-12">
+                    <div class="gap-10"></div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

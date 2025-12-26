@@ -1,0 +1,6 @@
+﻿$i: 5;
+
+@while $i <= 1000 {
+    .gap-#{$i}			{ height:			1px * $i!important; }
+    $i: $i + 5;
+}

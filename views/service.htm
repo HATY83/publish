@@ -1,0 +1,552 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/tinymce.min.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class='popupTitle'>Lang.Service</div>
+    <form id="subDetailForm">
+        <div class="container full-width">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 form-group-container">
+                    <div class="form-group">
+                        <label for="Title" class="left-aligned-label col-xs-12 col-sm-2">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-10 form-col-without-padding">
+                            <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+                            <input type="hidden" id="Repeat" name="Repeat" value="@Repeat" />
+                            <input type="hidden" id="OtherType" name="OtherType" value="0" />
+                            <input type="hidden" id="ParentRelatedID" name="ParentRelatedID" value="@ParentRelatedID" />
+                            <input type="hidden" id="FromPreviousYear" name="FromPreviousYear" value="@FromPreviousYear" />
+                            <input type="hidden" id="ChangePriceType" name="ChangePriceType" value="4" />
+                            <input type="text" id="Title" name="Title" value='@Title' class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label for="Title2" class="left-aligned-label col-xs-12 col-sm-2">Lang.Title2</label>
+                        <div class="col-xs-12 col-sm-10 form-col-without-padding">
+                            <input type="text" id="Title2" name="Title2" value="@Title2" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label col-xs-12 col-sm-4">Lang.Code</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Code" name="Code" value="@Code" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div id="ServiceTypeName2Container" class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label for="ServiceTypeName" class="left-aligned-label col-xs-12 col-sm-4">Lang.ServiceType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="ServiceTypeName" name="ServiceTypeName" value="@ServiceTypeName" title="@ServiceTypeName" class="validate[required] form-control input-sm" />
+                                <input type="hidden" id="ServiceTypeID" name="ServiceTypeID" value="@ServiceTypeID" />
+                                <span class="input-group-btn">
+                                    <input type="button" id="SelServiceType" value="Lang.Select" class="selservicetype btn btn-success" />
+                                    <input type="button" id="newServiceType" value="..." class="newServiceType btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label for="BarCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.Barcode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="BarCode" name="BarCode" value="@BarCode" class="form-control input-sm" />
+                                <span class="input-group-btn">
+                                    <input type="button" id="GetServiceInfoFromTTAC_Barcode" value="..." title="Lang.GetServiceInfoFromTTAC_Barcode" class="newUnit btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+        <div class="form-group">
+            <label for="Acronym" class="left-aligned-label col-xs-12 col-sm-4">Lang.Abbreviation</label>
+            <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                <input type="text" id="Acronym" name="Acronym" value="@Acronym" class="form-control input-sm" />
+            </div>
+        </div>
+    </div>-->
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore not_taxpayer">
+                    <div class="form-group">
+                        <label for="GenericCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.GenericCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="GenericCode" name="GenericCode" value="@GenericCode" class="validate[nocommainteger,maxSize[9]]  form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore not_taxpayer">
+                    <div class="form-group">
+                        <label for="IrcCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.IrcCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="IrcCode" name="IrcCode" value="@IrcCode" class="form-control input-sm" />
+                                <span class="input-group-btn">
+                                    <input type="button" id="GetServiceInfoFromTTAC" value="..." title="Lang.GetServiceInfoFromTTAC" class="newUnit btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore">
+                    <div class="form-group">
+                        <label for="ServiceTaxCode" class="left-aligned-label col-xs-12 col-sm-4">Lang.TaxID</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm col-sm-10">
+                                <input type="text" id="ServiceTaxCode" name="ServiceTaxCode" value="@ServiceTaxCode" class="form-control input-sm validate[custom[number,minSize[13],maxSize[13]]]" />
+                                <input type="hidden" id="ServiceTaxTitle" name="ServiceTaxTitle" value="@ServiceTaxTitle" />
+                                <div class="input-group-btn">
+                                    <input type="text" id="ServiceTaxVat" name="ServiceTaxVat" style="width: 130px !important;" placeholder="Lang.DefTaxPercent" value="@ServiceTaxVat" class="form-control input-sm" />
+                                    <input type="button" id="searchFromTax" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="UnitName" class="left-aligned-label col-xs-12 col-sm-4">Lang.Units</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="UnitName" name="UnitName" value="@UnitName" class="validate[required] form-control input-sm" />
+                                <input type="hidden" id="UnitID" name="UnitID" value="@UnitID" />
+                                <span class="input-group-btn">
+                                    <input type="button" id="newUnit" value="..." class="newUnit btn btn-dark-grey" />
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label for="Pricing" class="left-aligned-label col-xs-12 col-sm-5">Lang.Pricing</label>
+                        <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                            <select id="Pricing" name="Pricing" v="@Pricing" class="chosen-select chosen-rtl">
+                                <option value="4">Manual</option>
+                                <option value="1">LIFO</option>
+                                <option value="0">FIFO</option>
+                                <option value="2">Mean</option>
+                                <!-- <option value="3">Manual(%)</option>-->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label class="pull-left-sm pull-left-md pull-left-lg">
+                            <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.Enabled</span>
+                            <input type="checkbox" id="Enabled" name="Enabled" v="@Enabled" class="ios-switch" />
+                            <div class="switch" style="margin: 0px !important"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore not_taxpayer">
+                    <div class="form-group">
+                        <label class="pull-left-sm pull-left-md pull-left-lg">
+                            <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.IsVirtual</span>
+                            <input type="checkbox" id="IsVirtual" name="IsVirtual" v="@IsVirtual" class="ios-switch" />
+                            <div class="switch"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore not_taxpayer">
+                    <div class="form-group">
+                        <label class="pull-left-sm pull-left-md pull-left-lg">
+                            <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.HasTechnicalRight</span>
+                            <input type="checkbox" id="HasTechnicalRight" name="HasTechnicalRight" v="@HasTechnicalRight" class="ios-switch" />
+                            <div class="switch"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_ku_drugstore not_taxpayer">
+                    <div class="form-group">
+                        <label class="pull-left-sm pull-left-md pull-left-lg">
+                            <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.NeedToTTACRegister</span>
+                            <input type="checkbox" id="NeedToTTACRegister" name="NeedToTTACRegister" v="@NeedToTTACRegister" class="ios-switch" />
+                            <div class="switch"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label class="pull-left-sm pull-left-md pull-left-lg">
+                            <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.IsDangerousDrug</span>
+                            <input type="checkbox" id="IsDangerousDrug" name="IsDangerousDrug" v="@IsDangerousDrug" class="ios-switch" />
+                            <div class="switch"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label class="pull-left-sm pull-left-md pull-left-lg">
+                            <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.CoverPrice</span>
+                            <input type="checkbox" id="CoverPrice" name="CoverPrice" v="@CoverPrice" class="ios-switch" />
+                            <div class="switch"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label class="pull-left-sm pull-left-md pull-left-lg">
+                            <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.Taxable</span>
+                            <input type="checkbox" id="Taxable" name="Taxable" v="@Taxable" class="ios-switch" />
+                            <div class="switch"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row discountdatetime display-none">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DiscountStartDate" class="left-aligned-label control-label col-xs-12 col-sm-5">Lang.DiscountStartDate</label>
+                        <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                            <input type="text" id="DiscountStartDate" name="DiscountStartDate" value="@DiscountStartDate" class="dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DiscountStartTime" class="left-aligned-label control-label col-xs-12 col-sm-5">Lang.DiscountStartTime</label>
+                        <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                            <input type="text" id="DiscountStartTime" name="DiscountStartTime" value="@DiscountStartTime" class="form-control input-sm" style="width: 50% !important; display: inline-block" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DiscountEndDate" class="left-aligned-label control-label col-xs-12 col-sm-5">Lang.DiscountEndDate</label>
+                        <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                            <input type="text" id="DiscountEndDate" name="DiscountEndDate" value="@DiscountEndDate" class="dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DiscountEndTime" class="left-aligned-label control-label col-xs-12 col-sm-5">Lang.DiscountEndTime</label>
+                        <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                            <input type="text" id="DiscountEndTime" name="DiscountEndTime" value="@DiscountEndTime" class="form-control input-sm" style="width: 50% !important; display: inline-block" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row shop-panel display-none">
+                <!--<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Title2" class="left-aligned-label control-label col-xs-12 col-sm-5">Lang.NameInUrl</label>
+                        <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                            <input type="text" id="Title2" name="Title2" value="@Title2" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>-->
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PurchasePoint" class="left-aligned-label control-label col-xs-12 col-sm-5">Lang.PurchasePoint</label>
+                        <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                            <input type="text" id="PurchasePoint" name="PurchasePoint" value="@PurchasePoint" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for="MetaDescription" class="left-aligned-label control-label col-xs-12 col-sm-1">Lang.MetaDescription</label>
+                        <div class="col-xs-12 col-sm-11 form-col-without-padding">
+                            <input type="text" id="MetaDescription" name="MetaDescription" value="@MetaDescription" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for="Warranty" class="left-aligned-label control-label col-xs-12 col-sm-1">Lang.Warranty</label>
+                        <div class="col-xs-12 col-sm-11 form-col-without-padding">
+                            <input type="text" id="Warranty" name="Warranty" value="@Warranty" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for="RelatedWord" class="left-aligned-label control-label col-xs-12 col-sm-1">Lang.RelatedWords</label>
+                        <div class="col-xs-12 col-sm-11 form-col-without-padding">
+                            <input type="text" id="RelatedWord" name="RelatedWord" value="@RelatedWord" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-6 col-lg-12 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label col-xs-12 col-sm-1">Lang.Comments</label>
+                        <div class="col-xs-12 col-sm-11 form-col-without-padding">
+                            <textarea id="Comments" name="Comments" class="form-control input-sm" rows="1">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="gap-10 visible-lg-block"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <ul class="tabs">
+                        <li><a href="#tabServicePrice" id="tServicePrice">Lang.FreePrice</a></li>
+                        <li><a href="#tabUnits" id="tUnits">Lang.Units</a></li>
+                        <li class="not_ku_drugstore not_taxpayer"><a href="#tabGroup" id="tGroup">Lang.Groups</a></liclass="not_ku_drugstore">
+                        <li class="buyprice not_taxpayer"><a href="#tabPurchases" id="tPurchases">Lang.BuyPrices</a></li>
+                        <li class=" not_taxpayer"><a href="#tabServiceVariate" id="tServiceVariate">Lang.ServiceVariate</a></li>
+                        <li class="not_ku_drugstore not_taxpayer"><a href="#tabFeatured" id="tFeatured">Lang.Featured</a></li>
+                        <li class="not_ku_drugstore not_taxpayer"><a href="#tabServiceRelation" id="tServiceRelation">Lang.RelatedName</a></li>
+                        <li class="not_ku_drugstore not_taxpayer"><a href="#tabServiceProperty" id="tServiceProperty">Lang.ServiceProperty</a></li>
+                        <li class="not_ku_drugstore not_taxpayer"><a href="#tabServiceMeta" id="tServiceMeta">Lang.MetaSpecification</a></li>
+                        <li class="not_ku_drugstore not_taxpayer"><a href="#tabServiceInsurance" id="tServiceInsurance">Lang.Insurance</a></li>
+                        <li class=" not_taxpayer"><a href="#tabServiceStore" id="tServiceStore">Lang.Store</a></li>
+                    </ul>
+                    <div id='tabServicePrice' class='tab_content'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id='tableServicePrice' class="table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="row-cell">Lang.Row</td>
+                                    <td class="width-100 align-center pricing buyprice">Lang.LFPrice</td>
+                                    <td class="width-120 align-center pricing buyprice">Lang.ProfitPercent</td>
+                                    <td class="width-100 align-center nopricing buyprice">Lang.TheLPBP</td>
+                                    <td class="width-100 align-center nopricing">Lang.TheLPSP</td>
+                                    <td class="width-100 align-center pricing">Lang.SalePrice <br /><label for="ChangePricingSalePrice" id="ChangePricingSalePriceLabel">Lang.Edit</label><input type="checkbox" id="ChangePricingSalePrice" name="ChangePricingSalePrice" title="Lang.ChangePricingSalePrice" /></td>
+                                    <td class="width-100 align-center not_ku_drugstore not_taxpayer">Lang.ConsumerPrice</td>
+                                    <td class="width-120 align-center not_ku_drugstore not_taxpayer">Lang.SalesManCommission</td>
+                                    <td class="width-120 align-center not_ku_drugstore not_taxpayer">Lang.DefaultDiscount</td>
+                                    <td class="width-100 align-center not_ku_drugstore not_taxpayer">Lang.AppAvailable</td>
+                                    <td class="width-100 align-center not_ku_drugstore not_taxpayer">Lang.Model</td>
+                                    <td class="width-80 align-center not_ku_drugstore not_taxpayer">Lang.Length</td>
+                                    <td class="width-80 align-center not_ku_drugstore not_taxpayer">Lang.Width</td>
+                                    <td class="width-80 align-center not_ku_drugstore not_taxpayer">Lang.Height</td>
+                                    <td class="width-80 align-center not_ku_drugstore not_taxpayer">Lang.Volume</td>
+                                    <td class="width-80 align-center not_ku_drugstore not_taxpayer">Lang.Weight</td>
+                                    <td class="not_ku_drugstore not_taxpayer">Lang.Comments</td>
+                                    <td class="center width-40 align-center hidden"><img src="img/add.gif" class="addServicePrice" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addServicePrice">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div id='tabUnits' class='tab_content'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id="tableUnits" class="table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="row-cell">Lang.Row</td>
+                                    <td>Lang.UnitsName</td>
+                                    <td class="width-120 align-center">Lang.CurrencyConverter</td>
+                                    <td class="width-80 align-center">Lang.Length</td>
+                                    <td class="width-80 align-center">Lang.Width</td>
+                                    <td class="width-80 align-center">Lang.Height</td>
+                                    <td class="width-80 align-center">Lang.Volume</td>
+                                    <td class="width-80 align-center">Lang.Weight</td>
+                                    <td class="width-40 align-center"><img src="img/add.gif" class="addUnits" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addUnits">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div id='tabGroup' class='tab_content'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id="tableGroup" class="table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="row-cell">Lang.Row</td>
+                                    <td>Lang.Groups</td>
+                                    <td class="width-40 align-center"><img src="img/add.gif" class="addGroup" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addGroup">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div id='tabPurchases' class='tab_content buyprice'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id="flexiPurchases" style="display: none;"></table>
+                        </div>
+                    </div>
+                    <div id='tabServiceVariate' class='tab_content'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id='tableServiceVariate' class="table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="row-cell">Lang.Row</td>
+                                    <td class="width-100 align-center">Lang.Name</td>
+                                    <td class="align-center">Lang.Barcode</td>
+                                    <td class="center width-40 align-center"><img src="img/add.gif" class="addServiceVariate" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addServiceVariate">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div id="tabFeatured" class="tab_content">
+                        <br />
+                        <br />
+                        <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+                            <div class="form-group">
+                                <label for="Featured" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Featured</label>
+                                <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                    <input type="text" id="Featured" name="Featured" value="@Featured" class="form-control input-sm" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+                            <!--<label for="FeaturedImage">Lang.FileName</label><a href='files/services/@FeaturedImage' id="FeaturedImageLink" target=_blank>@FeaturedImage</a><input type="file" id="ChooseFile" name="ChooseFile" class=''/><a href='#' id='StartUpload'>Lang.Send</a>
+                            <input type="hidden" id="FeaturedImage" name="FeaturedImage" value='@FeaturedImage'/>
+                            <div style="text-align:center">
+                                <img id="preview" width="350" src="files/services/@FeaturedImage"/>
+                            </div>-->
+                            <div class="thumbnailimgdiv col-xs-12 col-sm-10 col-md-6" id="ImageUpload">
+                                <input type="file" class="hidden file" name="files" />
+                                <input type="hidden" class="filename" id="FeaturedImage" name="FeaturedImage" value="@FeaturedImage" />
+                                <input type="button" value="Lang.ChooseImage" class="btn btn-warning btn-sm chooseimgbtn" style="display: inline-block;" />
+                                <div class="pleasewait" style="display: none;">
+                                    <img src="/img/ajax-loader.gif" class="pleasewaitimg" />
+                                </div>
+                                <div class="preview-file"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id='tabServiceRelation' class='tab_content'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id='tableServiceRelation' class="table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="row-cell">Lang.Row</td>
+                                    <td class="width-200 align-center">Lang.RelatedName</td>
+                                    <!--<td class="width-100 align-center">Lang.Type</td>-->
+                                    <td class="width-100 align-center">Lang.Num</td>
+                                    <td class="center width-40 align-center"><img src="img/add.gif" class="addServiceRelation add" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addServiceRelation">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div id='tabServiceProperty' class='tab_content'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id='tableServiceProperty' class="table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="row-cell">Lang.Row</td>
+                                    <td class="width-300 align-center">Lang.Property1</td>
+                                    <td class="width-300 align-center">Lang.Property2</td>
+                                    <td class="width-100 align-center">Lang.ShowingPriority</td>
+                                    <td class="width-200 align-center">Lang.Price</td>
+                                    <td class="">Lang.Printable / Lang.Enabled / <img src="img/add.gif" class="addServiceProperty add" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addServiceVariate">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div id='tabServiceMeta' class='tab_content'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id='tableServiceMeta' class="table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="row-cell">Lang.Row</td>
+                                    <td class="width-400 align-center">Lang.MetaSpecification</td>
+                                    <td class="width-400 align-center">Lang.Value</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div id='tabServiceInsurance' class='tab_content'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id='tableServiceInsurance' class="table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="row-cell align-center">Lang.Row</td>
+                                    <td class="width-120 align-center">Lang.InsuranceType</td>
+                                    <td class="width-80 align-center">Lang.GenericCode</td>
+                                    <td class="width-110 align-center">Lang.FromDate</td>
+                                    <td class="width-110 align-center">Lang.InsurancePrice</td>
+                                    <td class="width-80 align-center">Lang.InsurancePercent</td>
+                                    <!--<td class="width-80 align-center">Lang.DifferencePercent</td>-->
+                                    <td class="width-80 align-center">Lang.MaxCount</td>
+                                    <td class="width-120 align-center">Lang.Specialty</td>
+                                    <td class="width-60 align-center">Lang.Specialist</td>
+                                    <td class="width-60 align-center">Lang.SuperSpecialist</td>
+                                    <td class="width-60 align-center">Lang.Dentist</td>
+                                    <td class="width-60 align-center">Lang.Midwife</td>
+                                    <td class="width-60 align-center">Lang.Public</td>
+                                    <!--<td class="width-110 align-center">Lang.RequiresBarcodeInquiry</td>-->
+                                    <td class="center width-40 align-center"><img src="img/add.gif" class="addServiceInsurance add" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addServiceInsurance">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div id='tabServiceStore' class='tab_content'>
+                        <div class="yscroll compact" style="max-height: 230px;">
+                            <table id='tableServiceStore' class="table-with-border awesome-table zebra">
+                                <tr class='th'>
+                                    <td class="row-cell align-center">Lang.Row</td>
+                                    <td class="width-120 align-center">Lang.Store</td>
+                                    <td class="width-110 align-center">Lang.Order</td>
+                                    <td class="width-80 align-center">Lang.LowestHdmvjvdy</td>
+                                    <td class="width-80 align-center">Lang.MostHdmvjvdy</td>
+                                    <td class="width-80 align-center">Lang.TheOrder</td>
+                                    <!--<td class="width-60 align-center">Lang.NumberOfInputs</td>-->
+                                    <td class="width-60 align-center">Lang.ExpirationDate</td>
+                                    <td class="center width-40 align-center"><img src="img/add.gif" class="addServiceStore add" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                            <a class="btn btn-primary btn-xs btn-block addServiceStore">
+                                <span>Lang.AddNewRow</span>
+                                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <label class="not_taxpayer" id="LastChangedPrice">&nbsp;</label>
+        </div>
+    </form>
+</body>
+</html>

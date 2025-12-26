@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.CloseStoreMethod2</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="ServiceName" name="ServiceName" value="@ServiceName" class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="StoreServiceID" name="StoreServiceID" value="@StoreServiceID" />
+                            <input type="hidden" id="StoreHandlingID" name="StoreHandlingID" value="@StoreHandlingID" />
+                            <input type="hidden" id="StoreID" name="StoreID" value="@StoreID" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="ExpireDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.ExpirationDate</label>
+                        <div class="col-xs-12 col-sm-4">
+                            <input type="text" id="ExpireDate" name="ExpireDate" value="@ExpireDate" class="form-control input-sm" />
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <input type="text" id="ServiceTypeName" readonly="readonly" name="ServiceTypeName" value="@ServiceTypeName" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container availabilitydiv">
+                    <div class="form-group">
+                        <label for="availability" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Supply</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="availability" readonly="readonly" name="availability" value="@availability" class="validate[custom[number]] form-control input-sm comma" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Count1</label>
+                        <div class="col-xs-12 col-sm-4">
+                            <input type="text" id="Count11" name="Count11" value="@Count11" class="validate[custom[number]] form-control input-sm comma" />
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <input type="text" id="Count1" name="Count1" value="@Count1" class="validate[custom[number]] form-control input-sm comma" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Count2</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Count2" name="Count2" value="@Count2" class="validate[custom[number]] form-control input-sm comma" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container hidden">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Count2</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Count3" name="Count3" value="@Count3" class="validate[custom[number]] form-control input-sm comma" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

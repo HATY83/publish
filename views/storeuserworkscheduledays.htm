@@ -1,0 +1,218 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class='popupTitle' id="Title">Lang.VisitorPlanDays</div>
+    <form id="subDetailForm">
+        <div class="container" id="app">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Weekdays" class="left-aligned-label col-xs-12 col-sm-4">Lang.Weekday</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+                            <input type="hidden" id="StoreUserWorkScheduleID" name="StoreUserWorkScheduleID" value="@StoreUserWorkScheduleID" />
+                            <input type="hidden" id="Hours" name="Hours" value="@Hours" />
+                            <select id="Weekdays" name="Weekdays" v="@Weekdays" class="chosen-select chosen-rtl">
+                                <option value="6">Lang.Saturday</option>
+                                <option value="0">Lang.Sunday</option>
+                                <option value="1">Lang.Monday</option>
+                                <option value="2">Lang.Tuesday</option>
+                                <option value="3">Lang.Wednesday</option>
+                                <option value="4">Lang.Thursday</option>
+                                <option value="5">Lang.Friday</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="visitDate" class="left-aligned-label col-xs-12 col-sm-4">Lang.VisitDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="visitDate" name="visitDate" value="@visitDate" class="validate[required] dateSelect form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <div class="col-sm-4">&nbsp;</div>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <label class="pull-left-sm pull-left-md pull-left-lg">
+                                <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.ShowOnWebSite</span>
+                                <input type="checkbox" id="ShowOnWebSite" name="ShowOnWebSite" v="@ShowOnWebSite" class="ios-switch" />
+                                <div class="switch"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label col-xs-12 col-one">Lang.Comments</label>
+                        <div class="col-xs-12 col-eleven form-col-without-padding">
+                            <textarea id="Comments" name="Comments" class="form-control" rows="1">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row scheduletable">
+                <table id="ScheduleTable" class="table table-striped table-bordered dt-responsive hidden">
+                    <thead>
+                    </thead>
+                    <tbody>
+                        <tr v-for="i in 24">
+                            <!--<td v-for="j in 3" v-on:click="hourClick($event, j + ((i - 1) * 4))" :id="'H' + (j + ((i - 1) * 4))">{{j + ((i - 1) * 4)}}<input type="text"/></td>-->
+                            <td v-on:click="hourClick($event, i)" :id="'H' + i" dataId="-1">{{i}}</td>
+                            <td :id="'S' + i"  class="hidden hourselected"><input type="text" placeholder="Lang.StartTime" :hour="i" class="starttime" :id="'StartTime' + i" style="width: 50% !important; display: inline-block" /></td>
+                            <td :id="'T' + i" class="hidden hourselected"><input type="text" placeholder="Lang.Title" :hour="i" class="currentval" :id="'CurrentVal' + i" /></td>
+                            <td :id="'C' + i" class="hidden hourselected"><input type="text" placeholder="Lang.Capacity" :hour="i" class="currentCapacity" :id="'CurrentCapacity' + i" /></td>
+                            <td :id="'PRC' + i" class="hidden hourselected"><input type="text" placeholder="Lang.PreviousReferencesCapacity" :hour="i" class="previousReferencesCapacity" :id="'PreviousReferencesCapacity' + i" /></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </form>
+    <script>
+        $(document)
+            .ready(function() {
+                var storeUserWorkScheduleDayId = $('#MasterID').val();
+                var hours = [] = getData();
+            var vm = new Vue({
+                el: '#app',
+                data: {
+                    selectedhours: []
+                },
+                mounted: function () {
+                    this.selectedhours = hours;
+                    for (i = 0; i < this.selectedhours.length; i++) {
+                        var selectedhour = this.selectedhours[i];
+                        $('#H' + selectedhour.Hour).attr('dataId', selectedhour.ID);
+                        $('#H' + selectedhour.Hour).addClass('hourselected');
+                        $('#T' + selectedhour.Hour).removeClass("hidden");
+                        $('#C' + selectedhour.Hour).removeClass("hidden");
+                        $('#S' + selectedhour.Hour).removeClass("hidden");
+                        $('#PRC' + selectedhour.Hour).removeClass("hidden");
+                        $('#CurrentVal' + selectedhour.Hour).val(selectedhour.Title);
+                        $('#CurrentCapacity' + selectedhour.Hour).val(selectedhour.AdmissionCapacity);
+                        $('#StartTime' + selectedhour.Hour).val(selectedhour.StartTime);
+                        $('#PreviousReferencesCapacity' + selectedhour.Hour).val(selectedhour.PreviousReferencesCapacity);
+                    };
+                },
+                methods: {
+                    hourClick: function (event, hour) {
+                        var dataId = $('#H' + hour).attr('dataId');
+                        if (toInt(dataId, -1) > 0) {
+                            // delete the hour
+                            var ok = getServerValue('storeuserworkscheduledayhoursdelete',
+                                'StoreUserWorkScheduleDayHours',
+                                '&ID=' + dataId);
+                            if (toInt(ok, -1) === -1) {
+                                Growl.Error(Lang.StoreUserWorkScheduleDayHourDelMsg, 4000);
+                            } else {
+                                $('#CurrentCapacity' + hour).val('');
+                                $('#CurrentVal' + hour).val('');
+                                $('#StartTime' + hour).val('');
+                                $('#PreviousReferencesCapacity' + hour).val('');
+                                $('#T' + hour).addClass("hidden");
+                                $('#C' + hour).addClass("hidden");
+                                $('#S' + hour).addClass("hidden");
+                                $('#PRC' + hour).addClass("hidden");
+                                $(event.target).removeClass("hourselected");
+                            }
+
+                        } else {
+                            if (toInt(storeUserWorkScheduleDayId, -1) > 0) {
+                                dataId = getServerValue('storeuserworkscheduledayhoursinsert',
+                                    'StoreUserWorkScheduleDayHours',
+                                    '&StoreUserWorkScheduleDayID=' + storeUserWorkScheduleDayId + '&Hour=' + hour);
+                                if (toInt(dataId, -1) > 0) {
+                                    $('#H' + hour).attr('dataId', dataId);
+                                    $('#T' + hour).removeClass("hidden");
+                                    $('#C' + hour).removeClass("hidden");
+                                    $('#S' + hour).removeClass("hidden");
+                                    $('#PRC' + hour).removeClass("hidden");
+                                    $(event.target).addClass("hourselected");
+                                } else {
+                                    Growl.Error(Lang.Error, 4000);
+                                }
+                            } else {
+                                Growl.Error(Lang.PlaseSaveIt, 4000);
+                            }
+
+                        }
+                        //var hourTitle = '';
+                        //if (this.hours.indexOf('_' + hour + '*') >= 0) {
+                        //    hourTitle = $('#CurrentVal' + hour).val();
+                        //    var newCapacity = $('#CurrentCapacity' + hour).val();
+                        //    if (toInt(newCapacity, -1) > 0)
+                        //        hourTitle = hourTitle + '#' + newCapacity;
+                        //    $('#CurrentCapacity' + hour).val('');
+                        //    $('#CurrentVal' + hour).val('');
+                        //    $('#OldVal' + hour).val('');
+                        //    $('#T' + hour).addClass("hidden");
+                        //    $('#C' + hour).addClass("hidden");
+                        //    $(event.target).removeClass("hourselected");
+                        //    this.hours = this.hours.replace('_' + hour + '*' + hourTitle + '_', '');
+                        //} else {
+                        //    $('#T' + hour).removeClass("hidden");
+                        //    $('#C' + hour).removeClass("hidden");
+                        //    $(event.target).addClass("hourselected");
+                        //    this.hours = this.hours + '_' + hour + '*_';
+                        //}
+                    }
+                }
+            });
+                // show data table after data was bounded
+            $('#ScheduleTable').removeClass('hidden');
+            $('.currentval, .currentCapacity, .starttime, .previousReferencesCapacity').blur(function () {
+                var hour = $(this).attr('hour');
+                var dataId = $('#H' + hour).attr('dataId');
+                var title = $('#CurrentVal' + hour).val();
+                var capacity = $('#CurrentCapacity' + hour).val();
+                var previousReferencesCapacity = toInt($('#PreviousReferencesCapacity' + hour).val(), 0);
+                var startTime = $('#StartTime' + hour).val();
+                // just on capacity blur
+                if ($(this).hasClass('currentCapacity')) {
+                    if (toInt(capacity, -1) < 0) {
+                        Growl.Error(Lang.AdmissionCapacityErrorMsg, 4000);
+                        $(this).val(0);
+                        return;
+                    }
+                }
+                dataId = getServerValue('storeuserworkscheduledayhoursupdate', 'StoreUserWorkScheduleDayHours'
+                    , '&ID=' + dataId + '&Title=' + title + '&AdmissionCapacity=' + capacity + '&StartTime=' + startTime
+                    + '&PreviousReferencesCapacity=' + previousReferencesCapacity);
+                if (toInt(dataId, -1) < 0) {
+                    Growl.Error(Lang.Error, 4000);
+                }
+            });
+
+            function getData() {
+                var autourl = 'get.aspx?op=json&table=StoreUserWorkScheduleDayHours&qd=storeuserworkscheduledayhours&StoreUserWorkScheduleDayID='
+                    + storeUserWorkScheduleDayId;
+
+                return getJson(autourl);
+            }
+
+            $('.starttime').timeEntry({ spinnerImage: 'img/timeentry/spinnerDefault.png', spinnerSize: [20, 20, 0] }); //برای نمایش آیکون مربوط به ساعت
+            $('.starttime').blur(function () {
+                if ($(this).val() !== "") {
+                    var time = fa2EnNumber($(this).val());
+                    if (timeValidation(time)) {
+                        $(this).val(timeCorrectFormat(time));
+                    } else {
+                        $(this).val("");
+                        Growl.Error(Lang.TimeErrorMsg, 4000);
+                    }
+                }
+            });
+        })
+    </script>
+</body>
+</html>

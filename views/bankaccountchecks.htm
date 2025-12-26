@@ -1,0 +1,102 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+ <div id='bar'>
+        <div class="filter-container">
+            <div id='filter' class="btn btn-xs btn-warning">
+                <span>Lang.FFilter</span>
+                <span class="popup-options-icon-filters"></span>
+            </div>
+        </div>
+    </div>
+    <!-- filter starts here -->
+    <div id="filterDiv">
+        <div id='fValues'>
+            <label for="fBankAccountName">Lang.BankAccount</label><input type="text" id="fBankAccountName" q='BankAccountName' /><br />
+            <label for="fFromSerial">Lang.FromSerial</label><input type="text" id="fFromSerial" q='FromSerial' /><br />
+            <label for="fToSerial">Lang.ToSerial</label><input type="text" id="fToSerial" q='ToSerial' /><br />
+        </div>
+        <div id='fComb'>
+            <label>Lang.FCombination</label>
+            <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr' />
+            <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked' />
+        </div>
+        <div class="fButtons">
+            <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+        </div>
+    </div>
+    <!-- filter ends here -->
+    <table id="flexi" style="display: none;"></table>
+<script type="text/javascript">
+    document.title = Lang.BankAccountCheck;
+    function doCommand(com, grid) {
+        generalCommand(com, grid);
+    }
+
+    function run() {
+        var _url = 'service.asmx/GetList?table=BankAccount&qd=bankaccountcheck' + "&more=__PrOgrAmconD__" + appendTime();
+        $("#flexi").flexigrid
+        (
+        {
+            url: _url,
+            dataType: 'xml',
+            colModel:
+            [
+                { display: 'ID', name: 'ID', width: 10, sortable: false, align: 'left', hide: true },
+                { display: Lang.Row, name: 'ZeilNummer', sortable: false, css_class: 'row-cell' },
+                { display: Lang.Program, name: 'ProgramName', sortable: true, hide: true, css_class: 'width-100 align-center' },
+                { display: Lang.BankAccount, name: 'BankAccountName', sortable: true, css_class: 'align-center' },
+                { display: Lang.FromSerial, name: 'FromSerial', sortable: true, css_class: 'width-150 align-center' },
+                { display: Lang.NumOfPage, name: 'NumOfPage', sortable: false, css_class: 'width-150 align-center' },
+                { display: Lang.Finished, name: 'Finished', sortable: true, process: showBool, css_class: 'width-60 align-center' },
+                { display: Lang.Edit, name: 'Edit', sortable: false, process: editLink, css_class: 'action-cell' }
+            ],
+            buttons:
+            [
+                { name: Lang.GBNew, bclass: 'new', onpress: doCommand },
+                { name: Lang.ColDel, bclass: 'delete', onpress: doCommand },
+                { name: Lang.Print, bclass: 'print', onpress: doCommand },
+                { name: Lang.GBExcel, bclass: 'excel', onpress: doCommand }
+            ],
+            searchitems: null,
+            sortname: "BankAccountName",
+            sortorder: "asc",
+            usepager: true,
+            useRp: true,
+            rp: gridRp,
+            showTableToggleBtn: gridToggle,
+            width: gridWidth,
+
+            height: gridHeight, resizable: gridResizable,
+            singleSelect: true,
+            onDoubleClick: function (row, grid, options) {
+                var id = row.id.substring(3);
+                show(id);
+            }
+        });
+    }
+    function showcallback(v, m, f) {
+        if (v == 'OK' || v == 'OKPrint')
+            if (!checkProgramStatus())
+                return false;
+        return newShowcallback(v, m, f, 'bankaccountcheckupdate', 'bankaccountcheckinsert', _Context.table, null, show);
+    }
+    function show(id, celDiv, successCallback) {
+        _Context.id = id;
+        var _url = 'get.aspx?op=GetHtml&table=' + _Context.table + '&qd=' + _Context.query + '&id=' + id + appendTime();
+        showPopup(_url, showcallback, null, null, successCallback);
+    }
+    $(function () {
+        checkAccess(['bank,bankaccountcheck']);
+        setClassBank();
+        $("#bar").prepend(breadcrumb({ pageInfo: { pageTitle: Lang.BankAccountCheck, parentTitle: Lang.BankAndCheck, parentUrl: 'menu/bank.aspx' } }));
+    });
+</script>
+</body>
+</html>

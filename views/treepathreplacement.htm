@@ -1,0 +1,70 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <div class='popupTitle' id="SelRangePopupTitle">Lang.TreePathReplacement</div>
+
+    <form id="detailForm">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="FromNo" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.FromDocNo</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="FromNo" name="FromNo" value="@FromNo" class="form-control input-sm" />
+                            <input type="hidden" name="SFromNo" id="SFromNo" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="ToNo" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.ToDocNo</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="ToNo" name="ToNo" value="@ToNo" class="form-control input-sm" />
+                            <input type="hidden" name="SToNo" id="SToNo" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="ExistedTreePathName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.ExistedTreePath</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="ExistedTreePathName" name="ExistedTreePathName" value="@ExistedTreePathName" class="form-control input-sm validate[required]" />
+                            <input type="hidden" name="ExistedTreePath" id="ExistedTreePath" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="ExistedPerson" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.ExistedPerson</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="ExistedPersonName" name="ExistedPersonName" value="@ExistedPersonName" class="form-control input-sm" />
+                            <input type="hidden" name="ExistedPersonID" id="ExistedPersonID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="AlterNativeTreePathName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.AlternativeTreePath</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="AlterNativeTreePathName" name="AlterNativeTreePathName" value="@AlterNativeTreePathName" class="form-control input-sm validate[required]" />
+                            <input type="hidden" name="AlterNativeTreePath" id="AlterNativeTreePath" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="AlterNativePerson" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.AlternativePerson</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="AlterNativePersonName" name="AlterNativePersonName" value="@AlterNativePersonName" class="form-control input-sm" />
+                            <input type="hidden" name="AlterNativePersonID" id="AlterNativePersonID" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

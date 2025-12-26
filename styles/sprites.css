@@ -1,0 +1,1209 @@
+.sprites {
+  background-image: url(../img/spritesheet.png);
+}
+
+.sprites-abacus-16 {
+  background-position: -296px -72px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-abacus-32 {
+  background-position: -237px -40px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-abacus-small {
+  background-position: -379px -256px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-accountcheckout-32 {
+  background-position: -269px -40px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-accreport-16 {
+  background-position: -296px -88px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-accreport-32 {
+  background-position: -200px -72px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-accreport-small {
+  background-position: -379px -280px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-admin-16 {
+  background-position: -296px -104px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-admin-32 {
+  background-position: -232px -72px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-admin-small {
+  background-position: -379px -304px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-awards-16 {
+  background-position: -296px -120px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-awards-32 {
+  background-position: -264px -72px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-awards-small {
+  background-position: -379px -328px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-awardsnew-32 {
+  background-position: -200px -104px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-bank-16 {
+  background-position: -296px -136px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-bank-32 {
+  background-position: -232px -104px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-bank-small {
+  background-position: -288px -200px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-bankaccount-16 {
+  background-position: -296px -152px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-bankaccount-32 {
+  background-position: -264px -104px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-bankaccount-small {
+  background-position: -288px -232px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-bankaccountcheck-16 {
+  background-position: -296px -168px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-bankaccountcheck-32 {
+  background-position: -200px -136px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-bankaccountcheck-small {
+  background-position: -288px -264px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-bankprint-16 {
+  background-position: -296px -184px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-bankprint-32 {
+  background-position: -232px -136px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-bankprint-small {
+  background-position: -320px -296px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-basicdefinitions-16 {
+  background-position: -384px -408px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-basicdefinitions-32 {
+  background-position: -264px -136px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-basicdefinitions-small {
+  background-position: -352px -328px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-bill-16 {
+  background-position: -400px -408px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-bill-32 {
+  background-position: -200px -168px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-bill-small {
+  background-position: 0px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-calculatepursant-32 {
+  background-position: -232px -168px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-calculator-small {
+  background-position: -24px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-cardex-16 {
+  background-position: -416px -408px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-cardex-32 {
+  background-position: -264px -168px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-cardex-small {
+  background-position: -48px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-cart-16 {
+  background-position: -435px 0px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-cart-32 {
+  background-position: 0px -200px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-cart-small {
+  background-position: -72px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-check-16 {
+  background-position: -435px -16px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-check-32 {
+  background-position: -32px -200px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-check-small {
+  background-position: -96px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-claim-32 {
+  background-position: -64px -200px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-closetopic-16 {
+  background-position: -435px -32px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-closetopic-32 {
+  background-position: -96px -200px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-closetopic-small {
+  background-position: -120px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-collapse {
+  background-position: -144px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-config-16 {
+  background-position: -451px -96px;
+  width: 16px;
+  height: 14px;
+}
+.sprites-config-32 {
+  background-position: -200px -40px;
+  width: 37px;
+  height: 32px;
+}
+.sprites-config-small {
+  background-position: -360px -408px;
+  width: 24px;
+  height: 21px;
+}
+.sprites-contact-small {
+  background-position: -168px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-contactcenter-16 {
+  background-position: -435px -48px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-contactcenter-32 {
+  background-position: -128px -200px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-contactcenter-small {
+  background-position: -192px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-conversion-16 {
+  background-position: -435px -64px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-conversion-32 {
+  background-position: -160px -200px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-conversion-small {
+  background-position: -216px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-cooperationtype-16 {
+  background-position: -435px -80px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-cooperationtype-32 {
+  background-position: -192px -200px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-cooperationtype-small {
+  background-position: -240px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-cooperationtypenew-32 {
+  background-position: -224px -200px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-custom-report-16 {
+  background-position: -435px -96px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-custom-report-32 {
+  background-position: -256px -200px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-custom-report-small {
+  background-position: -264px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-dbadmin-16 {
+  background-position: -435px -112px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-dbadmin-32 {
+  background-position: 0px -232px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-dbadmin-small {
+  background-position: -288px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-definition-16 {
+  background-position: -435px -128px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-definition-32 {
+  background-position: -32px -232px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-distribute-16 {
+  background-position: -435px -144px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-distribute-32 {
+  background-position: -64px -232px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-distribute-small {
+  background-position: -312px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-distributecheckout-32 {
+  background-position: -96px -232px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-edit-16 {
+  background-position: -435px -160px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-edit-32 {
+  background-position: -128px -232px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-expand {
+  background-position: -336px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-field-16 {
+  background-position: -435px -176px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-field-32 {
+  background-position: -160px -232px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-financeyear-16 {
+  background-position: -435px -192px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-financeyear-32 {
+  background-position: -192px -232px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-financeyear-small {
+  background-position: -360px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-form-16 {
+  background-position: -435px -208px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-form-32 {
+  background-position: -224px -232px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-form-small {
+  background-position: -384px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-fullscreen-small {
+  background-position: 0px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-functionalbalance-16 {
+  background-position: -435px -224px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-functionalbalance-32 {
+  background-position: -256px -232px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-functionalbalance-small {
+  background-position: -24px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-fund-16 {
+  background-position: -435px -240px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-fund-32 {
+  background-position: 0px -264px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-fundtype-16 {
+  background-position: -435px -256px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-fundtype-32 {
+  background-position: -32px -264px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-getprice-16 {
+  background-position: -435px -272px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-getprice-32 {
+  background-position: -64px -264px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-getprice-small {
+  background-position: -48px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-help-small {
+  background-position: -72px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-holiday-16 {
+  background-position: -435px -288px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-holiday-32 {
+  background-position: -96px -264px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-holiday-small {
+  background-position: -96px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-home-small {
+  background-position: -120px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-invoice-16 {
+  background-position: -435px -304px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-invoice-32 {
+  background-position: -128px -264px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-invoice-small {
+  background-position: -144px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-lang-16 {
+  background-position: -435px -320px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-lang-32 {
+  background-position: -160px -264px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-lang-small {
+  background-position: -168px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-loans-16 {
+  background-position: -435px -336px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-loans-32 {
+  background-position: -192px -264px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-loans-small {
+  background-position: -192px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-logo {
+  background-position: -200px 0px;
+  width: 115px;
+  height: 40px;
+}
+.sprites-logo2 {
+  background-position: 0px 0px;
+  width: 200px;
+  height: 200px;
+}
+.sprites-logs-16 {
+  background-position: -435px -352px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-logs-32 {
+  background-position: -224px -264px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-logs-small {
+  background-position: -216px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-map {
+  background-position: -256px -264px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-mapnew-32 {
+  background-position: -315px 0px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-monetaryunit-16 {
+  background-position: -435px -368px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-monetaryunit-32 {
+  background-position: -315px -32px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-monetaryunit-small {
+  background-position: -240px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-novisitreason-32 {
+  background-position: -315px -64px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-offers-32 {
+  background-position: -315px -96px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-opentopic-16 {
+  background-position: -435px -384px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-opentopic-32 {
+  background-position: -315px -128px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-opentopic-small {
+  background-position: -264px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-options-small {
+  background-position: -288px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-outputfile-16 {
+  background-position: -435px -400px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-outputfile-32 {
+  background-position: -315px -160px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-paperbook-16 {
+  background-position: -435px -416px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-paperbook-32 {
+  background-position: -315px -192px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-paperbook-small {
+  background-position: -312px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-paycheck-16 {
+  background-position: 0px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-paycheck-32 {
+  background-position: -315px -224px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-paycheck-small {
+  background-position: -336px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-performancereport-16 {
+  background-position: -16px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-performancereport-32 {
+  background-position: -315px -256px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-performancereport-small {
+  background-position: -360px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-person-16 {
+  background-position: -32px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-person-32 {
+  background-position: 0px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-person-small {
+  background-position: -384px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-personnelgroup-16 {
+  background-position: -48px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-personnelgroup-32 {
+  background-position: -32px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-personnelgroup-small {
+  background-position: -411px 0px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-product-16 {
+  background-position: -64px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-product-32 {
+  background-position: -64px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-product-small {
+  background-position: -411px -24px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-producttype-16 {
+  background-position: -80px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-producttype-32 {
+  background-position: -96px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-producttype-small {
+  background-position: -411px -48px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-program-16 {
+  background-position: -96px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-program-32 {
+  background-position: -128px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-program-small {
+  background-position: -411px -72px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-purchase-16 {
+  background-position: -112px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-purchase-32 {
+  background-position: -160px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-purchase-small {
+  background-position: -411px -96px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-purchaserequest-16 {
+  background-position: -128px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-purchaserequest-32 {
+  background-position: -192px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-purchaserequest-small {
+  background-position: -411px -120px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-refuse-16 {
+  background-position: -144px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-refuse-32 {
+  background-position: -224px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-refuse-small {
+  background-position: -411px -144px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-report-16 {
+  background-position: -160px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-report-32 {
+  background-position: -256px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-report-general-16 {
+  background-position: -176px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-report-general-32 {
+  background-position: -288px -296px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-report-general-small {
+  background-position: -411px -168px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-report-small {
+  background-position: -411px -192px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-reports-16 {
+  background-position: -192px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-reports-32 {
+  background-position: -347px 0px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-reports-small {
+  background-position: -411px -216px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-request-16 {
+  background-position: -208px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-request-32 {
+  background-position: -347px -32px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-request-small {
+  background-position: -411px -240px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-return-16 {
+  background-position: -224px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-return-32 {
+  background-position: -347px -64px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-return-small {
+  background-position: -411px -264px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-role-16 {
+  background-position: -240px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-role-32 {
+  background-position: -347px -96px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-role-small {
+  background-position: -411px -288px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-rootstoredraft-32 {
+  background-position: -347px -128px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-salary-16 {
+  background-position: -256px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-salary-32 {
+  background-position: -347px -160px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-salary-small {
+  background-position: -411px -312px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-servicepricingcitybase-32 {
+  background-position: -347px -192px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-store-16 {
+  background-position: -272px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-store-32 {
+  background-position: -347px -224px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-store-small {
+  background-position: -411px -336px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-storecategory-16 {
+  background-position: -288px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-storecategory-32 {
+  background-position: -347px -256px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-storecategory-small {
+  background-position: -411px -360px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-storedraft-16 {
+  background-position: -304px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-storedraft-32 {
+  background-position: -347px -288px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-storedraft-small {
+  background-position: -411px -384px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-subsystem-16 {
+  background-position: -320px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-subsystem-32 {
+  background-position: 0px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-subsystem-small {
+  background-position: 0px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-supplier-16 {
+  background-position: -336px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-supplier-32 {
+  background-position: -32px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-supplier-small {
+  background-position: -24px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-system-16 {
+  background-position: -352px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-system-32 {
+  background-position: -64px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-system-small {
+  background-position: -48px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-tabletmsg-32 {
+  background-position: -96px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-taxinvoice-16 {
+  background-position: -368px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-taxinvoice-32 {
+  background-position: -128px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-taxinvoice-small {
+  background-position: -72px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-topicgroup-16 {
+  background-position: -384px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-topicgroup-32 {
+  background-position: -160px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-topicgroup-small {
+  background-position: -96px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-topics-16 {
+  background-position: -400px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-topics-32 {
+  background-position: -192px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-topics-small {
+  background-position: -120px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-totalbook-16 {
+  background-position: -416px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-totalbook-32 {
+  background-position: -224px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-totalbook-small {
+  background-position: -144px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-transfer-16 {
+  background-position: -432px -432px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-transfer-32 {
+  background-position: -256px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-transfer-small {
+  background-position: -168px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-units-16 {
+  background-position: -451px 0px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-units-32 {
+  background-position: -288px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-units-small {
+  background-position: -192px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-user-small {
+  background-position: -216px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-users-16 {
+  background-position: -451px -16px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-users-32 {
+  background-position: -320px -328px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-users-small {
+  background-position: -240px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-visitor-16 {
+  background-position: -451px -32px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-visitor-32 {
+  background-position: -379px 0px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-visitor-small {
+  background-position: -264px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-visitorfixedroutes-32 {
+  background-position: -379px -32px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-visitorplan-32 {
+  background-position: -379px -64px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-visitorsperformancereport-32 {
+  background-position: -379px -96px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-vmap-32 {
+  background-position: -379px -128px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-voucher-16 {
+  background-position: -451px -48px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-voucher-32 {
+  background-position: -379px -160px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-voucher-small {
+  background-position: -288px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-ward-16 {
+  background-position: -451px -64px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-ward-32 {
+  background-position: -379px -192px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-ward-small {
+  background-position: -312px -408px;
+  width: 24px;
+  height: 24px;
+}
+.sprites-workflow-16 {
+  background-position: -451px -80px;
+  width: 16px;
+  height: 16px;
+}
+.sprites-workflow-32 {
+  background-position: -379px -224px;
+  width: 32px;
+  height: 32px;
+}
+.sprites-workflow-small {
+  background-position: -336px -408px;
+  width: 24px;
+  height: 24px;
+}

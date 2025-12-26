@@ -1,0 +1,74 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.DateExchange</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="GregorianDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.GregorianDate</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="GregorianDate" name="GregorianDate" value="" class="dateSelectExchange form-control input-sm" placeholder="لطفا دو کلیک کنید" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container hidden">
+                    <div class="form-group">
+                        <div class="col-xs-12 col-sm-4"> </div>
+                            <div class="col-xs-12 col-sm-8">
+                                <input  type="button" class="btn-default btn-block" id="DateExchange" value="Lang.DateExchange"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="HelicalDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.HelicalDate</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="HelicalDate" name="HelicalDate" value="" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <script language="javascript">
+                $(function () {
+                    var selector = $('.dateSelectExchange');
+                    $(selector).unbind('keydown');
+                    $(selector).unbind('dblclick');
+                    $(selector).attr("autocomplete", "off");
+                    $.datepicker.setDefaults($.datepicker.regional['']);
+                    $(selector).datepicker({
+                        changeMonth: true,
+                        changeYear: true,
+                        dateFormat: "yy/mm/dd",
+                        showButtonPanel: true,
+                        //buttonImage: buttonCalendar,
+                        buttonImageOnly: true,
+                        showOn: "button"
+                    });
+                    $(selector).dblclick(function (e) {
+                        //$(this).next().click();
+                        $(this).datepicker('show');
+                    });
+
+                    $('#GregorianDate').change(function () {
+                        var val = getServerValue('getshamsidate',
+                            'Purchase',
+                            '&GregorianDate=' + $('#GregorianDate').val());
+                        $('#HelicalDate').val(val);
+                    });
+
+                    insertValidation();
+                });
+            </script>
+        </form>
+    </div>
+</body>
+</html>

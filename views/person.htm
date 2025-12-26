@@ -1,0 +1,371 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class='popupTitle'></div>
+    <div class="container">
+        <form id="subDetailForm" class='label1 input3 compact-form1 regular-form modern-form'>
+            <input type="hidden" id="MasterID" name="MasterID" value="@ID" />
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nocustoms">
+                    <div class="form-group">
+                        <label for='PersonType' class="left-aligned-label control-label">Lang.PersonType</label>
+                        <div class="form-col-without-padding">
+                            <input type="hidden" id="FromPreviousYear" name="FromPreviousYear" value="@FromPreviousYear" />
+                            <!--<input type="radio" id="IsHuman" name="Human" class='' checked="checked"/>
+                            <label for='IsHuman' style="min-width: 20px">Lang.NaturalPerson</label>
+                            <input type="radio" id="IsCompany" name="Human"/>
+                            <label for='IsCompany' style="min-width: 20px">Lang.LegalPerson</label>-->
+                            <select id="PersonType" name="PersonType" v="@PersonType" class="chosen-select chosen-rtl">
+                                <option value="1">Lang.NaturalPerson</option>
+                                <option value="2">Lang.LegalPerson</option>
+                                <option value="3">Lang.ClivilPartnership</option>
+                                <option value="4">Lang.atabaekharejiInsurance</option>
+                                <option value="5">Lang.FinalConsumer</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for='Name' class="left-aligned-label control-label namelbl">Lang.Name</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="Name" name="Name" value="@Name" class='validate[required] form-control input-sm personName' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container surname">
+                    <div class="form-group">
+                        <label for='Surname' class="left-aligned-label control-label surnamelbl">Lang.Surname</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="Surname" name="Surname" value="@Surname" class='validate[required] form-control input-sm' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for='Code' class="left-aligned-label control-label">Lang.Code</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="Code" name="Code" value="@Code" class='form-control input-sm validate[number]' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nocustoms">
+                    <div class="form-group">
+                        <label for='EconomicCode' class="left-aligned-label control-label">Lang.EconomicCode</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="EconomicCode" name="EconomicCode" value="@EconomicCode" class='form-control input-sm validate[number]' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container registrationnumber nocustoms">
+                    <div class="form-group">
+                        <label for='RegistrationNumber' class="left-aligned-label control-label">Lang.RegistrationNo</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="RegistrationNumber" name="RegistrationNumber" value="@RegistrationNumber" class='form-control input-sm validate[number]' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nocustoms">
+                    <div class="form-group">
+                        <label for='NatinoalCode' class="left-aligned-label control-label">Lang.NationalCode</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="NatinoalCode" name="NatinoalCode" value="@NatinoalCode" class='form-control input-sm' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nocustoms">
+                    <div class="form-group">
+                        <label for='PostCode' class="left-aligned-label control-label">Lang.ZipCode</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="PostCode" name="PostCode" value="@PostCode" class='form-control input-sm' maxlength="10" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                    <div class="form-group">
+                        <label for='PersonnelGroupName' class="left-aligned-label control-label">Lang.PersonnelGroup</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="PersonnelGroupName" name="PersonnelGroupName" value="@PersonnelGroupName" class='form-control input-sm' />
+                            <input type="hidden" id="PersonnelGroupID" name="PersonnelGroupID" value="@PersonnelGroupID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nocustoms not_taxpayer">
+                    <div class="form-group">
+                        <label for='CooperationTypeName' class="left-aligned-label control-label">Lang.CooperationType</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="CooperationTypeName" name="CooperationTypeName" value="@CooperationTypeName" class='form-control input-sm' />
+                            <input type="hidden" id="CooperationTypeID" name="CooperationTypeID" value="@CooperationTypeID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nocustoms not_taxpayer">
+                    <div class="form-group">
+                        <label for='Nature' class="left-aligned-label control-label">Lang.Nature</label>
+                        <div class="form-col-without-padding">
+                            <select id="Nature" name="Nature" v="@Nature" class="form-control input-sm">
+                                <option value="0">Lang.Owe</option>
+                                <option value="1">Lang.Due</option>
+                                <option value="2">Lang.Both</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nocustoms not_taxpayer">
+                    <div class="form-group">
+                        <label for='MaxCredit' class="left-aligned-label control-label">Lang.MaxCredit</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="MaxCredit" name="MaxCredit" value="@MaxCredit" class='monetary validate[custom[integer]] form-control input-sm' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nocustoms not_taxpayer">
+                    <div class="form-group">
+                        <label for='CheckCredit' class="left-aligned-label control-label">Lang.CheckCredit</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="CheckCredit" name="CheckCredit" value="@CheckCredit" class='form-control input-sm monetary validate[custom[integer]]' />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container nocustoms not_taxpayer">
+                    <div class="form-group">
+                        <label for='DiscountPercent' class="left-aligned-label control-label">Lang.DiscountPercent</label>
+                        <div class="form-col-without-padding">
+                            <input type="text" id="DiscountPercent" name="DiscountPercent" value="@DiscountPercent" class='form-control input-sm validate[custom[number]]' />
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+        <div class="form-group">
+            <label for='TaxMemoryID' class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TaxMemoryID</label>
+            <div class="form-col-without-padding">
+                <input type="text" id="TaxMemoryID" name="TaxMemoryID" value="@TaxMemoryID" class='form-control input-sm validate[maxSize[6]]' />
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+        <div class="form-group">
+            <label for='TaxUsername' class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TaxUsername</label>
+            <div class="form-col-without-padding">
+                <input type="text" id="TaxUsername" name="TaxUsername" value="@TaxUsername" class='form-control input-sm' />
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+        <div class="form-group">
+            <label for='TaxPassword' class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TaxPassword</label>
+            <div class="form-col-without-padding">
+                <input type="text" id="TaxPassword" name="TaxPassword" value="@TaxPassword" class='form-control input-sm' />
+            </div>
+        </div>
+    </div>-->
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <div>&nbsp;</div>
+                        <div class="form-col-without-padding">
+                            <label class="pull-left-sm pull-left-md pull-left-lg">
+                                <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.Enabled</span>
+                                <input type="checkbox" id="Enabled" name="Enabled" v="@Enabled" class="ios-switch" />
+                                <div class="switch"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for='Comments' class="left-aligned-label control-label col-one">Lang.Comments</label>
+                        <div class="col-eleven form-col-without-padding">
+                            <textarea id="Comments" name="Comments" class="form-control" rows="1">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                    <fieldset class="additional-information nocustoms">
+                        <legend>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                                    <div class="form-group">
+                                        <div class="form-col-without-padding">
+                                            <label>
+                                                <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.AdditionalInformation</span>
+                                                <input type="checkbox" id="AdditionalInformation" name="AdditionalInformation" v="@AdditionalInformation" class="ios-switch has" />
+                                                <div class="switch"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </legend>
+                        <div id="AI">
+                            <div class="col-xs-12">
+                                <ul class="tabs not_taxpayer">
+                                    <li><a href="#tabAI" id="tAI">Lang.AdditionalInformation</a></li>
+                                    <li><a href="#tabAssessment" id="tAssessment">Lang.Assessment</a></li>
+                                </ul>
+                                <br/>
+                                <div id='tabAI' class='tab_content'>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container col-without-padding">
+                                            <div class="form-group">
+                                                <label for='HomeTelNum' class="left-aligned-label control-label">Lang.TelephoneNumber</label>
+                                                <div class="form-col-without-padding">
+                                                    <input type="text" id="HomeTelNum" name="HomeTelNum" value="@HomeTelNum" class='form-control input-sm' />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container col-without-padding">
+                                            <div class="form-group">
+                                                <label for='CellNumber1' class="left-aligned-label control-label">Lang.CellNumber</label>
+                                                <div class="form-col-without-padding">
+                                                    <input type="text" id="CellNumber1" name="CellNumber1" value="@CellNumber1" class='form-control input-sm' />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container col-without-padding">
+                                            <div class="form-group">
+                                                <label for='Email' class="left-aligned-label control-label">Lang.Email</label>
+                                                <div class="form-col-without-padding">
+                                                    <input type="text" id="Email" name="Email" value="@Email" class='form-control input-sm' />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container not_taxpayer">
+                                            <div class="form-group">
+                                                <label for='MonthlyFee' class="left-aligned-label control-label">Lang.MonthlyPay</label>
+                                                <div class="form-col-without-padding">
+                                                    <input type="text" id="MonthlyFee" name="MonthlyFee" value="@MonthlyFee" class='monetary validate[custom[integer]] form-control input-sm' />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 form-group-container">
+                                            <div class="form-group">
+                                                <label for="HomeAddress" class="left-aligned-label control-label col-one">Lang.Address</label>
+                                                <div class="col-eleven form-col-without-padding">
+                                                    <textarea id="HomeAddress" name="HomeAddress" class="form-control" rows="1">@HomeAddress</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 form-group-container not_taxpayer">
+                                            <div class="form-group">
+                                                <label for='ProvinceName' class="left-aligned-label control-label">Lang.Province</label>
+                                                <div class="form-col-without-padding">
+                                                    <input type="text" id="ProvinceName" name="ProvinceName" value="@ProvinceName" class='form-control input-sm' />
+                                                    <input type="hidden" id="ProvinceID" name="ProvinceID" value="@ProvinceID" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 form-group-container not_taxpayer">
+                                            <div class="form-group">
+                                                <label for='CityName' class="left-aligned-label control-label">Lang.City</label>
+                                                <div class="form-col-without-padding">
+                                                    <input type="text" id="CityName" name="CityName" value="@CityName" class='form-control input-sm' />
+                                                    <input type="hidden" id="CityID" name="CityID" value="@CityID" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--<div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+        <div class="form-group">
+            <label for='StateCode' class="left-aligned-label control-label col-xs-12 col-sm-3">Lang.StateCode</label>
+            <div class="col-xs-12 col-sm-9 form-col-without-padding">
+                <input type="text" id="StateCode" name="StateCode" value="@StateCode" class='validate[custom[integer]] form-control input-sm' placeholder="Lang.StateCodeHint" />
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-6 col-md-4 form-group-container">
+        <div class="form-group">
+            <label for='CityCode' class="left-aligned-label control-label col-xs-12 col-sm-2">Lang.CityCode</label>
+            <div class="col-xs-12 col-sm-9 form-col-without-padding">
+                <input type="text" id="CityCode" name="CityCode" value="@CityCode" title="@CityName" class='validate[custom[integer]] form-control input-sm' placeholder="Lang.CityCodeHint" />
+            </div>
+        </div>
+    </div>-->
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container col-without-padding not_taxpayer">
+                                            <div class="form-group">
+                                                <label for='WorkPlace' class="left-aligned-label control-label">Lang.WorkPlacePerson</label>
+                                                <div class="form-col-without-padding">
+                                                    <input type="text" id="WorkPlace" name="WorkPlace" value="@WorkPlace" class='form-control input-sm'/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container col-without-padding not_taxpayer">
+                                            <div class="form-group">
+                                                <label for='Latittude' class="left-aligned-label control-label">Lang.Latittude</label>
+                                                <div class="form-col-without-padding">
+                                                    <input type="text" id="Latittude" name="Latittude" value="@Latittude" class='form-control input-sm'/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container col-without-padding not_taxpayer">
+                                            <div class="form-group">
+                                                <label for='Longitude' class="left-aligned-label control-label">Lang.Longitude</label>
+                                                <div class="form-col-without-padding">
+                                                    <input type="text" id="Longitude" name="Longitude" value="@Longitude" class='form-control input-sm'/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-2 form-group-container col-without-padding not_taxpayer">
+                                            <a href="http://maps.google.com/?q=@Latittude,@Longitude" target="_blank">Lang.ShowMap</a> |
+                                            <a href="vmap.aspx?id=@ID" target="_blank">Lang.ShowPath</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="row not_taxpayer">
+                                        <div class="col-xs-12 padding-0-left">
+                                            <div id='tabGroup'>
+                                                <div class="scrolling padding-0-left compact" style="max-height: 262px;">
+                                                    <table id='tableGroup' class="full-width table-with-border">
+                                                        <tr class='th'>
+                                                            <td class="width-40 align-center">Lang.Row</td>
+                                                            <td>Lang.Groups</td>
+                                                            <td class="width-20 align-center">
+                                                                <img src="img/add.gif" class="addGroup"/>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id='tabAssessment' class='tab_content not_taxpayer'>
+                                    <div class="yscroll compact" style="max-height: 230px;">
+                                        <table id='tableAssessment' class="table-with-border awesome-table zebra">
+                                            <tr class='th'>
+                                                <td class="row-cell">Lang.Row</td>
+                                                <td class="width-100 align-center">Lang.Name</td>
+                                                <td class="width-100 align-center">Lang.WeightedValue</td>
+                                                <td class="width-120 align-center">Lang.Value</td>
+                                                <!--<td class="center width-40 align-center"><img src="img/add.gif" class="addAssessment" /></td>-->
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="col-xs-12 visible-xs-block visible-sm-block margin-10-top">
+                                        <a class="btn btn-primary btn-xs btn-block addAssessment">
+                                            <span>Lang.AddNewRow</span>
+                                            <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

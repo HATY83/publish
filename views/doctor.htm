@@ -1,0 +1,58 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.Doctor</div>
+    <div class="container">
+        <form id="subDetailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="Name" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.NameAndLastName</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Name" name="Name" value="@Name" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="DoctorNo" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DoctorNo</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DoctorNo" name="DoctorNo" value="@DoctorNo" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="SpecialityType" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Specialty</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="SpecialityType" name="SpecialityType" v="@SpecialityType" class="chosen-select chosen-rtl">
+                                <option value="1">Lang.Specialist</option>
+                                <option value="5">Lang.SuperSpecialist</option>
+                                <option value="2">Lang.Dentist</option>
+                                <option value="3">Lang.Midwife</option>
+                                <option value="4">Lang.Public</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="SpecialtyName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name Lang.Specialty</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="SpecialtyName" name="SpecialtyName" value="@SpecialtyName" class="form-control input-sm" />
+                            <input type="hidden" id="SpecialtyID" name="SpecialtyID" value="@SpecialtyID" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

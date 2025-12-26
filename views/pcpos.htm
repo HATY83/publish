@@ -1,0 +1,91 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.POS</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Title</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Name" name="Name" value="@Name" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="PosType" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PosType</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="PosType" name="PosType" v="@PosType" class="chosen-select chosen-rtl">
+                                <option value="1">Lang.TopPos</option>
+                                <option value="2">Lang.SamanPos</option>
+                                <option value="3">Lang.BehPardakhtPos</option>
+                                <option value="4">Lang.IrankishPos</option>
+                                <option value="5">Lang.Pasargad</option>
+                                <option value="6">Lang.Sadad</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="Num" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.SerialNo</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="SerialNumber" name="SerialNumber" value="@SerialNumber" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="TerminalId" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TerminalId</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="TerminalId" name="TerminalId" value="@TerminalId" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="AcceptorId" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.AcceptorId</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="AcceptorId" name="AcceptorId" value="@AcceptorId" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="PosIP" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PosIP</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="PosIP" name="PosIP" value="@PosIP" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="PosPort" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PosPort</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="PosPort" name="PosPort" value="@PosPort" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="TreePathName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TopicName</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="TreePathName" name="TreePathName" value="@TreePathName" class="form-control input-sm" />
+                            <input type="hidden" id="TreePath" name="TreePath" value="@TreePath" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

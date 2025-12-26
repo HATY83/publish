@@ -1,0 +1,470 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="5">
+      <EconomicNo Ref="2" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>EconomicNo</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>Display,System.String</value>
+          <value>Type,System.Int32</value>
+          <value>Value,System.String</value>
+          <value>Hidden,System.Boolean</value>
+          <value>Section,System.Int32</value>
+          <value>DisplayValue,System.String</value>
+          <value>ProgramID,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>68ec0d1cfb094c1fa4c7beafeb524366</Guid>
+        <Name>EconomicNo</Name>
+      </EconomicNo>
+      <TaxNo Ref="3" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>TaxNo</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>Display,System.String</value>
+          <value>Type,System.Int32</value>
+          <value>Value,System.String</value>
+          <value>Hidden,System.Boolean</value>
+          <value>Section,System.Int32</value>
+          <value>DisplayValue,System.String</value>
+          <value>ProgramID,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>8481a36895b5403f923891cacdce4527</Guid>
+        <Name>TaxNo</Name>
+      </TaxNo>
+      <PostCode Ref="4" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>PostCode</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>Display,System.String</value>
+          <value>Type,System.Int32</value>
+          <value>Value,System.String</value>
+          <value>Hidden,System.Boolean</value>
+          <value>Section,System.Int32</value>
+          <value>DisplayValue,System.String</value>
+          <value>ProgramID,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>d6ed25abff5c406cb88fb3bf11f65cf0</Guid>
+        <Name>PostCode</Name>
+      </PostCode>
+      <Signature1 Ref="5" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>Signature1</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>Display,System.String</value>
+          <value>Type,System.Int32</value>
+          <value>Value,System.String</value>
+          <value>Hidden,System.Boolean</value>
+          <value>Section,System.Int32</value>
+          <value>DisplayValue,System.String</value>
+          <value>ProgramID,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>9a6dad4faa324063911dc74530aed5db</Guid>
+        <Name>Signature1</Name>
+      </Signature1>
+      <CompanyName Ref="6" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>CompanyName</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>Display,System.String</value>
+          <value>Type,System.Int32</value>
+          <value>Value,System.String</value>
+          <value>Hidden,System.Boolean</value>
+          <value>Section,System.Int32</value>
+          <value>DisplayValue,System.String</value>
+          <value>ProgramID,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>25e0f5ba968c4c038191b2f153e6dde2</Guid>
+        <Name>CompanyName</Name>
+      </CompanyName>
+    </BusinessObjects>
+    <Databases isList="true" count="0" />
+    <DataSources isList="true" count="0" />
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Variables isList="true" count="3">
+      <value>,Year,Year,System.Int32,_x0031_393,False,False</value>
+      <value>,Month,Month,System.String,اسفند,False,False</value>
+      <value>,Date,Date,System.String,_x0031_394_x002F_1_x002F_10,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="1">
+    <Page1 Ref="7" type="Page" isKey="true">
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="17">
+        <Text1 Ref="8" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.2,0.9,0.7,0.2</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12</Font>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text1</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>{Date}</Text>
+          <TextBrush>Black</TextBrush>
+        </Text1>
+        <Text2 Ref="9" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.9,0.9,0.5,0.3</ClientRectangle>
+          <ComponentStyle>Mitra bold</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12,Bold</Font>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text2</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>:تاریخ</Text>
+          <TextBrush>Black</TextBrush>
+        </Text2>
+        <Text3 Ref="10" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.9,1.2,0.6,0.3</ClientRectangle>
+          <ComponentStyle>Mitra bold</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12,Bold</Font>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text3</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>:شماره</Text>
+          <TextBrush>Black</TextBrush>
+        </Text3>
+        <Text4 Ref="11" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>1.6,1.1,2.7,0.4</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12</Font>
+          <HorAlignment>Center</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text4</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>اداره کل امور مالیاتی استان کردستان - حوزه حقوق</Text>
+          <TextBrush>Black</TextBrush>
+        </Text4>
+        <Text5 Ref="12" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.1,1.9,4.7,1.6</ClientRectangle>
+          <ComponentStyle>Mitra bold</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12,Bold</Font>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text5</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>با سلام
+
+    احتراما بدین وسیله تعداد 1 نسخه لیست و سی دی حقوق و مزایای پرسنل مربوط به {Month} {Year} جهت هر گونه اقدام و بررسی لازم به پیوست حضورتان ارسال می گردد</Text>
+          <TextBrush>Black</TextBrush>
+        </Text5>
+        <Text9 Ref="13" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>3,3.7,1.8,0.4</ClientRectangle>
+          <ComponentStyle>Mitra bold</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12,Bold</Font>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text9</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>:{EconomicNo.Display}</Text>
+          <TextBrush>Black</TextBrush>
+        </Text9>
+        <Text10 Ref="14" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>1.7,3.7,1.2,0.4</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12</Font>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text10</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>{EconomicNo.Value}</Text>
+          <TextBrush>Black</TextBrush>
+        </Text10>
+        <Text11 Ref="15" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>3,4.1,1.7,0.4</ClientRectangle>
+          <ComponentStyle>Mitra bold</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12,Bold</Font>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text11</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>:{TaxNo.Display}</Text>
+          <TextBrush>Black</TextBrush>
+        </Text11>
+        <Text12 Ref="16" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>1.7,4.1,1.2,0.4</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12</Font>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text12</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>{TaxNo.Value}</Text>
+          <TextBrush>Black</TextBrush>
+        </Text12>
+        <Text13 Ref="17" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>3,4.5,1.8,0.4</ClientRectangle>
+          <ComponentStyle>Mitra bold</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12,Bold</Font>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text13</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>:{PostCode.Display}</Text>
+          <TextBrush>Black</TextBrush>
+        </Text13>
+        <Text14 Ref="18" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>1.5,4.5,1.4,0.4</ClientRectangle>
+          <ComponentStyle>Mitra</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12</Font>
+          <HorAlignment>Right</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text14</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>{PostCode.Value}</Text>
+          <TextBrush>Black</TextBrush>
+        </Text14>
+        <Text15 Ref="19" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.9,5.5,0.6,0.3</ClientRectangle>
+          <ComponentStyle>Mitra bold</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12,Bold</Font>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text15</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>با تشکر</Text>
+          <TextBrush>Black</TextBrush>
+        </Text15>
+        <Text16 Ref="20" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.1,5.8,2.3,0.3</ClientRectangle>
+          <ComponentStyle>Mitra bold</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12,Bold</Font>
+          <HorAlignment>Center</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text16</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>{CompanyName.Value}</Text>
+          <TextBrush>Black</TextBrush>
+        </Text16>
+        <Text17 Ref="21" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.6,6.1,1.2,0.3</ClientRectangle>
+          <ComponentStyle>Mitra bold</ComponentStyle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,12,Bold</Font>
+          <HorAlignment>Center</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text17</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Text>{Signature1.DisplayValue}</Text>
+          <TextBrush>Black</TextBrush>
+        </Text17>
+        <RectanglePrimitive1 Ref="22" type="RectanglePrimitive" isKey="true">
+          <ClientRectangle>0.1,0.1,4.8,6.9</ClientRectangle>
+          <Color>Black</Color>
+          <Guid>ee8578553c47a391f2e369b6c0fea5c9</Guid>
+          <Name>RectanglePrimitive1</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <Size>2</Size>
+        </RectanglePrimitive1>
+        <StartPointPrimitive1 Ref="23" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
+          <ClientRectangle>0.1,0.1,0,0</ClientRectangle>
+          <Name>StartPointPrimitive1</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <ReferenceToGuid>ee8578553c47a391f2e369b6c0fea5c9</ReferenceToGuid>
+        </StartPointPrimitive1>
+        <EndPointPrimitive1 Ref="24" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
+          <ClientRectangle>4.9,7,0,0</ClientRectangle>
+          <Name>EndPointPrimitive1</Name>
+          <Page isRef="7" />
+          <Parent isRef="7" />
+          <ReferenceToGuid>ee8578553c47a391f2e369b6c0fea5c9</ReferenceToGuid>
+        </EndPointPrimitive1>
+      </Components>
+      <ComponentStyle>Mitra</ComponentStyle>
+      <Conditions isList="true" count="0" />
+      <Guid>9ba2de40c5bc4d3782b6f0690c669420</Guid>
+      <Margins>0.4,0.4,0.4,0.4</Margins>
+      <Name>Page1</Name>
+      <PageHeight>8.27</PageHeight>
+      <PageWidth>5.83</PageWidth>
+      <PaperSize>A5</PaperSize>
+      <Report isRef="0" />
+      <RightToLeft>True</RightToLeft>
+      <Watermark Ref="25" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+  </Pages>
+  <PrinterSettings Ref="26" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>3/30/2015 12:42:46 PM</ReportChanged>
+  <ReportCreated>12/20/2014 12:47:41 PM</ReportCreated>
+  <ReportFile />
+  <ReportGuid>b042b580ba04f8e624f269bd779e9fb1</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Inches</ReportUnit>
+  <ReportVersion>2012.2.1304</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="7">
+    <Mitra Ref="27" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12</Font>
+      <Name>Mitra</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra>
+    <Mitra_x0020_bold Ref="28" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12,Bold</Font>
+      <Name>Mitra bold</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra_x0020_bold>
+    <CellHeader Ref="29" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellHeader</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellHeader>
+    <First_x0020_cell_x0020_Header Ref="30" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>First cell Header</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </First_x0020_cell_x0020_Header>
+    <CellData Ref="31" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellData>
+    <FirstCellData Ref="32" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Right</HorAlignment>
+      <Name>FirstCellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </FirstCellData>
+    <Sum Ref="33" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Left, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,14,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>Sum</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Sum>
+  </Styles>
+</StiSerializer>

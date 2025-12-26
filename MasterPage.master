@@ -1,0 +1,22 @@
+﻿<%@ master language="C#" masterpagefile="~/Master.master" autoeventwireup="true" inherits="reports_accounting_MasterPage, accounting" %>
+
+    <%@ Register Src="controls/MessageBox.ascx" TagName="MessageBox" TagPrefix="uc2" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="cnt" runat="Server">
+    <asp:ScriptManager ID="ScriptManager1" runat="server">
+    </asp:ScriptManager>
+    <asp:ContentPlaceHolder ID="cnt" runat="server">
+    </asp:ContentPlaceHolder>
+    <uc2:messagebox id="mMessageBox" runat="server"></uc2:messagebox>
+    <input type='hidden' class='path' value='<%= ResolveClientUrl("~/") %>' />
+    <script>
+        $(function () {
+            //alert($(':disabled').length);
+            $(':disabled').addClass('disabled');
+        });
+    </script>
+</asp:Content>

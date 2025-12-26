@@ -1,0 +1,217 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class='popupTitle'>Lang.DoctorTurns</div>
+    <form id="subDetailForm">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label col-xs-12 col-sm-4">Lang.Code</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="hidden" id="ID" name="ID" value="@ID" />
+                            <input type="text" id="Code" name="Code" value="@Code" class="form-control input-sm" readonly="readonly" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StoreUserWorkScheduleDayName" class="left-aligned-label col-xs-12 col-sm-4">Lang.TurnDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="StoreUserWorkScheduleDayName" name="StoreUserWorkScheduleDayName" value="@StoreUserWorkScheduleDayName" class="validate[required] form-control input-sm"/>
+                            <input type="hidden" id="StoreUserWorkScheduleDayID" name="StoreUserWorkScheduleDayID" value="@StoreUserWorkScheduleDayID"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StoreUserWorkScheduleDayHourName" class="left-aligned-label col-xs-12 col-sm-4">Lang.Shift</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="StoreUserWorkScheduleDayHourName" name="StoreUserWorkScheduleDayHourName" value="@StoreUserWorkScheduleDayHourName" class="form-control input-sm"/>
+                            <input type="hidden" id="StoreUserWorkScheduleDayHourID" name="StoreUserWorkScheduleDayHourID" value="@StoreUserWorkScheduleDayHourID"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="TurnTime" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TurnTime</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="TurnTime" name="TurnTime" value="@TurnTime" class="validate[required] form-control input-sm" style="width:50% !important;display:inline-block" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Name" class="left-aligned-label col-xs-12 col-sm-4">Lang.PatientName</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Name" name="Name" value="@NameAndLastName" class="validate[required] form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="DiseaseDescription" class="left-aligned-label col-xs-12 col-sm-4">Lang.DiseaseDescription</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="DiseaseDescription" name="DiseaseDescription" value="@DiseaseDescription" class="form-control input-sm"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Tel" class="left-aligned-label col-xs-12 col-sm-4">Lang.Mobile</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Tel" name="Tel" value="@Mobile" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="row smshistorytable hidden" id="app" align="center">
+                <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12"></div>
+                <div class="col-lg-8 col-md-6 col-sm-12 col-xs-12">
+                    <table id="SecondVueTable" class="table table-striped table-bordered dt-responsive" cellspacing="0" width="100%">
+                        <thead>
+                            <tr>
+                                <th class="all">#</th>
+                                <th class="all">Lang.Name</th>
+                                <th class="all">Lang.TurnTime</th>
+                                <th class="desktop">Lang.DiseaseDescription</th>
+                                <th class="desktop">Lang.Mobile</th>
+                                <th class="desktop">Lang.TurnType</th>
+                                <th class="all">Lang.Referral</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item, index) in dataArry">
+                                <td>{{index + 1}}</td>
+                                <td>{{item.NameAndLastName}}</td>
+                                <td>{{item.TurnTime}}</td>
+                                <td>{{item.DiseaseDescription}}</td>
+                                <td>{{item.Mobile}}</td>
+                                <td>{{getTurnType(item.TurnType)}}</td>
+                                <td>
+                                    <span v-if="item.Referral" class="hidden">Lang.Yes</span><span  v-if="!item.Referral" class="hidden">Lang.NO</span><input type="checkbox" class="referral" :checked="item.Referral? 'checked' : ''" v-on:click="checkBoxClick($event, item.ID)"/>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <a v-if="item.TurnType == 2" v-on:click="deleteTurn($event, item.ID)" href="#" class="btn btn-danger btn-xs"><span class="glyphicon glyphicon-remove"></span></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12"></div>
+            </div>
+        </div>
+    </form>
+    <script type="text/javascript">
+        $(document)
+            .ready(function () {
+                var storeUserWorkScheduleDayId = toInt($('#StoreUserWorkScheduleDayID').val(), -1);
+                var storeUserWorkScheduleDayHourId = toInt($('#StoreUserWorkScheduleDayHourID').val(), -1);
+                var table = null;
+                var wm = new Vue({
+                    el: '#app',
+                    data: {
+                        dataArry: []
+                    },
+                    created: function() {
+                        this.getData(storeUserWorkScheduleDayId, storeUserWorkScheduleDayHourId);
+                    },
+                    watch: {
+                        dataArry: function(newData) {
+                            this.$nextTick(function() {
+                                // DOM is now updated
+                                // `this` is bound to the current instance
+                              table =  $('#SecondVueTable')
+                                    .DataTable({
+                                        retrieve: true,
+                                        responsive: true,
+                                        dom: 'Bfltipr',
+                                        buttons: [
+                                            {
+                                                extend: 'excel',
+                                                exportOptions: {
+                                                    columns: [0, 1, 2, 3, 4, 5, 6]
+                                                }
+                                            },
+                                            {
+                                                extend: 'print',
+                                                exportOptions: {
+                                                    columns: [0, 1, 2, 3, 4, 5, 6]
+                                                }
+                                            }
+                                        ]
+                                        // dom: 'Bfltpr'
+                                    });
+                            });
+                        }
+                    },
+                    methods: {
+                        getData: function (dayId, hourId) {
+                            var autourl =
+                                'get.aspx?op=json&table=DoctorTurn&qd=getdoctorturnbystoreuserworkscheduledayhour&StoreUserWorkScheduleDayID=' + dayId
+                                + '&StoreUserWorkScheduleDayHourID=' + hourId;
+                            this.$http.get(autourl)
+                                .then(function (response) {
+                                    this.dataArry = response.data;
+                                });
+                        },
+                        getTurnType: function (turnType) {
+                            return displayDoctorTurnTurnType(null, turnType);
+                        },
+                        checkBoxClick(event, id) {
+                            if (toInt(id, -1) > 0) {
+                                var elm = $(event.target);
+                                if (elm.is(":checked")) {
+                                    runQuery('updatedoctorturnreferral', 'DoctorTurn', '&Referral=1&ID=' + id);
+                                } else {
+                                    runQuery('updatedoctorturnreferral', 'DoctorTurn', '&Referral=0&ID=' + id);
+                                }
+                            }
+                        },
+                        deleteTurn(event, id) {
+                            // delete the hour
+                            var ok = getServerValue('doctorturndelete',
+                                'DoctorTurn',
+                                '&ID=' + id);
+                            if (toInt(ok, -1) === -1) {
+                                Growl.Error(Lang.Error, 4000);
+                            } else {
+                                table.destroy();
+                                Growl.Notice(Lang.Success, 4000);
+                                storeUserWorkScheduleDayId = toInt($('#StoreUserWorkScheduleDayID').val(), -1);
+                                storeUserWorkScheduleDayHourId = toInt($('#StoreUserWorkScheduleDayHourID').val(), -1);
+                                this.getData(storeUserWorkScheduleDayId, storeUserWorkScheduleDayHourId);
+                            }
+                        }
+                    }
+                });
+                // show data table after data was bounded
+                $('#app').removeClass('hidden');
+
+                $('#StoreUserWorkScheduleDayName').blur(function() {
+                    storeUserWorkScheduleDayId = toInt($('#StoreUserWorkScheduleDayID').val(), -1);
+                    if (storeUserWorkScheduleDayId > 0) {
+                        table.destroy();
+                        wm.getData(storeUserWorkScheduleDayId, -1);
+                    }
+                });
+
+                $('#StoreUserWorkScheduleDayHourName').blur(function () {
+                    storeUserWorkScheduleDayHourId = toInt($('#StoreUserWorkScheduleDayHourID').val(), -1);
+                    if (storeUserWorkScheduleDayHourId > 0) {
+                        table.destroy();
+                        wm.getData(-1, storeUserWorkScheduleDayHourId);
+                    }
+                });
+            });
+    </script>
+</body>
+</html>

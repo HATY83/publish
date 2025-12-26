@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.ServiceCommissionTargeting</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="ServiceName" name="ServiceName" value="@ServiceName" class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="ServicePriceID" name="ServicePriceID" value="@ServicePriceID" />
+                            <input type="hidden" id="TargetingID" name="TargetingID" value="@TargetingID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.CurrencyTargetAmount</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="TargetAmount" name="TargetAmount" value="@TargetAmount" class="validate[custom[integer]] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-8 col-md-offset-1 form-group-container">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.VolumetricTargetAmount</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="VolumetricTargetAmount" name="VolumetricTargetAmount" value="@VolumetricTargetAmount" class="validate[custom[number]] form-control input-sm comma" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

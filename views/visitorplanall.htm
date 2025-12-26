@@ -1,0 +1,233 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+
+   
+</head>
+<body>
+    <script src="js/jalali-moment.browser.js" language="javascript" type="text/javascript"></script>
+    <div class='popupTitle'>Lang.GeneralApplicationVisitorProgram</div>
+    <form id="subDetailForm">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="VisitorName" class="left-aligned-label col-xs-12 col-sm-4">Lang.Visitor</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="hidden" id="ID" name="ID" value="@ID" />
+                            <input type="text" readonly="readonly" id="VisitorName" name="VisitorName" value="@VisitorName" class="validate[required] form-control input-sm" />
+                            <input type="hidden" id="VisitorID" name="VisitorID" value="@VisitorID" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StartDate" class="left-aligned-label col-xs-12 col-sm-4">Lang.StartDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="StartDate" name="StartDate" value="@StartDate" class="validate[required] dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="EndDate" class="left-aligned-label col-xs-12 col-sm-4">Lang.EndDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="EndDate" name="EndDate" value="@EndDate" class="validate[required] dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="RepeatPaternDate" class="left-aligned-label col-xs-12 col-sm-4">Lang.RepeatPaternDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="RepeatPaternDate" name="RepeatPaternDate" value="@RepeatPaternDate" class='form-control input-sm' />
+                            <input type="hidden" id="RepeatPaternDateID" name="RepeatPaternDateID" value="@RepeatPaternDateID" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="form-group">
+                        <label for="Description" class="left-aligned-label col-xs-12 col-one">Lang.Comments</label>
+                        <div class="col-xs-12 col-eleven form-col-without-padding">
+                            <textarea id="Description" readonly="readonly" name="Description" class="form-control" rows="1">@Description</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="tabGroups" class="tab_content" hidden=hidden>
+                <div class="yscroll compact" style="max-height: 165px;">
+                    <table id="tableGroup" class="table-with-border awesome-table zebra headerfixed">
+                        <tr class="th tableFixHead">
+                            <td class="row-cell">
+                                Lang.Row
+                            </td>
+                            <td>
+                                Lang.FirstGroup
+                            </td>
+                            <td>
+                                Lang.SecondGroup
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+            <div class="row">
+                <div id="calendar">
+                    <script type="text/javascript">
+                        $('#EndDate').bind('date:selected', function () {
+                            getCalendar();
+                        });
+                    </script>
+                </div>
+            </div>
+            <div class="date-centered-section">
+                <label for="Saturday" class="Title">&nbsp&nbsp Lang.Saturday  </label>
+                <input type="checkbox" id="Saturday" />
+                <label for="Sunday" class="Title">&nbsp&nbsp Lang.Sunday</label>
+                <input type="checkbox" id="Sunday" />
+                <label for="Monday" class="Title">&nbsp&nbsp Lang.Monday</label>
+                <input type="checkbox" id="Monday" />
+                <label for="Tuesday" class="Title">&nbsp&nbsp Lang.Tuesday</label>
+                <input type="checkbox" id="Tuesday" />
+                <label for="Wednesday" class="Title">&nbsp&nbsp Lang.Wednesday</label>
+                <input type="checkbox" id="Wednesday" />
+                <label for="Thursday" class="Title">&nbsp&nbsp Lang.Thursday</label>
+                <input type="checkbox" id="Thursday" />
+                <label for="Friday" class="Title">&nbsp&nbsp Lang.Friday</label>
+                <input type="checkbox" id="Friday" />
+                <label for="WorkingDays" class="Title">&nbsp&nbsp Lang.BusinessDays</label>
+                <input type="checkbox" id="WorkingDays" />
+            </div>
+            <div id="btns" class="date-centered-section">
+                <button type="button" id="SaveTest" class="btn btn-info btn-xs">
+                    Lang.ApplyDays
+                </button>
+                <button type="button" id="DeleteTest" class="btn btn-info btn-xs">
+                    Lang.DeleteDays
+                </button>
+                <button type="button" id="Close" class="btn btn-info btn-xs">
+                    Lang.FClose
+                </button>
+            </div>
+            <div id="myProgress" hidden=hidden>
+                <div id="myBar">0%</div>
+            </div>
+        </div>
+    </form>
+    <script id="worker1" type="javascript/worker">
+
+        //self.importScripts('../Template/template.js');
+
+            self.onmessage = function(e) {
+                t = e.data;
+                dateList = t.list;
+                ID = t.ID;
+                RPD = t.RPD;
+                url = t.url;
+                del = t.delete;
+                console.log(dateList);
+            for (var i = 0; i < dateList.length; i++) {
+                debugger;
+                console.log(i);
+                runQuery('visitorplandaysdelete1', 'VisitorPlanDays', '&VisitorPlanID=' + ID + '&VisitDate=' + dateList[i]['date'], url);
+                if(!del) {
+                    runQuery('visitorplandaysinsert', 'VisitorPlanDays', '&VisitorPlanID=' + ID + '&Weekdays=' + dateList[i]['weekday'] + '&VisitDate=' + dateList[i]['date']
+                    + '&RepeatPaternDateID=' + RPD, url);
+                }
+                self.postMessage(i);
+            }
+
+            function runQuery(qry, table, more, url) {
+                table = table || _Context.table;
+                if (more && (more.indexOf('&') != 0))
+                    more = '&' + more;
+                var _url = url + "set.aspx?op=RunQuery&qd=" + qry + "&table=" + table + more + appendTime();
+                var postSuccess = false;
+
+                var xhttp = new XMLHttpRequest();
+                xhttp.open("GET", _url, false);
+                xhttp.send();
+                return postSuccess;
+            }
+
+            function appendTime() {
+                return "&time=" + (new Date().valueOf());
+            }
+
+        };
+    </script>
+    <script type="text/javascript">
+
+        var Id = toInt($('#ID').val(), -1);
+        function onClickFunc(el, date, weekday) {
+            //for currect date format in c#
+            if (_options.dateType != "fa") {
+                var dateArr = date.split("/");
+                date = dateArr[2] + "/" + dateArr[1] + "/" + dateArr[0];
+            }
+            if (Id <= 0) {
+                Growl.Error(Lang.PlaseSaveIt, 4000);
+                return;
+            }
+            if (el.className == 'VP-dpTDHover') {
+                runQuery('visitorplandaysinsert', 'VisitorPlanDays', '&VisitorPlanID=' + $('#ID').val() + '&Weekdays=' + weekday + '&VisitDate=' + date
+                    + '&RepeatPaternDateID=' + $('#RepeatPaternDateID').val());
+                el.className = 'VP-dpTDClick';
+            }
+            else if (el.className == 'V-dpTDClick' + ' ' + 'VP-dpTDHover' + ' ' + 'VP-dpTDClick') {
+                runQuery('visitorplandaysinsert', 'VisitorPlanDays', '&VisitorPlanID=' + $('#ID').val() + '&Weekdays=' + weekday + '&VisitDate=' + date
+                    + '&RepeatPaternDateID=' + $('#RepeatPaternDateID').val());
+                el.className = 'V-dpTDClick' + ' ' + 'VP-dpTDClick';
+            }
+            else if (el.className == 'VP-dpTDHover' + ' ' + 'VP-dpTDClick') {
+                runQuery('visitorplandaysdelete1', 'VisitorPlanDays', '&VisitorPlanID=' + $('#ID').val() + '&VisitDate=' + date);
+                el.className = 'dpTD';
+            }
+            else if (el.className == 'V-dpTDClick' + ' ' + 'VP-dpTDClick') {
+                runQuery('visitorplandaysdelete1', 'VisitorPlanDays', '&VisitorPlanID=' + $('#ID').val() + '&VisitDate=' + date);
+                el.className = 'V-dpTDClick';
+            } else {
+                el.className = el.className;
+            }
+        };
+
+        function onMouseOutFunc(el) {
+            if (el.className == 'VP-dpTDHover') {
+                el.className = 'dpTD';
+            }
+            else if (el.className == 'V-dpTDClick' + ' ' + 'VP-dpTDHover' + ' ' + 'VP-dpTDClick') {
+                el.className = 'V-dpTDClick';
+            } else {
+                el.className = el.className;
+            }
+        };
+        function onMouseOverFunc(el) {
+            if (el.className == 'V-dpTDClick') {
+                el.className = 'V-dpTDClick' + ' ' + 'VP-dpTDHover' + ' ' + 'VP-dpTDClick';
+            }
+            else if (el.className == 'dpTD') {
+                el.className = 'VP-dpTDHover';
+            }
+            else if (el.className == 'VP-dpTDClick') {
+                el.className = 'VP-dpTDHover' + ' ' + 'VP-dpTDClick';
+            }
+            else {
+                el.className = el.className;
+            }
+        };
+
+    </script>
+</body>
+</html>

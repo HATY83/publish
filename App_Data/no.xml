@@ -1,0 +1,1351 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<DefaultSetups>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuPurchaseNo](@curNOSerial NVARCHAR(6), @FinanceYearID INT, @ProgramID INT, @DesiredEntryTaskID INT)
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(6), @Max INT, @TaskID INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    SET @DesiredLen = 6
+    
+    
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial) > 1 AND CONVERT(int, @curNOSerial) <> 0  RETURN @curNOSerial
+    
+    IF @DesiredEntryTaskID IS NULL OR @DesiredEntryTaskID <= 0
+	  -- <f n="Type" tp="int" comment="0:Transfer, 1:Request, 2:Purchase, 3:PurchaseRequest, 4:Return, 5:Refuse, 6:StoreDraft"/>
+      SELECT TOP 1 @TaskID = ID FROM Task WHERE WorkflowID IN (SELECT ID FROM Workflow WHERE Type=2 AND Active=1) AND (State=0 OR State=3) ORDER BY ID
+    ELSE
+      SET @TaskID = @DesiredEntryTaskID
+    SET @NoStarting = ''
+    SELECT @NoStarting = ISNULL(NoStarting,'') FROM Task WHERE ID = @TaskID
+    SET @Len = LEN(ISNULL(@NoStarting,''))
+    
+    IF @FinanceYearID IS NULL
+      SELECT @FinanceYearID = ID FROM FinanceYear WHERE Status=2
+      
+    SET @res = NULL
+    IF @ProgramID IS NULL
+      SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM Purchase WHERE FinanceYearID=@FinanceYearID AND ProgramID IS NULL AND LEFT(NOSerial, @Len)=@NoStarting
+    ELSE
+      SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM Purchase WHERE FinanceYearID=@FinanceYearID AND ProgramID = @ProgramID AND LEFT(NOSerial, @Len)=@NoStarting
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(10), @Max)
+    WHILE LEN(@res) < (@DesiredLen - @Len)
+        SET @res = '0' + @res
+        
+    SET @res = ISNULL(@NoStarting,'') + @res
+    RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuVoucherNo](@curNo NVARCHAR(6), @FinanceYearID INT, @ProgramID INT, @DesiredEntryTaskID INT)
+	RETURNS NVARCHAR(200)
+AS     
+BEGIN
+    DECLARE @res NVARCHAR(200), @Max INT, @TaskID INT, @NoStarting nvarchar(2), @Len INT, @VoucherChars INT;
+    IF @curNo IS NOT NULL AND LEN(@curNo) > 1 RETURN @curNo
+    
+	SET @VoucherChars = CONVERT(int, ISNULL(dbo.Getsetting('VoucherChars'), 6))
+    
+    IF @DesiredEntryTaskID IS NULL OR @DesiredEntryTaskID <= 0
+	  -- 0:Transfer, 1:Request, 2:Purchase, 3:PurchaseRequest, 4:Return, 5:Refuse, 6:StoreDraft, 7:BuildOrder, 8:Voucher
+      SELECT TOP 1 @TaskID = ID FROM Task WHERE WorkflowID IN (SELECT ID FROM Workflow WHERE Type=8 AND Active=1)
+       AND (State=0 OR State=3) ORDER BY ID
+    ELSE
+      SET @TaskID = @DesiredEntryTaskID
+    SET @NoStarting = ''
+    SELECT @NoStarting = ISNULL(NoStarting,'') FROM Task WHERE ID = @TaskID
+    SET @Len = LEN(ISNULL(@NoStarting,''))
+    
+    IF @FinanceYearID IS NULL
+      SELECT @FinanceYearID = ID FROM FinanceYear WHERE Status=2
+      
+    SET @res = NULL
+    IF @ProgramID IS NULL
+      SELECT @Max=MAX(CONVERT(int, RIGHT([No], @VoucherChars - @Len))) FROM DocumentAccounting WHERE FinanceYearID=@FinanceYearID AND ProgramID IS NULL AND LEFT([No], @Len)=@NoStarting
+    ELSE
+      SELECT @Max=MAX(CONVERT(int, RIGHT([No], @VoucherChars - @Len))) FROM DocumentAccounting WHERE FinanceYearID=@FinanceYearID AND ProgramID = @ProgramID AND LEFT([No], @Len)=@NoStarting
+    SET @Max = ISNULL(@Max, 0)
+    IF @Max = 0
+     SET @Max = ISNULL(@Max, 0) + 2
+    ELSE
+    SET @Max = ISNULL(@Max, 0) + 1
+    
+    SET @res = CONVERT(NVARCHAR(200), @Max)
+    WHILE LEN(@res) < (@VoucherChars - @Len)
+        SET @res = '0' + @res
+        
+    SET @res = ISNULL(@NoStarting,'') + @res
+    RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuFileDocumentNo]
+    (
+    @FileNO nvarchar(200),
+    @PatientNO nvarchar(200)
+    )
+	  RETURNS NVARCHAR(400)
+    AS     
+    BEGIN
+	  DECLARE @res NVARCHAR(400)
+	  SET @res=@PatientNO+''+@FileNO
+	  RETURN @res
+    END
+]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuPatientNo](@curNo NVARCHAR(8))
+	RETURNS NVARCHAR(8)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(8), @Max INT
+	--IF @curNo IS NOT NULL AND LEN(@curNo)>1 RETURN @curNo
+  --  SET @res = NULL
+  --  SELECT @Max=MAX(CONVERT(int, [No])) FROM Patient
+  --  SET @Max = ISNULL(@Max, 0) + 1
+   -- SET @res = CONVERT(NVARCHAR(8), @Max)
+  --  WHILE LEN(@res) < 8
+  --  BEGIN       
+     --   SET @res = '0' + @res
+  --  END   
+	RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuClinicNo](@curNo NVARCHAR(5))
+	RETURNS NVARCHAR(5)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(5), @Max INT
+	IF @curNo IS NOT NULL AND LEN(@curNo)>1 RETURN @curNo
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, [No])) FROM ClinicFile
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(5), @Max)
+    WHILE LEN(@res) < 5
+    BEGIN       
+        SET @res = '0' + @res
+    END   
+	RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuClinicServiceNo](@curNo NVARCHAR(5))
+	RETURNS NVARCHAR(5)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(5), @Max INT
+	IF @curNo IS NOT NULL AND LEN(@curNo)>1 RETURN @curNo
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, [No])) FROM ClinicService
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(5), @Max)
+    WHILE LEN(@res) < 5
+    BEGIN       
+        SET @res = '0' + @res
+    END   
+	RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuPurchaseRequestNo](@curNOSerial NVARCHAR(6), @DesiredEntryTaskID INT)
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(6), @Max INT, @TaskID INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    SET @DesiredLen = 6    
+    
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial)>1 RETURN @curNOSerial
+    
+    IF @DesiredEntryTaskID IS NULL OR @DesiredEntryTaskID <= 0
+	  -- <f n="Type" tp="int" comment="0:Transfer, 1:Request, 2:Purchase, 3:PurchaseRequest, 4:Return, 5:Refuse, 6:StoreDraft"/>
+      SELECT TOP 1 @TaskID = ID FROM Task WHERE WorkflowID IN (SELECT ID FROM Workflow WHERE Type=3 AND Active=1) AND (State=0 OR State=3) ORDER BY ID
+    ELSE
+      SET @TaskID = @DesiredEntryTaskID
+    SET @NoStarting = ''
+    SELECT @NoStarting = ISNULL(NoStarting,'') FROM Task WHERE ID = @TaskID
+    SET @Len = LEN(ISNULL(@NoStarting,''))
+      
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM PurchaseRequest WHERE LEFT(NOSerial, @Len)=@NoStarting
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < (@DesiredLen - @Len)
+        SET @res = '0' + @res
+        
+    SET @res = ISNULL(@NoStarting,'') + @res
+    RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuFilesNo](@PatientID INT, @PatientNo NVARCHAR(200), @s int)
+	RETURNS NVARCHAR(17)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(17), @MaxRepeat INT, @resrepeat NVARCHAR(3), @year NVARCHAR(2), @NMaxRepeat NVARCHAR(3)
+  IF @PatientID IS NULL OR (@PatientID <= 0)
+  BEGIN
+    --  it must not occure
+    SET @MaxRepeat = 0
+    
+  END ELSE BEGIN
+    SELECT @MaxRepeat=MAX(CONVERT(int, [Repeat])) FROM Files where PatientID=@PatientID
+   -- SELECT @PatientNo=No FROM Patient where ID=@PatientID
+  END
+	SET @MaxRepeat = ISNULL(@MaxRepeat, 0) + 1
+  SET @NMaxRepeat=CONVERT(NVARCHAR(3), @MaxRepeat)
+  WHILE LEN(@NMaxRepeat) < 3
+    SELECT @NMaxRepeat = '0' + @NMaxRepeat
+    
+  SET @year = CONVERT(NVARCHAR(2), dbo.GetCurShamsiYear())
+  SET @PatientNo = CONVERT(NVARCHAR(8), @PatientNo)
+  WHILE LEN(@patientNo) < 8
+    SET @PatientNo = '0' + @PatientNo
+  
+  SET @res= CONVERT(NVARCHAR(17), @year + '_' + CONVERT(NVARCHAR(1), @s) + '_' + CONVERT(NVARCHAR(8), @PatientNo) + '_' + @NMaxRepeat)
+  RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuStoreDraftNo](@curNOSerial NVARCHAR(6), @FinanceYearID INT, @ProgramID INT, @DesiredEntryTaskID INT, @IsTemp bit, @CloudAccountID INT)
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(6), @Max INT, @TaskID INT, @NoStarting nvarchar(3), @Len INT
+    DECLARE @DesiredLen INT
+    SET @DesiredLen = 6    
+    
+    -- No = 0000 is from tablet
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial) > 1 AND CONVERT(int, @curNOSerial) <> 0
+	BEGIN
+	 WHILE LEN(@curNOSerial) < (@DesiredLen)
+       SET @curNOSerial = '0' + @curNOSerial
+	 RETURN @curNOSerial
+	END
+    
+	IF @IsTemp <> 1
+	BEGIN
+	  IF @DesiredEntryTaskID IS NULL OR @DesiredEntryTaskID <= 0
+			-- <f n="Type" tp="int" comment="0:Transfer, 1:Request, 2:Purchase, 3:PurchaseRequest, 4:Return, 5:Refuse, 6:StoreDraft"/>
+	  SELECT TOP 1 @TaskID = ID FROM Task WHERE WorkflowID IN (SELECT ID FROM Workflow WHERE Type=6 AND Active=1)
+	  AND (State=0 OR State=3) ORDER BY ID
+	  ELSE
+		SET @TaskID = @DesiredEntryTaskID
+	  SET @NoStarting = ''
+	  SELECT @NoStarting = ISNULL(NoStarting,'') FROM Task WHERE ID = @TaskID
+	END
+	ELSE
+	BEGIN
+	  SET @NoStarting = '999'
+	END
+    SET @Len = LEN(ISNULL(@NoStarting,''))
+    IF @FinanceYearID IS NULL
+      SELECT @FinanceYearID = ID FROM FinanceYear WHERE Status=2
+    SET @res = NULL
+
+    SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM StoreDraft WHERE FinanceYearID=@FinanceYearID
+	AND ISNULL(ProgramID, 0) = ISNULL(@ProgramID, 0) AND LEFT(NOSerial, @Len)=@NoStarting AND (@IsTemp = 1 OR (@IsTemp <> 1 AND NOSerial NOT LIKE '999%')) AND ISNULL(CloudAccountID, 0) = ISNULL(@CloudAccountID, 0)
+
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < (@DesiredLen - @Len)
+        SET @res = '0' + @res
+        
+    SET @res = ISNULL(@NoStarting,'') + @res
+    RETURN  @res
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuTransferNo](@curNOSerial NVARCHAR(6), @FinanceYearID INT, @DesiredEntryTaskID INT)
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(6), @Max INT, @TaskID INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    SET @DesiredLen = 6    
+    
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial)>1 RETURN @curNOSerial
+    
+    IF @DesiredEntryTaskID IS NULL OR @DesiredEntryTaskID <= 0
+	  -- <f n="Type" tp="int" comment="0:Transfer, 1:Request, 2:Purchase, 3:PurchaseRequest, 4:Return, 5:Refuse, 6:StoreDraft"/>
+      SELECT TOP 1 @TaskID = ID FROM Task WHERE WorkflowID IN (SELECT ID FROM Workflow WHERE Type=0 AND Active=1) AND (State=0 OR State=3) ORDER BY ID
+    ELSE
+      SET @TaskID = @DesiredEntryTaskID
+    SET @NoStarting = ''
+    SELECT @NoStarting = ISNULL(NoStarting,'') FROM Task WHERE ID = @TaskID
+    SET @Len = LEN(ISNULL(@NoStarting,''))
+      
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM [Transfer] WHERE FinanceYearID=@FinanceYearID AND LEFT(NOSerial, @Len)=@NoStarting
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < (@DesiredLen - @Len)
+        SET @res = '0' + @res
+        
+    SET @res = ISNULL(@NoStarting,'') + @res
+    RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuRequestNo](@curNOSerial NVARCHAR(6), @DesiredEntryTaskID INT)
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(6), @Max INT, @TaskID INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    SET @DesiredLen = 6    
+    
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial)>1 RETURN @curNOSerial
+    
+    IF @DesiredEntryTaskID IS NULL OR @DesiredEntryTaskID <= 0
+	  -- <f n="Type" tp="int" comment="0:Transfer, 1:Request, 2:Purchase, 3:PurchaseRequest, 4:Return, 5:Refuse, 6:StoreDraft"/>
+      SELECT TOP 1 @TaskID = ID FROM Task WHERE WorkflowID IN (SELECT ID FROM Workflow WHERE Type=1 AND Active=1) AND (State=0 OR State=3) ORDER BY ID
+    ELSE
+      SET @TaskID = @DesiredEntryTaskID
+    SET @NoStarting = ''
+    SELECT @NoStarting = ISNULL(NoStarting,'') FROM Task WHERE ID = @TaskID
+    SET @Len = LEN(ISNULL(@NoStarting,''))
+      
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM Request WHERE LEFT(NOSerial, @Len)=@NoStarting
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < (@DesiredLen - @Len)
+        SET @res = '0' + @res
+        
+    SET @res = ISNULL(@NoStarting,'') + @res
+    RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuBuildOrderNo](@curNOSerial NVARCHAR(6), @DesiredEntryTaskID INT)
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(6), @Max INT, @TaskID INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    SET @DesiredLen = 6    
+    
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial)>1 RETURN @curNOSerial
+    
+    IF @DesiredEntryTaskID IS NULL OR @DesiredEntryTaskID <= 0
+	  -- <f n="Type" tp="int" comment="0:Transfer, 1:Request, 2:Purchase, 3:PurchaseRequest, 4:Return, 5:Refuse, 6:StoreDraft, 7:BuildOrder"/>
+      SELECT TOP 1 @TaskID = ID FROM Task WHERE WorkflowID IN (SELECT ID FROM Workflow WHERE Type=7 AND Active=1) AND (State=0 OR State=3) ORDER BY ID
+    ELSE
+      SET @TaskID = @DesiredEntryTaskID
+    SET @NoStarting = ''
+    SELECT @NoStarting = ISNULL(NoStarting,'') FROM Task WHERE ID = @TaskID
+    SET @Len = LEN(ISNULL(@NoStarting,''))
+      
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, [NOSerial])) FROM BuildOrder WHERE LEFT(NOSerial, @Len)=@NoStarting
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < (@DesiredLen - @Len)
+        SET @res = '0' + @res
+        
+    SET @res = ISNULL(@NoStarting,'') + @res
+    RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuReturnNo](@curNOSerial NVARCHAR(6), @FinanceYearID INT, @ProgramID INT, @DesiredEntryTaskID INT)
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(6), @Max INT, @TaskID INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    SET @DesiredLen = 6    
+    
+    -- No = 0000 is from tablet
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial) > 1 AND CONVERT(int, @curNOSerial) <> 0 RETURN @curNOSerial
+    
+    IF @DesiredEntryTaskID IS NULL OR @DesiredEntryTaskID <= 0
+	  -- <f n="Type" tp="int" comment="0:Transfer, 1:Request, 2:Purchase, 3:PurchaseRequest, 4:Return, 5:Refuse, 6:StoreDraft"/>
+      SELECT TOP 1 @TaskID = ID FROM Task WHERE WorkflowID IN (SELECT ID FROM Workflow WHERE Type=4 AND Active=1) AND (State=0 OR State=3) ORDER BY ID
+    ELSE
+      SET @TaskID = @DesiredEntryTaskID
+    SET @NoStarting = ''
+    SELECT @NoStarting = ISNULL(NoStarting,'') FROM Task WHERE ID = @TaskID
+    SET @Len = LEN(ISNULL(@NoStarting,''))
+    
+    IF @FinanceYearID IS NULL
+      SELECT @FinanceYearID = ID FROM FinanceYear WHERE Status=2
+      
+    SET @res = NULL
+    IF @ProgramID IS NULL
+      SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM Returns WHERE FinanceYearID=@FinanceYearID AND ProgramID IS NULL AND LEFT(NOSerial, @Len)=@NoStarting
+    ELSE
+      SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM Returns WHERE FinanceYearID=@FinanceYearID AND ProgramID = @ProgramID AND LEFT(NOSerial, @Len)=@NoStarting
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < (@DesiredLen - @Len)
+        SET @res = '0' + @res
+        
+    SET @res = ISNULL(@NoStarting,'') + @res
+    RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuRefuseNo](@curNOSerial NVARCHAR(6), @FinanceYearID INT, @ProgramID INT, @DesiredEntryTaskID INT)
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(6), @Max INT, @TaskID INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    SET @DesiredLen = 6    
+    
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial) > 1 AND CONVERT(int, @curNOSerial) <> 0 RETURN @curNOSerial
+    
+    IF @DesiredEntryTaskID IS NULL OR @DesiredEntryTaskID <= 0
+	  -- <f n="Type" tp="int" comment="0:Transfer, 1:Request, 2:Purchase, 3:PurchaseRequest, 4:Return, 5:Refuse, 6:StoreDraft"/>
+      SELECT TOP 1 @TaskID = ID FROM Task WHERE WorkflowID IN (SELECT ID FROM Workflow WHERE Type=5 AND Active=1) AND (State=0 OR State=3) ORDER BY ID
+    ELSE
+      SET @TaskID = @DesiredEntryTaskID
+    SET @NoStarting = ''
+    SELECT @NoStarting = ISNULL(NoStarting,'') FROM Task WHERE ID = @TaskID
+    SET @Len = LEN(ISNULL(@NoStarting,''))
+    
+    IF @FinanceYearID IS NULL
+      SELECT @FinanceYearID = ID FROM FinanceYear WHERE Status=2
+      
+    SET @res = NULL
+    IF @ProgramID IS NULL
+      SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM Refuse WHERE FinanceYearID=@FinanceYearID AND ProgramID IS NULL AND LEFT(NOSerial, @Len)=@NoStarting
+    ELSE
+      SELECT @Max=MAX(CONVERT(int, RIGHT([NOSerial], @DesiredLen - @Len))) FROM Refuse WHERE FinanceYearID=@FinanceYearID AND ProgramID = @ProgramID AND LEFT(NOSerial, @Len)=@NoStarting
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < (@DesiredLen - @Len)
+        SET @res = '0' + @res
+        
+    SET @res = ISNULL(@NoStarting,'') + @res
+    RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[
+CREATE FUNCTION [dbo].[NeuServiceNo](@curNo NVARCHAR(200), @ServiceTypeID int, @ServiceID int)
+	RETURNS NVARCHAR(200)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(200), @Max numeric(30), @ServiceTypeCode nvarchar(200), @MemberNumOfCharCode INT, @ServiceCodeManualy INT
+
+    SET @ServiceCodeManualy = CONVERT(int, dbo.Getsetting('ServiceCodeManualy'), 0)
+	IF @curNo IS NOT NULL AND LEN(@curNo) > 1 AND @ServiceCodeManualy = 1  RETURN @curNo
+
+	SELECT @ServiceTypeCode = Code, @MemberNumOfCharCode = ISNULL(MemberNumOfCharCode, 4) FROM ServiceType	
+	 WHERE ID = @ServiceTypeID
+
+    IF @curNo IS NOT NULL AND LEN(@curNo) > 1 AND @curNo LIKE @ServiceTypeCode + '%'  RETURN @curNo
+
+	IF @curNo IS NOT NULL AND LEN(@curNo) > 1   RETURN @ServiceTypeCode + @curNo
+
+    SET @res = NULL
+    SELECT @Max = MAX(CONVERT(numeric(30), RIGHT(Code, @MemberNumOfCharCode))) FROM [Service] 
+    WHERE ServiceTypeID = @ServiceTypeID AND (@ServiceID IS NULL OR [Service].ID <> @ServiceID)
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(100), @Max)
+    WHILE LEN(@res) < @MemberNumOfCharCode
+    BEGIN       
+        SET @res = '0' + @res
+    END   
+    SET @res = @ServiceTypeCode + @res
+	RETURN  @res
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[
+CREATE FUNCTION [dbo].[NeuGroupingNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+AS
+BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @GroupChars INT, @Len INT
+  SET @separator = dbo.Getsetting('TopicSeparator')
+  SET @GroupChars = CONVERT(int, dbo.Getsetting('GroupChars'))
+  
+  IF (@parentID IS NULL OR @parentID = 0) AND (@curNo IS NOT NULL)
+  BEGIN
+	-- Check length
+	SET @GroupChars = CONVERT(int, dbo.Getsetting('GroupChars'))
+	WHILE LEN(@curNo) < @GroupChars
+        SET @curNo = '0' + @curNo;
+	RETURN @curNo
+  END
+
+  IF (@parentID IS NULL OR @parentID = 0 AND @curNo IS NULL)
+  BEGIN
+    SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM [Grouping] WHERE ParentID IS NULL
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(10), @Max)
+    WHILE LEN(@res) < @GroupChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END
+	RETURN  @res;
+  END
+
+  SELECT @ParentCode = Code FROM Grouping WHERE ID = @ParentID
+  IF (@parentID > 0 AND @curNo IS NOT NULL)
+  BEGIN
+    IF CHARINDEX(@ParentCode + @separator, @curNo , 0) = 1
+	RETURN  @curNo;
+  END
+  
+  SET @Len = LEN(@ParentCode)
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code)))) FROM [Grouping] WHERE ParentID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @GroupChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+
+]]>
+</s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuOffersNo](@curNo NVARCHAR(8))
+	RETURNS NVARCHAR(8)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(5), @Max INT
+	IF @curNo IS NOT NULL AND LEN(@curNo)>1 RETURN @curNo
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, [No])) FROM Offers
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(5), @Max)
+    WHILE LEN(@res) < 5
+    BEGIN       
+        SET @res = '0' + @res
+    END   
+	RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuCheckNo](@curNOSerial NVARCHAR(5), @FinanceYearID INT, @ProgramID INT)
+        RETURNS NVARCHAR(5)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(5), @Max INT
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial)>1 RETURN @curNOSerial
+    SET @res = NULL
+    IF @ProgramID IS NULL
+      SELECT @Max=MAX(CONVERT(int, [NO])) FROM Checks WHERE ProgramID IS NULL
+    ELSE
+      SELECT @Max=MAX(CONVERT(int, [NO])) FROM Checks WHERE ProgramID = @ProgramID
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(5), @Max)
+    WHILE LEN(@res) < 5
+    BEGIN
+        SET @res = '0' + @res
+    END
+        RETURN  @res
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuPaycheckNo](@curNOSerial NVARCHAR(5), @FinanceYearID INT, @ProgramID INT)
+        RETURNS NVARCHAR(5)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(5), @Max INT
+    IF @curNOSerial IS NOT NULL AND LEN(@curNOSerial)>1 RETURN @curNOSerial
+    SET @res = NULL
+    IF @ProgramID IS NULL
+      SELECT @Max=MAX(CONVERT(int, [NO])) FROM PayCheck WHERE ProgramID IS NULL
+    ELSE
+      SELECT @Max=MAX(CONVERT(int, [NO])) FROM PayCheck WHERE ProgramID = @ProgramID
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(5), @Max)
+    WHILE LEN(@res) < 5
+    BEGIN
+        SET @res = '0' + @res
+    END
+        RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuFishNo](@curNo NVARCHAR(6))
+	RETURNS NVARCHAR(6)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(6), @Max INT
+	IF @curNo IS NOT NULL AND LEN(@curNo) > 1 RETURN @curNo
+    SET @res = NULL
+    SELECT @Max = MAX(CONVERT(int, [No])) FROM SalaryFish WHERE ISNUMERIC([No])=1 
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < 6
+    BEGIN       
+        SET @res = '0' + @res
+    END   
+	RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[
+CREATE FUNCTION [dbo].[NeuServiceTypeNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @ServiceTypeChars INT, @Len INT
+  SET @ServiceTypeChars = CONVERT(int, dbo.Getsetting('ServiceTypeChars'))
+  IF @curNo IS NOT NULL
+  RETURN @curNo;
+  IF (@parentID IS NULL OR @parentID = 0)
+  BEGIN
+    IF (@parentID IS NULL OR @parentID = 0)
+	  IF @curNo IS NULL SET @curNo = ''
+	  IF @curNo = '' 
+	  BEGIN
+		SET @Max = 0
+		SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM [ServiceType] WHERE ParentID IS NULL OR ParentID <= 0
+		SET @curNo = ISNULL(@Max, 0) + 1
+	  END
+      WHILE LEN(@curNo) < @ServiceTypeChars
+        SET @curNo = '0' + @curNo;
+    RETURN @curNo
+  END
+  SELECT @ParentCode = Code FROM ServiceType WHERE ID = @ParentID
+  SET @Len = LEN(@ParentCode)
+  SET @separator = dbo.Getsetting('TopicSeparator')
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code))))
+   FROM [ServiceType] WHERE ParentID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @ServiceTypeChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuPersonnelCode](@curCode NVARCHAR(12), @CloudAccountID INT)
+	RETURNS NVARCHAR(12)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(12), @Max INT
+	IF @curCode IS NOT NULL AND LEN(@curCode) > 1 RETURN @curCode
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, [Code])) FROM Personnel WHERE ISNUMERIC([Code] + '.0e0')=1 AND LEN(Code) < 7 AND CloudAccountID = @CloudAccountID
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(12), @Max)
+    -- WHILE LEN(@res) < 12
+    -- BEGIN       
+    --    SET @res = '0' + @res
+    -- END   
+	RETURN  @res
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[
+  CREATE FUNCTION [dbo].[NeuEquipmentNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @EquipmentChars INT, @Len INT
+  SET @EquipmentChars = CONVERT(int, dbo.Getsetting('EquipmentChars'))
+  IF (@parentID IS NULL OR @parentID = 0) OR (@curNo IS NOT NULL) 
+  BEGIN
+    IF (@parentID IS NULL OR @parentID = 0)
+	  IF @curNo IS NULL SET @curNo = ''
+	  IF @curNo = '' 
+	  BEGIN
+		SET @Max = 0
+		SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM [Equipment] WHERE ParentID IS NULL OR ParentID <= 0
+		SET @curNo = ISNULL(@Max, 0) + 1
+	  END
+      WHILE LEN(@curNo) < @EquipmentChars
+        SET @curNo = '0' + @curNo;
+    RETURN @curNo
+  END
+  SELECT @ParentCode = Code FROM Equipment WHERE ID = @ParentID
+  SET @Len = LEN(@ParentCode)
+  SET @separator = dbo.Getsetting('TopicSeparator')
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code)))) FROM [Equipment] WHERE ParentID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @EquipmentChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[
+  CREATE FUNCTION [dbo].[NeuWardNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @WardChars INT, @Len INT
+  SET @WardChars = CONVERT(int, dbo.Getsetting('WardChars'))
+  IF (@parentID IS NULL OR @parentID = 0) OR (@curNo IS NOT NULL) 
+  BEGIN
+    IF (@parentID IS NULL OR @parentID = 0)
+	  IF @curNo IS NULL SET @curNo = ''
+	  IF @curNo = '' 
+	  BEGIN
+		SET @Max = 0
+		SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM [Ward] WHERE ParentID IS NULL OR ParentID <= 0
+		SET @curNo = ISNULL(@Max, 0) + 1
+	  END
+      WHILE LEN(@curNo) < @WardChars
+        SET @curNo = '0' + @curNo;
+    RETURN @curNo
+  END
+  SELECT @ParentCode = Code FROM Ward WHERE ID = @ParentID
+  SET @Len = LEN(@ParentCode)
+  SET @separator = dbo.Getsetting('TopicSeparator')
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code)))) FROM [Ward] WHERE ParentID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @WardChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuBankFileNo](@curNo NVARCHAR(6))
+	RETURNS NVARCHAR(6)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(6), @Max INT
+	IF @curNo IS NOT NULL AND LEN(@curNo)>100 RETURN @curNo
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, [No])) FROM BankFileHistory
+    SET @Max = ISNULL(@Max, 99) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < 6
+    BEGIN       
+        SET @res = '0' + @res
+    END   
+	RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[
+  CREATE FUNCTION [dbo].[NeuCostCenterNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @CostCenterChars INT, @Len INT
+  SET @CostCenterChars = CONVERT(int, dbo.Getsetting('WardChars'))
+  IF (@parentID IS NULL OR @parentID = 0) OR (@curNo IS NOT NULL) 
+  BEGIN
+    IF (@parentID IS NULL OR @parentID = 0)
+	  IF @curNo IS NULL SET @curNo = ''
+	  IF @curNo = '' 
+	  BEGIN
+		SET @Max = 0
+		SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM [CostCenter] WHERE ParentID IS NULL OR ParentID <= 0
+		SET @curNo = ISNULL(@Max, 0) + 1
+	  END
+      WHILE LEN(@curNo) < @CostCenterChars
+        SET @curNo = '0' + @curNo;
+    RETURN @curNo
+  END
+  SELECT @ParentCode = Code FROM CostCenter WHERE ID = @ParentID
+  SET @Len = LEN(@ParentCode)
+  SET @separator = dbo.Getsetting('TopicSeparator')
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code)))) FROM [CostCenter] WHERE ParentID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @CostCenterChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuDistReportNo](@curNO NVARCHAR(5))
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(6), @Max INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    SET @DesiredLen = 6
+    
+    --IF @FinanceYearID IS NULL
+    --SELECT @FinanceYearID = ID FROM FinanceYear WHERE Status=2
+      
+    SET @res = NULL
+      SELECT @Max = MAX(CONVERT(int, [NO])) FROM DistReport
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(10), @Max)
+    WHILE LEN(@res) < (@DesiredLen)
+        SET @res = '0' + @res
+    RETURN  @res
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuBasketNo](@curNO NVARCHAR(20))
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(20), @Max INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    IF @curNo IS NOT NULL AND LEN(@curNo) > 1 RETURN @curNo
+    
+    SET @DesiredLen = 6
+    SET @res = NULL
+    SELECT @Max = MAX(CONVERT(int, [Code])) FROM Basket
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(10), @Max)
+    WHILE LEN(@res) < (@DesiredLen)
+        SET @res = '0' + @res
+    RETURN  @res
+END]]>
+  </s>
+  
+  
+  <s>
+    <![CDATA[
+  CREATE FUNCTION [dbo].[NeuOrgUnitNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @OrgUnitChars INT, @Len INT
+  SET @OrgUnitChars = CONVERT(int, dbo.Getsetting('OrgUnitChars'))
+  IF (@parentID IS NULL OR @parentID = 0) OR (@curNo IS NOT NULL) 
+  BEGIN
+    IF (@parentID IS NULL OR @parentID = 0)
+	  IF @curNo IS NULL SET @curNo = ''
+	  IF @curNo = '' 
+	  BEGIN
+		SET @Max = 0
+		SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM Ward WHERE ParentID IS NULL OR ParentID <= 0
+		SET @curNo = ISNULL(@Max, 0) + 1
+	  END
+      WHILE LEN(@curNo) < @OrgUnitChars
+        SET @curNo = '0' + @curNo;
+    RETURN @curNo
+  END
+  SELECT @ParentCode = Code FROM Ward WHERE ID = @ParentID
+  SET @Len = LEN(@ParentCode)
+  SET @separator = dbo.Getsetting('TopicSeparator')
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code)))) 
+  FROM Ward WHERE ParentID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @OrgUnitChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[
+  CREATE FUNCTION [dbo].[NeuRuleGroupNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @RuleGroupChars INT, @Len INT
+  SET @RuleGroupChars = CONVERT(int, dbo.Getsetting('RuleGroupChars'))
+  IF (@parentID IS NULL OR @parentID = 0) OR (@curNo IS NOT NULL) 
+  BEGIN
+    IF (@parentID IS NULL OR @parentID = 0)
+	  IF @curNo IS NULL SET @curNo = ''
+	  IF @curNo = '' 
+	  BEGIN
+		SET @Max = 0
+		SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM [RuleGroup] WHERE ParentID IS NULL OR ParentID <= 0
+		SET @curNo = ISNULL(@Max, 0) + 1
+	  END
+      WHILE LEN(@curNo) < @RuleGroupChars
+        SET @curNo = '0' + @curNo;
+    RETURN @curNo
+  END
+  SELECT @ParentCode = Code FROM RuleGroup WHERE ID = @ParentID
+  SET @Len = LEN(@ParentCode)
+  SET @separator = dbo.Getsetting('TopicSeparator')
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code)))) FROM [RuleGroup] WHERE ParentID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @RuleGroupChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+	<s>
+		<![CDATA[
+  CREATE FUNCTION [dbo].[NeuCooperationTypeNo](@curNo NVARCHAR(6))
+  RETURNS NVARCHAR(6)
+  AS
+    BEGIN
+      DECLARE @res NVARCHAR(6), @Max INT
+      IF @curNo IS NOT NULL AND  @curNo != ''
+      BEGIN
+        RETURN @curNo
+      END
+	    SET @Max = 0
+	    SELECT @Max = MAX(CONVERT(int, Code)) FROM CooperationType
+	    SET @res = ISNULL(@Max, 0) + 1
+	    RETURN  @res;
+    END
+ 
+]]>
+	</s>
+  <s>
+    <![CDATA[
+  CREATE FUNCTION [dbo].[NeuSeatingNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @SeatingChars INT, @Len INT
+  SET @SeatingChars = CONVERT(int, dbo.Getsetting('SeatingChars'))
+  IF (@parentID IS NULL OR @parentID = 0) OR (@curNo IS NOT NULL) 
+  BEGIN
+    IF (@parentID IS NULL OR @parentID = 0)
+	  IF @curNo IS NULL SET @curNo = ''
+	  IF @curNo = '' 
+	  BEGIN
+		SET @Max = 0
+		SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM [Seating] WHERE ParentID IS NULL OR ParentID <= 0
+		SET @curNo = ISNULL(@Max, 0) + 1
+	  END
+      WHILE LEN(@curNo) < @SeatingChars
+        SET @curNo = '0' + @curNo;
+    RETURN @curNo
+  END
+  SELECT @ParentCode = Code FROM Seating WHERE ID = @ParentID
+  SET @Len = LEN(@ParentCode)
+  SET @separator = dbo.Getsetting('TopicSeparator')
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code)))) FROM [Seating] WHERE ParentID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @SeatingChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuDoctorTurnNo](@curNO NVARCHAR(20))
+        RETURNS NVARCHAR(6)
+AS
+BEGIN
+    DECLARE @res NVARCHAR(20), @Max INT, @NoStarting nvarchar(2), @Len INT
+    DECLARE @DesiredLen INT
+    IF @curNo IS NOT NULL AND LEN(@curNo) > 1 RETURN @curNo
+    
+    SET @DesiredLen = 6
+    SET @res = NULL
+    SELECT @Max = MAX(CONVERT(int, [Code])) FROM DoctorTurn
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(10), @Max)
+    WHILE LEN(@res) < (@DesiredLen)
+        SET @res = '0' + @res
+    RETURN  @res
+END]]>
+  </s>
+  <s>
+    <![CDATA[  CREATE FUNCTION [dbo].[NeuAssetLevelNo](@curNo NVARCHAR(6))
+  RETURNS NVARCHAR(6)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(6), @Max INT, @OrgUnitChars INT, @Len INT
+  SET @OrgUnitChars = CONVERT(int, dbo.Getsetting('OrgUnitChars'))
+  IF @curNo IS NOT NULL AND  @curNo != ''
+  BEGIN
+    RETURN @curNo
+  END
+	SET @Max = 0
+	SELECT @Max = MAX(CONVERT(int, Code)) FROM AssetLevel
+	SET @res = ISNULL(@Max, 0) + 1
+	WHILE LEN(@res) < @OrgUnitChars
+	SET @res = '0' + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[  CREATE FUNCTION [dbo].[NeuAssetNo](@curNo NVARCHAR(6))
+  RETURNS NVARCHAR(6)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(6), @Max INT, @assetChars INT, @Len INT
+  SET @assetChars = 6
+  IF @curNo IS NOT NULL AND  @curNo != ''
+  BEGIN
+    RETURN @curNo
+  END
+	SET @Max = 0
+	SELECT @Max = MAX(CONVERT(int, Code)) FROM Asset
+	SET @res = ISNULL(@Max, 0) + 1
+	WHILE LEN(@res) < @assetChars
+	SET @res = '0' + @res;
+	RETURN  @res;
+END
+]]>
+ </s>
+ <s>
+  <![CDATA[  CREATE FUNCTION [dbo].[NeuRootStoreDraft](@curNo NVARCHAR(6))
+  RETURNS NVARCHAR(6)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(6), @Max INT, @noChars INT, @Len INT
+  SET @noChars = 6
+  IF @curNo IS NOT NULL AND  @curNo != ''
+  BEGIN
+    RETURN @curNo
+  END
+	SET @Max = 0
+	SELECT @Max = MAX(CONVERT(int, NoSerial)) FROM RootStoreDraft  
+	SET @res = ISNULL(@Max, 0) + 1
+	WHILE LEN(@res) < @noChars
+	SET @res = '0' + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[
+ CREATE FUNCTION [dbo].[NeuInsuranceTypeNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @InsuranceTypeChars INT, @Len INT
+  SET @InsuranceTypeChars = 3
+  IF @curNo IS NOT NULL
+  RETURN @curNo;
+  IF (@parentID IS NULL OR @parentID = 0)
+  BEGIN
+    IF (@parentID IS NULL OR @parentID = 0)
+	  IF @curNo IS NULL SET @curNo = ''
+	  IF @curNo = '' 
+	  BEGIN
+		SET @Max = 0
+		SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM [InsuranceType] WHERE ParentID IS NULL OR ParentID <= 0
+		SET @curNo = ISNULL(@Max, 0) + 1
+	  END
+      WHILE LEN(@curNo) < @InsuranceTypeChars
+        SET @curNo = '0' + @curNo;
+    RETURN @curNo
+  END
+  SELECT @ParentCode = Code FROM [InsuranceType] WHERE ID = @ParentID
+  SET @Len = LEN(@ParentCode)
+  SET @separator = ''
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code))))
+   FROM [InsuranceType] WHERE ParentID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @InsuranceTypeChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[  CREATE FUNCTION [dbo].[NeuSalaryAndOverhead](@curNo NVARCHAR(6))
+  RETURNS NVARCHAR(6)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(6), @Max INT, @noChars INT, @Len INT
+  SET @noChars = 3
+  IF @curNo IS NOT NULL AND  @curNo != ''
+  BEGIN
+    RETURN @curNo
+  END
+	SET @Max = 0
+	SELECT @Max = MAX(CONVERT(int, Code)) FROM SalaryAndOverhead  
+	SET @res = ISNULL(@Max, 0) + 1
+	WHILE LEN(@res) < @noChars
+	SET @res = '0' + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[  CREATE FUNCTION [dbo].[NeuProductionLine](@curNo NVARCHAR(6))
+  RETURNS NVARCHAR(6)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(6), @Max INT, @noChars INT, @Len INT
+  SET @noChars = 3
+  IF @curNo IS NOT NULL AND  @curNo != ''
+  BEGIN
+    RETURN @curNo
+  END
+	SET @Max = 0
+	SELECT @Max = MAX(CONVERT(int, Code)) FROM ProductionLine  
+	SET @res = ISNULL(@Max, 0) + 1
+	WHILE LEN(@res) < @noChars
+	SET @res = '0' + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[  CREATE FUNCTION [dbo].[NeuBOM](@curNo NVARCHAR(6))
+  RETURNS NVARCHAR(6)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(6), @Max INT, @noChars INT, @Len INT
+  SET @noChars = 3
+  IF @curNo IS NOT NULL AND  @curNo != ''
+  BEGIN
+    RETURN @curNo
+  END
+	SET @Max = 0
+	SELECT @Max = MAX(CONVERT(int, Code)) FROM BOM  
+	SET @res = ISNULL(@Max, 0) + 1
+	WHILE LEN(@res) < @noChars
+	SET @res = '0' + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[
+-- =============================================
+-- Author:		hadi
+-- Create date: 1401-02-06
+-- Description:	Generate Code
+-- =============================================
+Create FUNCTION [dbo].[NeuCode]
+(
+  @curCode NVARCHAR(6), 
+  @EnumID INT
+)
+RETURNS NVARCHAR(6)
+AS
+BEGIN
+   DECLARE @res NVARCHAR(6), @Max INT, @query nvarchar(4000),@ParmDefinition nvarchar(500)
+   SELECT @res=Code FROM EnumValues WHERE EnumID=@EnumID AND Code=@curCode
+	IF @curCode IS NOT NULL AND @res IS NULL AND LEN(@curCode) > 0 RETURN @curCode
+    SET @res = NULL
+    set @query='SELECT @MaxOut=MAX(dbo.TryConvertInt([Code])) FROM EnumValues WHERE ISNUMERIC([Code])=1 AND EnumID='+ CONVERT(nvarchar(50),@EnumID)
+    SET @ParmDefinition = N'@MaxOUT int OUTPUT';
+    EXEC sp_executesql @query, @ParmDefinition, @MaxOut=@Max OUTPUT
+    
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+    WHILE LEN(@res) < 6
+    BEGIN       
+        SET @res = '0' + @res
+    END   
+	RETURN  @res
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[
+CREATE FUNCTION [dbo].[NeuPersonnelGroupNo](@curNo NVARCHAR(1000), @ParentID int)
+  RETURNS NVARCHAR(1000)
+  AS
+  BEGIN
+  DECLARE @res NVARCHAR(1000), @Max INT, @ParentCode nvarchar(1000), @separator NVARCHAR(10), @PersonnelGroupChars INT, @Len INT
+  SET @PersonnelGroupChars = CONVERT(int, dbo.Getsetting('ServiceTypeChars'))
+  IF @curNo IS NOT NULL
+  RETURN @curNo;
+  IF (@parentID IS NULL OR @parentID = 0)
+  BEGIN
+    IF (@parentID IS NULL OR @parentID = 0)
+	  IF @curNo IS NULL SET @curNo = ''
+	  IF @curNo = '' 
+	  BEGIN
+		SET @Max = 0
+		SELECT @Max = MAX(dbo.TryConvertInt(Code)) FROM PersonnelGroup WHERE ParentGroupID IS NULL OR ParentGroupID <= 0
+		SET @curNo = ISNULL(@Max, 0) + 1
+	  END
+      WHILE LEN(@curNo) < @PersonnelGroupChars
+        SET @curNo = '0' + @curNo;
+    RETURN @curNo
+  END
+  SELECT @ParentCode = Code FROM PersonnelGroup WHERE ID = @ParentID
+  SET @Len = LEN(@ParentCode)
+  SET @separator = dbo.Getsetting('TopicSeparator')
+  SET @res = NULL
+  SELECT @Max = MAX(dbo.TryConvertInt(SUBSTRING(Code,@Len + ISNULL(LEN(@separator),0) + 1, LEN(Code))))
+   FROM PersonnelGroup WHERE ParentGroupID = @parentID
+  SET @Max = ISNULL(@Max, 0) + 1
+  SET @res = CONVERT(NVARCHAR(10), @Max)
+  WHILE LEN(@res) < @PersonnelGroupChars
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+  SET @res = @ParentCode + ISNULL(@separator,'') + @res;
+	RETURN  @res;
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[
+-- =============================================
+-- Author:		hadi
+-- Create date: 1402-06-28
+-- Description:	Generate SamplesNo
+-- =============================================
+CREATE FUNCTION [dbo].[NeuSamplesNo]
+(
+  @curNo NVARCHAR(200)
+)
+RETURNS NVARCHAR(200)
+AS
+BEGIN
+   DECLARE @res NVARCHAR(200), @Max BIGINT
+
+   -- IF(@curNo IS NULL OR LEN(@curNo) <= 0)
+	  --set @curNo = '13910';
+
+	IF @curNo IS NOT NULL AND LEN(@curNo) > 0 AND NOT EXISTS(SELECT ID FROM CustomsItem WHERE SamplesNo = @curNo ) RETURN @curNo
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(bigint,SamplesNo)) FROM CustomsItem WHERE ISNUMERIC(SamplesNo)=1 AND YEAR(GETDATE()) = (SELECT TOP 1 YEAR(Date) FROM Customs WHERE ID = CustomsItem.CustomsID)
+    
+    SET @Max = ISNULL(@Max, 0) + 1
+    SET @res = CONVERT(NVARCHAR(200), @Max)  
+	RETURN  @res
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[
+-- =============================================
+-- Author:		key1
+-- Create date: 1402-07-08
+-- Description:	Generate ChildSamplesNo
+-- =============================================
+CREATE FUNCTION [dbo].[NeuChildSamplesNo]
+(
+  @CustomsItemID INT
+)
+RETURNS NVARCHAR(500)
+AS
+BEGIN
+   DECLARE @res NVARCHAR(500), @ParentNo NVARCHAR(500)
+    SELECT @ParentNo=SamplesNo FROM CustomsItem WHERE ID = @CustomsItemID; 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%A%')	    
+	   RETURN  @ParentNo + '-' + 'A' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%B%')	    
+	   RETURN  @ParentNo + '-' + 'B' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%C%')	    
+	   RETURN  @ParentNo + '-' + 'C' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%D%')	    
+	   RETURN  @ParentNo + '-' + 'D' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%E%')	    
+	   RETURN  @ParentNo + '-' + 'E' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%F%')	    
+	   RETURN  @ParentNo + '-' + 'F' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%G%')	    
+	   RETURN  @ParentNo + '-' + 'G' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%H%')	    
+	   RETURN  @ParentNo + '-' + 'H' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%I%')	    
+	   RETURN  @ParentNo + '-' + 'I' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%J%')	    
+	   RETURN  @ParentNo + '-' + 'J' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%K%')	    
+	   RETURN  @ParentNo + '-' + 'K' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%L%')	    
+	   RETURN  @ParentNo + '-' + 'L' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%M%')	    
+	   RETURN  @ParentNo + '-' + 'M' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%N%')	    
+	   RETURN  @ParentNo + '-' + 'N' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%O%')	    
+	   RETURN  @ParentNo + '-' + 'O' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%P%')	    
+	   RETURN  @ParentNo + '-' + 'P' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%Q%')	    
+	   RETURN  @ParentNo + '-' + 'Q' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%R%')	    
+	   RETURN  @ParentNo + '-' + 'R' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%S%')	    
+	   RETURN  @ParentNo + '-' + 'S' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%T%')	    
+	   RETURN  @ParentNo + '-' + 'T' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%U%')	    
+	   RETURN  @ParentNo + '-' + 'U' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%V%')	    
+	   RETURN  @ParentNo + '-' + 'V' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%W%')	    
+	   RETURN  @ParentNo + '-' + 'W' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%X%')	    
+	   RETURN  @ParentNo + '-' + 'X' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%Y%')	    
+	   RETURN  @ParentNo + '-' + 'Y' 
+	IF NOT EXISTS (SELECT ID FROM CustomsItem WHERE ParentID = @CustomsItemID AND SamplesNo LIKE '%Z%')	    
+	   RETURN  @ParentNo + '-' + 'Z'
+
+	RETURN  @ParentNo + '-' + 'حه رف نه ما!'
+END
+]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuCityNo](@curNo NVARCHAR(5))
+	RETURNS NVARCHAR(5)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(5), @Max INT
+	IF @curNo IS NOT NULL AND LEN(@curNo)>1 RETURN @curNo
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, Code)) FROM City
+    SET @Max = ISNULL(@Max, 0) + 1  
+	RETURN  @Max
+END]]>
+  </s>
+  <s>
+    <![CDATA[CREATE FUNCTION [dbo].[NeuSMSNo](@curNo NVARCHAR(6))
+	RETURNS NVARCHAR(6)
+AS     
+BEGIN
+	DECLARE @res NVARCHAR(6), @Max INT
+	IF @curNo IS NOT NULL AND LEN(@curNo)>1 RETURN @curNo
+    SET @res = NULL
+    SELECT @Max=MAX(CONVERT(int, SerialNo)) FROM Items
+    SET @Max = ISNULL(@Max, 0) + 1  
+    SET @res = CONVERT(NVARCHAR(6), @Max)
+  WHILE LEN(@res) < 6
+    BEGIN       
+        SET @res = '0' + @res;
+    END 
+	RETURN  @res
+END
+]]>
+  </s>
+</DefaultSetups>

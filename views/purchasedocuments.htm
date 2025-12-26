@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+     <div id='bar'>
+        <span id='ptitle'></span><span id='filter'>Lang.FFilter</span><span class="popup-options-icon-filters"></span>
+    </div>
+    <!-- filter starts here -->
+    <div id="filterDiv">
+        <div id='fValues'>
+            <label for="fTitle">Lang.Name</label><input type="text" id="fTitle" q='Title' /><br />
+        </div>
+        <div id='fComb'>
+            <label>Lang.FCombination</label>
+            <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr' />
+            <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked' />
+        </div>
+        <div class="fButtons">
+            <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+        </div>
+    </div>
+    <table id="flexi" style="display: none;">
+    </table>
+    <script>
+        var mPurchaseID = -1;
+        function doCommand(com, grid) {
+            generalCommand(com, grid);
+        }
+        function run() {
+            mPurchaseID = $.urlParam('pid');
+            var more = '&more=' + encodeURIComponent('PurchaseID=' + mPurchaseID);
+            var _url = 'service.asmx/GetList?table=' + _Context.table + '&qd=' + _Context.query + more + appendTime();
+            $("#flexi").flexigrid
+                (
+                {
+                    url: _url,
+                    dataType: 'xml',
+                    colModel:
+                    [
+                        { display: 'ID', name: 'ID', width: 10, sortable: false, align: 'left', hide: true },
+                        { display: Lang.Row, name: 'ZeileNummer', width: 20, sortable: false, align: 'left' },
+                        { display: Lang.Name, name: 'Title', width: 180, sortable: true, align: 'left' },
+                        { display: Lang.Comments, name: 'Comments', width: 220, sortable: true, align: 'left' },
+                        { display: Lang.Edit, name: 'Edit', width: 40, sortable: false, align: 'left', hide: _options.hideColumnButtons, process: editLink },
+                        { display: Lang.ColDel, name: 'Del', width: 40, sortable: false, align: 'left', hide: _options.hideColumnButtons, process: delLink }
+                    ],
+                    buttons:
+                    [
+                        { name: Lang.GBNew, bclass: 'new', onpress: doCommand },
+                        { name: Lang.Edit, bclass: 'edit', onpress: doCommand },
+                        { name: Lang.ColDel, bclass: 'delete', onpress: doCommand },
+                        { separator: true },
+                        { name: Lang.Print, bclass: 'print', onpress: doCommand },
+                        { name: Lang.GBExcel, bclass: 'excel', onpress: doCommand }
+                    ],
+                    sortname: "Title",
+                    sortorder: "asc",
+                    usepager: true,
+                    title: Lang.s,
+                    useRp: true,
+                    rp: gridRp,
+                    showTableToggleBtn: _options.gridToggle,
+                    width: _options.gridWidth,
+                    height: 300, resizable: _options.gridResizable,
+                    singleSelect: false,
+                    onDoubleClick: function (row, grid, options) {
+                        var id = row.id.substring(3);
+                        show(id);
+                    }
+                }
+                );
+        }
+
+        function showcallback(v, m, f) {
+            return newShowcallback(v, m, f, 'purchasedocumentupdate', 'purchasedocumentinsert', 'PurchaseDocument', null, show);
+        }
+
+        function show(id) {
+            _Context.id = id;
+
+            _Context.id = id;
+            var _url = 'get.aspx?op=GetHtml&table=PurchaseDocument&qd=purchasedocument&id=' + id + '&PurchaseID=' + mPurchaseID + appendTime();
+            showPopup(_url, showcallback);
+        }
+        $(function () {
+            setClassAccounting();
+        });
+   
+    </script>
+</body>
+</html>

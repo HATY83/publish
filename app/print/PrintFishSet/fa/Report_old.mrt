@@ -1,0 +1,1111 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="0" />
+    <DataSources isList="true" count="7">
+      <Fishs Ref="2" type="DataTableSource" isKey="true">
+        <Alias>Fishs</Alias>
+        <Columns isList="true" count="15">
+          <value>ID,System.Int32</value>
+          <value>PersonnelID,System.Int32</value>
+          <value>OrderID,System.Int32</value>
+          <value>FishDefID,System.Int32</value>
+          <value>Status,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>FishMonth,System.Int32</value>
+          <value>Date,System.DateTime</value>
+          <value>LockStatus,System.Int32</value>
+          <value>HasInsurance,System.Boolean</value>
+          <value>PersonnelName,System.String</value>
+          <value>FishDefName,System.String</value>
+          <value>OrderName,System.String</value>
+          <value>WardID,System.Int32</value>
+          <value>PersonneliNum,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>Fishs</Name>
+        <NameInSource>Tables.Fishs</NameInSource>
+      </Fishs>
+      <Loans Ref="3" type="DataTableSource" isKey="true">
+        <Alias>Loans</Alias>
+        <Columns isList="true" count="14">
+          <value>ID,System.Int32</value>
+          <value>FundID,System.Int32</value>
+          <value>PersonnelID,System.Int32</value>
+          <value>Amount,System.Decimal</value>
+          <value>MonthlyPay,System.Decimal</value>
+          <value>TotalPaied,System.Decimal</value>
+          <value>InstallmentNum,System.Int32</value>
+          <value>BenefitPercent,System.Decimal</value>
+          <value>StartDate,System.DateTime</value>
+          <value>Comments,System.String</value>
+          <value>Status,System.Int32</value>
+          <value>PersonnelName,System.String</value>
+          <value>FundName,System.String</value>
+          <value>FishID,System.Int32</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>Loans</Name>
+        <NameInSource>Tables.Loans</NameInSource>
+      </Loans>
+      <FunctionValues Ref="4" type="DataTableSource" isKey="true">
+        <Alias>FunctionValues</Alias>
+        <Columns isList="true" count="13">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>FieldShowType,System.Int32</value>
+          <value>Priority,System.Int32</value>
+          <value>Printable,System.Boolean</value>
+          <value>Status,System.Int32</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>FunctionValues</Name>
+        <NameInSource>Tables.FunctionValues</NameInSource>
+      </FunctionValues>
+      <BenefitValues Ref="5" type="DataTableSource" isKey="true">
+        <Alias>BenefitValues</Alias>
+        <Columns isList="true" count="13">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>FieldShowType,System.Int32</value>
+          <value>Priority,System.Int32</value>
+          <value>Printable,System.Boolean</value>
+          <value>Status,System.Int32</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>BenefitValues</Name>
+        <NameInSource>Tables.BenefitValues</NameInSource>
+      </BenefitValues>
+      <DeductionValues Ref="6" type="DataTableSource" isKey="true">
+        <Alias>DeductionValues</Alias>
+        <Columns isList="true" count="13">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>FieldShowType,System.Int32</value>
+          <value>Priority,System.Int32</value>
+          <value>Printable,System.Boolean</value>
+          <value>Status,System.Int32</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>DeductionValues</Name>
+        <NameInSource>Tables.DeductionValues</NameInSource>
+      </DeductionValues>
+      <SumBenefits Ref="7" type="DataTableSource" isKey="true">
+        <Alias>SumBenefits</Alias>
+        <Columns isList="true" count="2">
+          <value>FishID,System.Int32</value>
+          <value>SumValue,System.Decimal</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>SumBenefits</Name>
+        <NameInSource>Tables.SumBenefits</NameInSource>
+      </SumBenefits>
+      <SumDeductions Ref="8" type="DataTableSource" isKey="true">
+        <Alias>SumDeductions</Alias>
+        <Columns isList="true" count="2">
+          <value>FishID,System.Int32</value>
+          <value>SumValue,System.Decimal</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Name>SumDeductions</Name>
+        <NameInSource>Tables.SumDeductions</NameInSource>
+      </SumDeductions>
+    </DataSources>
+    <Relations isList="true" count="6">
+      <BenefitRelation Ref="9" type="DataRelation" isKey="true">
+        <Alias>BenefitRelation</Alias>
+        <ChildColumns isList="true" count="1">
+          <value>FishID</value>
+        </ChildColumns>
+        <ChildSource isRef="5" />
+        <Dictionary isRef="1" />
+        <Name>BenefitRelation</Name>
+        <NameInSource>BenefitRelation</NameInSource>
+        <ParentColumns isList="true" count="1">
+          <value>ID</value>
+        </ParentColumns>
+        <ParentSource isRef="2" />
+      </BenefitRelation>
+      <DeductionRelation Ref="10" type="DataRelation" isKey="true">
+        <Alias>DeductionRelation</Alias>
+        <ChildColumns isList="true" count="1">
+          <value>FishID</value>
+        </ChildColumns>
+        <ChildSource isRef="6" />
+        <Dictionary isRef="1" />
+        <Name>DeductionRelation</Name>
+        <NameInSource>DeductionRelation</NameInSource>
+        <ParentColumns isList="true" count="1">
+          <value>ID</value>
+        </ParentColumns>
+        <ParentSource isRef="2" />
+      </DeductionRelation>
+      <SumBenefitRalation Ref="11" type="DataRelation" isKey="true">
+        <Alias>SumBenefitRalation</Alias>
+        <ChildColumns isList="true" count="1">
+          <value>FishID</value>
+        </ChildColumns>
+        <ChildSource isRef="7" />
+        <Dictionary isRef="1" />
+        <Name>SumBenefitRalation</Name>
+        <NameInSource>SumBenefitRalation</NameInSource>
+        <ParentColumns isList="true" count="1">
+          <value>ID</value>
+        </ParentColumns>
+        <ParentSource isRef="2" />
+      </SumBenefitRalation>
+      <SumDeductionRelation Ref="12" type="DataRelation" isKey="true">
+        <Alias>SumDeductionRelation</Alias>
+        <ChildColumns isList="true" count="1">
+          <value>FishID</value>
+        </ChildColumns>
+        <ChildSource isRef="8" />
+        <Dictionary isRef="1" />
+        <Name>SumDeductionRelation</Name>
+        <NameInSource>SumDeductionRelation</NameInSource>
+        <ParentColumns isList="true" count="1">
+          <value>ID</value>
+        </ParentColumns>
+        <ParentSource isRef="2" />
+      </SumDeductionRelation>
+      <LoanRelation Ref="13" type="DataRelation" isKey="true">
+        <Alias>LoanRelation</Alias>
+        <ChildColumns isList="true" count="1">
+          <value>FishID</value>
+        </ChildColumns>
+        <ChildSource isRef="3" />
+        <Dictionary isRef="1" />
+        <Name>LoanRelation</Name>
+        <NameInSource>LoanRelation</NameInSource>
+        <ParentColumns isList="true" count="1">
+          <value>ID</value>
+        </ParentColumns>
+        <ParentSource isRef="2" />
+      </LoanRelation>
+      <FuncFishRelation Ref="14" type="DataRelation" isKey="true">
+        <Alias>FuncFishRelation</Alias>
+        <ChildColumns isList="true" count="1">
+          <value>FishID</value>
+        </ChildColumns>
+        <ChildSource isRef="4" />
+        <Dictionary isRef="1" />
+        <Name>FuncFishRelation</Name>
+        <NameInSource>FuncFishRelation</NameInSource>
+        <ParentColumns isList="true" count="1">
+          <value>ID</value>
+        </ParentColumns>
+        <ParentSource isRef="2" />
+      </FuncFishRelation>
+    </Relations>
+    <Report isRef="0" />
+    <Variables isList="true" count="2">
+      <value>,ReportTitle,ReportTitle,System.String,چاپ_x0020_مجموعه_x0020_فیش,False,False</value>
+      <value>,Today,Today,System.String,_x0031_396_x002F_2_x002F_28,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="8">
+    <Page1 Ref="15" type="Page" isKey="true">
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="5">
+        <Panel3 Ref="16" type="Stimulsoft.Report.Components.StiPanel" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.1,2.2,4.9,0.2</ClientRectangle>
+          <Components isList="true" count="6">
+            <Text9 Ref="17" type="Text" isKey="true">
+              <Border>Top, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.7,0,1.2,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text9</Name>
+              <Page isRef="15" />
+              <Parent isRef="16" />
+              <Text>حقوق و مزایا</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text9>
+            <Text12 Ref="18" type="Text" isKey="true">
+              <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.4,0,1.3,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text12</Name>
+              <Page isRef="15" />
+              <Parent isRef="16" />
+              <Text>ریال</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text12>
+            <Text11 Ref="19" type="Text" isKey="true">
+              <Border>Top, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.2,0,1.2,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text11</Name>
+              <Page isRef="15" />
+              <Parent isRef="16" />
+              <Text>کسورات</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text11>
+            <Text10 Ref="20" type="Text" isKey="true">
+              <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,1.2,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text10</Name>
+              <Page isRef="15" />
+              <Parent isRef="16" />
+              <Text>ریال</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text10>
+            <SubReport2 Ref="21" type="SubReport" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.4,0.2,2.5,3</ClientRectangle>
+              <Components isList="true" count="0" />
+              <Name>SubReport2</Name>
+              <Page isRef="15" />
+              <Parent isRef="16" />
+              <SubReportPageGuid>3583b2d90a0e4d9c8a435857fa123e8a</SubReportPageGuid>
+            </SubReport2>
+            <SubReport3 Ref="22" type="SubReport" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.2,2.4,3</ClientRectangle>
+              <Components isList="true" count="0" />
+              <Name>SubReport3</Name>
+              <Page isRef="15" />
+              <Parent isRef="16" />
+              <SubReportPageGuid>9900533fb85349558adbf7f69e8fd592</SubReportPageGuid>
+            </SubReport3>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>Panel3</Name>
+          <Page isRef="15" />
+          <Parent isRef="15" />
+        </Panel3>
+        <SubReport7 Ref="23" type="SubReport" isKey="true">
+          <Border>All;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.1,5.4,2.4,0.3</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Name>SubReport7</Name>
+          <Page isRef="15" />
+          <Parent isRef="15" />
+          <SubReportPageGuid>87b16f47fd704a19b5033acb64574857</SubReportPageGuid>
+        </SubReport7>
+        <SubReport4 Ref="24" type="SubReport" isKey="true">
+          <Border>All;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>2.5,5.4,2.5,0.3</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Name>SubReport4</Name>
+          <Page isRef="15" />
+          <Parent isRef="15" />
+          <SubReportPageGuid>d726d387273d40359c77217c397705f5</SubReportPageGuid>
+        </SubReport4>
+        <SubReport6 Ref="25" type="SubReport" isKey="true">
+          <Border>All;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.1,5.7,4.9,0.4</ClientRectangle>
+          <Components isList="true" count="1">
+            <SubReport5 Ref="26" type="SubReport" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0.4,4.9,0.9</ClientRectangle>
+              <Components isList="true" count="0" />
+              <Name>SubReport5</Name>
+              <Page isRef="15" />
+              <Parent isRef="25" />
+              <SubReportPageGuid>98b0aec4d26840c9b0f82105c4ca5855</SubReportPageGuid>
+            </SubReport5>
+          </Components>
+          <Name>SubReport6</Name>
+          <Page isRef="15" />
+          <Parent isRef="15" />
+          <SubReportPageGuid>a03cbcfb9a114f2fa769eead70a25368</SubReportPageGuid>
+        </SubReport6>
+        <DataBand1 Ref="27" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,0.2,5.43,1.2</ClientRectangle>
+          <Components isList="true" count="6">
+            <Text1 Ref="28" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.9,0.1,1.2,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,10,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="15" />
+              <Parent isRef="27" />
+              <Text>فیش حقوقی</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text1>
+            <Text2 Ref="29" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.6,0.4,0.9,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="15" />
+              <Parent isRef="27" />
+              <Text>: شماره پرسنلی</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text2>
+            <Text3 Ref="30" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.6,0.4,1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text3</Name>
+              <Page isRef="15" />
+              <Parent isRef="27" />
+              <Text>{Fishs.PersonneliNum}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text3>
+            <Text4 Ref="31" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.8,0.7,1.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text4</Name>
+              <Page isRef="15" />
+              <Parent isRef="27" />
+              <Text>: نام و نام خانوادگی</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text4>
+            <Text5 Ref="32" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.7,0.7,1.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text5</Name>
+              <Page isRef="15" />
+              <Parent isRef="27" />
+              <Text>{Fishs.PersonnelName}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text5>
+            <Panel1 Ref="33" type="Stimulsoft.Report.Components.StiPanel" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.1,0.9,4.9,0.3</ClientRectangle>
+              <Components isList="true" count="2">
+                <Text6 Ref="34" type="Text" isKey="true">
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>Transparent</Brush>
+                  <ClientRectangle>0,0,4.9,0.3</ClientRectangle>
+                  <Conditions isList="true" count="0" />
+                  <Font>Tahoma,10,Bold</Font>
+                  <HorAlignment>Center</HorAlignment>
+                  <Margins>0,0,0,0</Margins>
+                  <Name>Text6</Name>
+                  <Page isRef="15" />
+                  <Parent isRef="33" />
+                  <Text>کارکرد</Text>
+                  <TextBrush>Black</TextBrush>
+                  <VertAlignment>Center</VertAlignment>
+                </Text6>
+                <SubReport1 Ref="35" type="SubReport" isKey="true">
+                  <Border>All;Black;1;Solid;False;4;Black</Border>
+                  <Brush>Transparent</Brush>
+                  <ClientRectangle>0,0.3,4.9,0.8</ClientRectangle>
+                  <Components isList="true" count="0" />
+                  <Name>SubReport1</Name>
+                  <Page isRef="15" />
+                  <Parent isRef="33" />
+                  <SubReportPageGuid>e746486786f44e3182b55e592d5b3300</SubReportPageGuid>
+                </SubReport1>
+              </Components>
+              <Conditions isList="true" count="0" />
+              <Name>Panel1</Name>
+              <Page isRef="15" />
+              <Parent isRef="27" />
+            </Panel1>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName isNull="true" />
+          <DataSourceName>Fishs</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Name>DataBand1</Name>
+          <NewColumnAfter>True</NewColumnAfter>
+          <Page isRef="15" />
+          <Parent isRef="15" />
+          <PrintOnAllPages>True</PrintOnAllPages>
+          <Sort isList="true" count="0" />
+        </DataBand1>
+      </Components>
+      <ComponentStyle>Mitra</ComponentStyle>
+      <Conditions isList="true" count="0" />
+      <Guid>9ba2de40c5bc4d3782b6f0690c669420</Guid>
+      <Margins>0.2,0.2,0.2,0.2</Margins>
+      <Name>Page1</Name>
+      <PageHeight>8.27</PageHeight>
+      <PageWidth>5.83</PageWidth>
+      <PaperSize>A5</PaperSize>
+      <Report isRef="0" />
+      <RightToLeft>True</RightToLeft>
+      <Watermark Ref="36" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+    <subReport_1 Ref="37" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="1">
+        <DataBand2 Ref="38" type="DataBand" isKey="true">
+          <BreakIfLessThan>2</BreakIfLessThan>
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,0.2,4.9,0.8</ClientRectangle>
+          <Columns>2</Columns>
+          <Components isList="true" count="2">
+            <Text8 Ref="39" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.1,0,1.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,7</Font>
+              <Guid>0cf45a7cb9ac4265a58c4026e26ff6f7</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text8</Name>
+              <Page isRef="37" />
+              <Parent isRef="38" />
+              <Text>{FunctionValues.Value}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="40" type="CurrencyFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>5</NegativePattern>
+                <PositivePattern>1</PositivePattern>
+                <Symbol />
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </Text8>
+            <Text24 Ref="41" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.3,0,1.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,7</Font>
+              <Guid>c59a8db0a09e49f0bdcb48ca7079c442</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text24</Name>
+              <Page isRef="37" />
+              <Parent isRef="38" />
+              <Text>{FunctionValues.FieldTitle}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text24>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName>FuncFishRelation</DataRelationName>
+          <DataSourceName>FunctionValues</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Guid>c6b5fa2888e6468090f395f71fdfb8c5</Guid>
+          <Name>DataBand2</Name>
+          <Page isRef="37" />
+          <Parent isRef="37" />
+          <Sort isList="true" count="0" />
+          <StartNewPageIfLessThan>2</StartNewPageIfLessThan>
+        </DataBand2>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>e746486786f44e3182b55e592d5b3300</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>subReport_1</Name>
+      <PageHeight>11.69</PageHeight>
+      <PageWidth>5.68</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="42" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </subReport_1>
+    <subReport_2 Ref="43" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="1">
+        <DataBand3 Ref="44" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,0.2,2.5,2.1</ClientRectangle>
+          <Components isList="true" count="2">
+            <Text13 Ref="45" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.4,0,1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,7</Font>
+              <Guid>7ae63a06b470470f9ef3b2d071481bc0</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text13</Name>
+              <Page isRef="43" />
+              <Parent isRef="44" />
+              <Text>{BenefitValues.FieldTitle}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text13>
+            <Text14 Ref="46" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.1,0,1.1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,7</Font>
+              <Guid>16d08b159b1d49a5a2c47a276b2ecbb4</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text14</Name>
+              <Page isRef="43" />
+              <Parent isRef="44" />
+              <Text>{BenefitValues.Value}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="47" type="CurrencyFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>5</NegativePattern>
+                <PositivePattern>1</PositivePattern>
+                <Symbol />
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </Text14>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName>BenefitRelation</DataRelationName>
+          <DataSourceName>BenefitValues</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Guid>70c6549dc472494cadd882d31907a56a</Guid>
+          <Name>DataBand3</Name>
+          <Page isRef="43" />
+          <Parent isRef="43" />
+          <Sort isList="true" count="0" />
+        </DataBand3>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>3583b2d90a0e4d9c8a435857fa123e8a</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>subReport_2</Name>
+      <PageHeight>11.69</PageHeight>
+      <PageWidth>3.28</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="48" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </subReport_2>
+    <subReport_3 Ref="49" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="1">
+        <DataBand4 Ref="50" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,0.2,2.4,2.1</ClientRectangle>
+          <Components isList="true" count="2">
+            <Text15 Ref="51" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.3,0,1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,7</Font>
+              <Guid>3d7661147954449f8be0e30abed5988d</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text15</Name>
+              <Page isRef="49" />
+              <Parent isRef="50" />
+              <Text>{DeductionValues.FieldTitle}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text15>
+            <Text16 Ref="52" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.1,0,1.1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,7</Font>
+              <Guid>5400f1c467be4f149ef948682eab9e9f</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text16</Name>
+              <Page isRef="49" />
+              <Parent isRef="50" />
+              <Text>{DeductionValues.Value}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="53" type="CurrencyFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>5</NegativePattern>
+                <PositivePattern>1</PositivePattern>
+                <Symbol />
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </Text16>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName>DeductionRelation</DataRelationName>
+          <DataSourceName>DeductionValues</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Guid>175cb3f9105c451388e350fdd37ad4ea</Guid>
+          <Name>DataBand4</Name>
+          <Page isRef="49" />
+          <Parent isRef="49" />
+          <Sort isList="true" count="0" />
+        </DataBand4>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>9900533fb85349558adbf7f69e8fd592</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>subReport_3</Name>
+      <PageHeight>11.69</PageHeight>
+      <PageWidth>3.18</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="54" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </subReport_3>
+    <subReport_4 Ref="55" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="1">
+        <DataBand5 Ref="56" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,0.2,2.5,0.2</ClientRectangle>
+          <Components isList="true" count="2">
+            <Text17 Ref="57" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.4,0,1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,8</Font>
+              <Guid>eb51cc009fb44eb3b9966d4ba43c09e5</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text17</Name>
+              <Page isRef="55" />
+              <Parent isRef="56" />
+              <Text>جمع حقوق و مزایا</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text17>
+            <Text18 Ref="58" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.2,0,1.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,8</Font>
+              <Guid>8cbc8d46b7af4d1aa80073cf32f7fe5e</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text18</Name>
+              <Page isRef="55" />
+              <Parent isRef="56" />
+              <Text>{SumBenefits.SumValue}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="59" type="CurrencyFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>5</NegativePattern>
+                <PositivePattern>1</PositivePattern>
+                <Symbol />
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </Text18>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName>SumBenefitRalation</DataRelationName>
+          <DataSourceName>SumBenefits</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Guid>9d9af3167e8e472a8c2781627ec64ccb</Guid>
+          <Name>DataBand5</Name>
+          <Page isRef="55" />
+          <Parent isRef="55" />
+          <Sort isList="true" count="0" />
+        </DataBand5>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>d726d387273d40359c77217c397705f5</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>subReport_4</Name>
+      <PageHeight>11.69</PageHeight>
+      <PageWidth>3.28</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="60" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </subReport_4>
+    <subReport_5 Ref="61" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="2">
+        <DataBand9 Ref="62" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,0.2,4.9,0.2</ClientRectangle>
+          <Components isList="true" count="1">
+            <Text21 Ref="63" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.1,0,4.7,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,8</Font>
+              <Guid>7e31593f539c4ae5ad0dd9b6ffaf08a8</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text21</Name>
+              <Page isRef="61" />
+              <Parent isRef="62" />
+              <Text>از {Loans.FundName} به مبلغ {Loans.Amount} ، {Loans.Amount-Loans.TotalPaied} ریال مانده است</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text21>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName>LoanRelation</DataRelationName>
+          <DataSourceName>Loans</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Guid>88056c0d109d4da0806b03f958cc58c9</Guid>
+          <Name>DataBand9</Name>
+          <Page isRef="61" />
+          <Parent isRef="61" />
+          <Sort isList="true" count="0" />
+        </DataBand9>
+        <FooterBand2 Ref="64" type="FooterBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.8,4.9,0.3</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Conditions isList="true" count="0" />
+          <Name>FooterBand2</Name>
+          <NewColumnAfter>True</NewColumnAfter>
+          <NewPageAfter>True</NewPageAfter>
+          <Page isRef="61" />
+          <Parent isRef="61" />
+        </FooterBand2>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>98b0aec4d26840c9b0f82105c4ca5855</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>subReport_5</Name>
+      <PageHeight>11.69</PageHeight>
+      <PageWidth>5.68</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="65" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </subReport_5>
+    <subReport_6 Ref="66" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="1">
+        <DataBand7 Ref="67" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,0.2,4.9,0.2</ClientRectangle>
+          <Components isList="true" count="3">
+            <Text22 Ref="68" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.4,0,0.4,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,8</Font>
+              <Guid>884dcbe8dee447c5a6e40a24a1c2c05f</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text22</Name>
+              <Page isRef="66" />
+              <Parent isRef="67" />
+              <Text>مبلغ</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text22>
+            <Text7 Ref="69" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.2,0,1.2,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,8</Font>
+              <Guid>9bb61938b49648e3baa6511c2739a799</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text7</Name>
+              <Page isRef="66" />
+              <Parent isRef="67" />
+              <Text>{SumBenefits.SumValue-SumDeductions.SumValue}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text7>
+            <Text23 Ref="70" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.4,0,1.8,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,8</Font>
+              <Guid>302214c8e17e437888fd05486f6ad6f9</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text23</Name>
+              <Page isRef="66" />
+              <Parent isRef="67" />
+              <Text>ریال به حساب شما واریز میگردد</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text23>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName>SumBenefitRalation</DataRelationName>
+          <DataSourceName>SumBenefits</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Guid>6dca2b6f019e49b9972129cab90d2456</Guid>
+          <Name>DataBand7</Name>
+          <Page isRef="66" />
+          <Parent isRef="66" />
+          <Sort isList="true" count="0" />
+        </DataBand7>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>a03cbcfb9a114f2fa769eead70a25368</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>subReport_6</Name>
+      <PageHeight>11.69</PageHeight>
+      <PageWidth>5.68</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="71" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </subReport_6>
+    <subReport_7 Ref="72" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="1">
+        <DataBand6 Ref="73" type="DataBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,0.2,2.4,0.2</ClientRectangle>
+          <Components isList="true" count="2">
+            <Text19 Ref="74" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.3,0,1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,8</Font>
+              <Guid>970079fe037f4ec4be51409bf8c5426f</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text19</Name>
+              <Page isRef="72" />
+              <Parent isRef="73" />
+              <Text>جمع کسورات</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text19>
+            <Text20 Ref="75" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.1,0,1.1,0.2</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>Tahoma,8</Font>
+              <Guid>459fe8cb64ce4309a7de3460454367ba</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text20</Name>
+              <Page isRef="72" />
+              <Parent isRef="73" />
+              <Text>{SumDeductions.SumValue}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="76" type="CurrencyFormat" isKey="true">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>5</NegativePattern>
+                <PositivePattern>1</PositivePattern>
+                <Symbol />
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <VertAlignment>Center</VertAlignment>
+            </Text20>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataRelationName>SumDeductionRelation</DataRelationName>
+          <DataSourceName>SumDeductions</DataSourceName>
+          <Filters isList="true" count="0" />
+          <Guid>2c2851bdc6a04f0d8347a07bcef11100</Guid>
+          <Name>DataBand6</Name>
+          <Page isRef="72" />
+          <Parent isRef="72" />
+          <Sort isList="true" count="0" />
+        </DataBand6>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Guid>87b16f47fd704a19b5033acb64574857</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>subReport_7</Name>
+      <PageHeight>11.69</PageHeight>
+      <PageWidth>3.18</PageWidth>
+      <Report isRef="0" />
+      <Watermark Ref="77" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </subReport_7>
+  </Pages>
+  <PrinterSettings Ref="78" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>5/18/2017 5:29:07 PM</ReportChanged>
+  <ReportCreated>12/20/2014 12:47:41 PM</ReportCreated>
+  <ReportFile />
+  <ReportGuid>b7d7431a573354beb3fd1ba3ef1cfa5f</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Inches</ReportUnit>
+  <ReportVersion>2012.2.1304</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="7">
+    <Mitra Ref="79" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12</Font>
+      <Name>Mitra</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra>
+    <Mitra_x0020_bold Ref="80" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12,Bold</Font>
+      <Name>Mitra bold</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra_x0020_bold>
+    <CellHeader Ref="81" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellHeader</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellHeader>
+    <First_x0020_cell_x0020_Header Ref="82" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>First cell Header</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </First_x0020_cell_x0020_Header>
+    <CellData Ref="83" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellData>
+    <FirstCellData Ref="84" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Right</HorAlignment>
+      <Name>FirstCellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </FirstCellData>
+    <Sum Ref="85" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Left, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,14,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>Sum</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Sum>
+  </Styles>
+</StiSerializer>

@@ -1,0 +1,443 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.Personnel</div>
+    <div class="container">
+        <form id="subDetailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="Name" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Name" name="Name" value="@Name" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Surname" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Surname</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Surname" name="Surname" value="@Surname" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PersonneliNum" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PersonneliNum</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="PersonneliNum" name="PersonneliNum" value="@PersonneliNum" class="validate[custom[integer],required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="NatinoalCode" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.NationalCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="NatinoalCode" maxlength="10" name="NatinoalCode" value="@NatinoalCode" class="validate[minSize[10],maxSize[10],custom[integer],ncode] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Father" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Father</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Father" name="Father" value="@Father" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="GenderName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Gender</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="GenderName" name="GenderName" value="@GenderName" class="form-control input-sm" />
+                            <input type="hidden" id="GenderID" name="GenderID" value="@GenderID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="IDCardNo" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.IDCardNumber</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="IDCardNo" name="IDCardNo" value="@IDCardNo" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="InsuranceNo" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InsuredNumber</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="InsuranceNo" name="InsuranceNo" value="@InsuranceNo" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="AccountNo" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.AccountNo</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="AccountNo" name="AccountNo" value="@AccountNo" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="BankCardNo" class="left-aligned-label control-label col-xs-12 col-sm-4 padding-0-left padding-0-right">Lang.BankCardNo</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="BankCardNo" name="BankCardNo" value="@BankCardNo" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="Sanawat" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Sanawat</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="Sanawat" name="Sanawat" value="@Sanawat" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="IssuePlaceName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.IssuePlace</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="IssuePlaceName" name="IssuePlaceName" value="@IssuePlaceName" class="form-control input-sm" />
+                                <input type="hidden" id="IssuePlaceID" name="IssuePlaceID" value="@IssuePlaceID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newCity" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="WardName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Ward</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="WardName" name="WardName" value="@WardName" class="form-control input-sm" />
+                                <input type="hidden" id="WardID" name="WardID" value="@WardID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newWard" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="NationalityName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Nationality</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="NationalityName" name="NationalityName" value="@NationalityName" class="form-control input-sm" />
+                                <input type="hidden" id="NationalityID" name="NationalityID" value="@NationalityID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newNationality" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PostName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.OrganizationalPosition</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="PostName" name="PostName" value="@PostName" class="form-control input-sm" />
+                                <input type="hidden" id="PostID" name="PostID" value="@PostID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newPost" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="CategoryName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Category</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="CategoryName" name="CategoryName" value="@CategoryName" class="form-control input-sm" />
+                                <input type="hidden" id="CategoryID" name="CategoryID" value="@CategoryID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newCategory" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="JobName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Job</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="JobName" name="JobName" value="@JobName" class="form-control input-sm" />
+                                <input type="hidden" id="JobID" name="JobID" value="@JobID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newJob" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="InformationTypeName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InformationType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="InformationTypeName" name="InformationTypeName" value="@InformationTypeName" class="form-control input-sm" />
+                                <input type="hidden" id="InformationTypeID" name="InformationTypeID" value="@InformationTypeID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newInformationType" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="WorkPlace" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.WorkPlace</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="WorkPlace" name="WorkPlace" value="@WorkPlace" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="WorkPlaceStatusName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.WorkPlaceStatus</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="WorkPlaceStatusName" name="WorkPlaceStatusName" value="@WorkPlaceStatusName" class="form-control input-sm" />
+                                <input type="hidden" id="WorkPlaceStatusID" name="WorkPlaceStatusID" value="@WorkPlaceStatusID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newWorkPlaceStatus" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="ContractTypeName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.ContractType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="ContractTypeName" name="ContractTypeName" value="@ContractTypeName" class="form-control input-sm" />
+                                <input type="hidden" id="ContractTypeID" name="ContractTypeID" value="@ContractTypeID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newContractType" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PersonnelStatusName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.EmployeeStatus</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="PersonnelStatusName" name="PersonnelStatusName" value="@PersonnelStatusName" class="form-control input-sm" />
+                                <input type="hidden" id="PersonnelStatusID" name="PersonnelStatusID" value="@PersonnelStatusID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newPersonnelStatus" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="EmploymentTypeName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.EmploymentType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="EmploymentTypeName" name="EmploymentTypeName" value="@EmploymentTypeName" class="form-control input-sm" />
+                                <input type="hidden" id="EmploymentTypeID" name="EmploymentTypeID" value="@EmploymentTypeID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newEmploymentType" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="EducationName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DegreeHistory</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="EducationName" name="EducationName" value="@EducationName" class="form-control input-sm" />
+                                <input type="hidden" id="EducationID" name="EducationID" value="@EducationID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newEducation" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="UnTaxPersonName" class="left-aligned-label control-label col-xs-12 col-sm-5 padding-0-left padding-0-right">Lang.UnTaxPerson</label>
+                        <div class="col-xs-12 col-sm-7 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="UnTaxPersonName" name="UnTaxPersonName" value="@UnTaxPersonName" class="form-control input-sm" />
+                                <input type="hidden" id="UnTaxPersonID" name="UnTaxPersonID" value="@UnTaxPersonID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newTaxPerson" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="InsuranceTypeName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InsuranceType</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="InsuranceTypeName" name="InsuranceTypeName" value="@InsuranceTypeName" class="form-control input-sm" />
+                                <input type="hidden" id="InsuranceTypeID" name="InsuranceTypeID" value="@InsuranceTypeID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newInsuranceType" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PlaceofbirthName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PlaceOfBirth</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="PlaceofbirthName" name="PlaceofbirthName" value="@PlaceofbirthName" class="form-control input-sm" />
+                                <input type="hidden" id="PlaceofbirthID" name="PlaceofbirthID" value="@PlaceofbirthID" />
+                                <div class="input-group-btn">
+                                    <input type="button" id="newPlaceofbirth" value="..." class="btn btn-primary" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="MaritalName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Marital</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="MaritalName" name="MaritalName" value="@MaritalName" class="form-control input-sm" />
+                            <input type="hidden" id="MaritalID" name="MaritalID" value="@MaritalID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="BirthDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Birth</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="BirthDate" name="BirthDate" value="@BirthDate" class="dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="IssueDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.IssueDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="IssueDate" name="IssueDate" value="@IssueDate" class="dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="StartDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.WorkStartDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="StartDate" name="StartDate" value="@StartDate" class="dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="EndDate" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.WorkEndDate</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="EndDate" name="EndDate" value="@EndDate" class="dateSelect form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="PostCode" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.ZipCode</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="PostCode" name="PostCode" value="@PostCode" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="HomeTelNum" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.TelephoneNumber</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="HomeTelNum" name="HomeTelNum" value="@HomeTelNum" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="EmergencyNum" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.EmergencyNum</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="EmergencyNum" name="EmergencyNum" value="@EmergencyNum" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                    <div class="form-group">
+                        <label for="HomeAddress" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.HomeAddress</label>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <input type="text" id="HomeAddress" name="HomeAddress" value="@HomeAddress" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <fieldset class="additional-information">
+                        <legend>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                                    <div class="form-group">
+                                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                            <label>
+                                                <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.AdditionalInformation</span>
+                                                <input type="checkbox" id="AdditionalInformation" name="AdditionalInformation" v="@AdditionalInformation" class="ios-switch has" />
+                                                <div class="switch"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </legend>
+                        <div id="AI">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                                    <div class="form-group">
+                                        <label for="OrderDefName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.OrderDefs</label>
+                                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                                            <input type="text" id="OrderDefName" name="OrderDefName" value="@OrderDefName" class="form-control input-sm" />
+                                            <input type="hidden" id="OrderDefID" name="OrderDefID" value="@OrderDefID" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 form-group-container">
+                                    <div class="form-group">
+                                        <label for="FishDefName" class="left-aligned-label control-label col-xs-12 col-sm-6">Lang.FishDefs</label>
+                                        <div class="col-xs-12 col-sm-6 form-col-without-padding">
+                                            <input type="text" id="FishDefName" name="FishDefName" value="@FishDefName" class="form-control input-sm" />
+                                            <input type="hidden" id="FishDefID" name="FishDefID" value="@FishDefID" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

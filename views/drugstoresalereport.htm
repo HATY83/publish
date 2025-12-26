@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+</head>
+<body>
+    <div id='bar'>  </div>
+    <div class="branchname">
+        <input type="hidden" id="BranchID" name="BranchID" value="@BranchID" />
+        <label id="BranchError" class="error-title"></label>
+        <span class="choosBranchLabel">Lang.SelectBranch</span>
+    </div>
+    <div class="container-fluid">
+        <div class="row-flex">
+            <div class="child-flex">
+                <div class="col-flex">
+                    <div class="form-group">
+                        <label for='toDate' class="left-aligned-label col-xs-12 col-sm-4" style="width:fit-content;">Lang.FromDate</label>
+                        <div class="col-xs-12 col-sm-6 form-col-without-padding">
+                            <input type="text" id="fromDate" name="fromDate" value="@fromDate" class='validate[required] dateSelect form-control input-sm' />
+                        </div>
+                        <div class="col-xs-12 col-sm-2 form-col-without-padding">
+                            <input type="text" value="00:00" id="FromTime" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-flex">
+                    <div class="form-group">
+                        <label for='toDate' class="left-aligned-label col-xs-12 col-sm-4" style="width:fit-content;">Lang.ToDate</label>
+                        <div class="col-xs-12 col-sm-6 form-col-without-padding">
+                            <input type="text" id="toDate" name="toDate" value="@toDate" class='validate[required] dateSelect form-control input-sm' />
+                        </div>
+                        <div class="col-xs-12 col-sm-2 form-col-without-padding">
+                            <input type="text" value="23:59" id="ToTime" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-flex">
+                    <button type="button" id="LoadReviewReport" class="btn btn-info btn-xs">
+                        Lang.Show
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="loader-gif position-relative">
+        <img src="img/spinner.gif" />
+    </div>
+    <div class="container-fluid centered-tds handle-width" id="visitor_review_tabcontent">
+        <!--<hr style="height:3px; border-width: 2px;margin-left:20px;margin-right:20px;" />-->
+        <table id="DrugStoreSaleReport" class="table table-striped table-bordered" cellspacing="0" width="50%">
+            <thead>
+                <tr>
+                    <th>Lang.Type Lang.PreScriptions</th>
+                    <th>Lang.Num Lang.PreScriptions</th>
+                    <th>Lang.Num Lang.Drug</th>
+                    <th>Lang.Num Lang.Sanitary / Lang.Equipments</th>
+                    <th>Lang.Sale Lang.Drug</th>
+                    <th>Lang.Sale Lang.Sanitary / Lang.Equipments</th>
+                    <th>Lang.InsuranceContribution</th>
+                    <th>Lang.SecondInsuranceContribution</th>
+                    <th>Lang.Payable1 Lang.Patient</th>
+                    <th>Lang.PatientContribution</th>
+                    <th>Lang.NonInsuredItems</th>
+                    <th>Lang.Difference</th>
+                    <th>Lang.PharmacyDue</th>
+                    <th>Lang.Discount</th>
+                    <th>Lang.TaxAndVAT</th>
+                    <th>Lang.ReturnPrice</th>
+                    <th>Lang.Payable1 Lang.Patient Lang.AfterReturn</th>
+                    <th>Lang.Branch</th>
+                </tr>
+            </thead>
+            <tfoot>
+                <tr>
+                    <th>Lang.TotalS</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</body>
+</html>

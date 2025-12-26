@@ -1,0 +1,262 @@
+﻿
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.InsuranceType</div>
+    <div class="container">
+        <form id="detailForm">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="InsuranceKind" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Insurance</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="InsuranceKind" name="InsuranceKind" v="@InsuranceKind" class="chosen-select chosen-rtl form-control input-sm">
+                                <option value="0">Lang.Normaly</option>
+                                <option value="1">Lang.SecondInsuranceTypeName</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="Parent" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Parent</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Parent" name="Parent" value="@Parent" class="form-control input-sm" />
+                            <input id="ParentID" type="hidden" name="ParentID" value="@ParentID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="Title" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Name</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Title" name="Title" value="@Title" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+        <div class="form-group">
+            <label for="PersonnelName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PersonnelName</label>
+            <div class="col-xs-12 col-sm-8">
+                <input type="text" id="PersonnelName" name="PersonnelName" value="@PersonnelName" class="form-control input-sm" />
+                <input type="hidden" id="PersonnelID" name="PersonnelID" value="@PersonnelID" />
+            </div>
+        </div>
+    </div>-->
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="PersonnelName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PersonnelName</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <div class="input-group">
+                                <input type="text" id="PersonnelName" name="PersonnelName" value="@PersonnelName" class="form-control input-sm" />
+                                <input type="hidden" id="PersonnelID" name="PersonnelID" value="@PersonnelID" class="form-control input-sm" />
+                                <div class="input-group-btn">
+                                    <input type="button" class="btn input-sm btn-dark-grey" value="..." id="NewPerson" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Code</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Code" name="Code" value="@Code" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container insurance">
+                    <div class="form-group">
+                        <label for="Code" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Type</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="Type" name="Type" value="@Type" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container insurance">
+                    <div class="form-group">
+                        <label for="InsuranceTypeCode" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InsuranceTypeCode</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="InsuranceTypeCode" name="InsuranceTypeCode" value="@InsuranceTypeCode" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="DiskFileName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DiskFileName</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DiskFileName" name="DiskFileName" value="@DiskFileName" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="InsurancePercent" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.InsurancePercent</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="InsurancePercent" name="InsurancePercent" value="@InsurancePercent" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="SupplementDrugPercent" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.SupplementDrugPercent</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="SupplementDrugPercent" name="SupplementDrugPercent" value="@SupplementDrugPercent" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container secondinsurance">
+                    <div class="form-group">
+                        <label for="FreeDrugPercent" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.FreeDrugPercent</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="FreeDrugPercent" name="FreeDrugPercent" value="@FreeDrugPercent" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container secondinsurance">
+                    <div class="form-group">
+                        <label for="DifferencePercent" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.DifferencePercent</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DifferencePercent" name="DifferencePercent" value="@DifferencePercent" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>-->
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="SpecialistObligation" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Margin Lang.Specialist</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="SpecialistObligation" name="SpecialistObligation" value="@SpecialistObligation" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="SuperSpecialistObligation" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Margin Lang.SuperSpecialist</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="SuperSpecialistObligation" name="SuperSpecialistObligation" value="@SuperSpecialistObligation" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="DentistObligation" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Margin Lang.Dentist</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="DentistObligation" name="DentistObligation" value="@DentistObligation" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="MidwifeObligation" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Margin Lang.Midwife</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="MidwifeObligation" name="MidwifeObligation" value="@MidwifeObligation" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="PublicObligation" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Margin Lang.Public</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="PublicObligation" name="PublicObligation" value="@PublicObligation" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="IncurableObligation" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Margin Lang.Incurable</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="IncurableObligation" name="IncurableObligation" value="@IncurableObligation" class="validate[custom[integer]] monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <label for="TechnicalRightObligation" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Margin Lang.PharmacyDue</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="TechnicalRightObligation" name="TechnicalRightObligation" value="@TechnicalRightObligation" class="percent monetary form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container secondinsurance">
+                    <div class="form-group">
+                        <label for="SecondInsuranceRange" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.AppliedTo</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <select id="SecondInsuranceRange" name="SecondInsuranceRange" v="@SecondInsuranceRange" class="chosen-select chosen-rtl form-control input-sm">
+                                <option value="0">Lang.All Lang.Drugs</option>
+                                <option value="1">Lang.InsuranceDrugs</option>
+                                <option value="2">Lang.FreeDrugs</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container">
+                    <div class="form-group">
+                        <div class="col-sm-4">&nbsp;</div>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <label class="pull-left-sm pull-left-md pull-left-lg">
+                                <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.Enabled</span>
+                                <input type="checkbox" id="Enabled" name="Enabled" v="@Enabled" class="ios-switch" />
+                                <div class="switch"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container insurance">
+                    <div class="form-group">
+                        <div class="col-sm-4">&nbsp;</div>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <label class="pull-left-sm pull-left-md pull-left-lg">
+                                <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.PercentEditable</span>
+                                <input type="checkbox" id="Editable" name="Editable" v="@Editable" class="ios-switch" />
+                                <div class="switch"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container CreateInDocDiv insurance">
+                    <div class="form-group">
+                        <div class="col-sm-4">&nbsp;</div>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <label class="pull-left-sm pull-left-md pull-left-lg">
+                                <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.IsAllowedToDrugReplacement</span>
+                                <input type="checkbox" id="IsAllowedToDrugReplacement" name="IsAllowedToDrugReplacement" v="@IsAllowedToDrugReplacement" class="ios-switch" />
+                                <div class="switch"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 form-group-container insurance">
+                    <div class="form-group">
+                        <div class="col-sm-4">&nbsp;</div>
+                        <div class="col-xs-12 col-sm-8 form-col-without-padding">
+                            <label class="pull-left-sm pull-left-md pull-left-lg">
+                                <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.NoTechnicalRight</span>
+                                <input type="checkbox" id="NoTechnicalRight" name="NoTechnicalRight" v="@NoTechnicalRight" class="ios-switch" />
+                                <div class="switch"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 form-group-container">
+                    <div class="form-group">
+                        <label for="Comments" class="left-aligned-label control-label col-xs-12 col-one">Lang.Comments</label>
+                        <div class="col-xs-12 col-eleven form-col-without-padding">
+                            <textarea id="Comments" name="Comments" class="form-control" rows="1">@Comments</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

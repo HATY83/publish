@@ -1,0 +1,92 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+<body>
+    <div class="popupTitle">Lang.Patient</div>
+    <div class="container">
+        <form id="subDetailForm2">
+            <div class="row">
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <input type="hidden" id="ID" name="ID" value="@ID" />
+                        <label for="PatientName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.NameAndLastName</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="PatientName" name="PatientName" value="@PatientName" class="validate[required] form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="PatientNationalCode" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.NationalCode</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="PatientNationalCode" name="PatientNationalCode" value="@PatientNationalCode" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="PatientMobile" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Mobile</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <input type="text" id="PatientMobile" name="PatientMobile" value="@PatientMobile" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="PersonnelName" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.PersonnelName</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <div class="input-group">
+                                <input type="text" id="PersonnelName" name="PersonnelName" value="@PersonnelName" class="form-control input-sm" />
+                                <input type="hidden" id="PersonnelID" name="PersonnelID" value="@PersonnelID" class="form-control input-sm" />
+                                <div class="input-group-btn">
+                                    <input type="button" class="btn input-sm btn-dark-grey" value="..." id="NewPerson" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-2 form-group-container">
+                    <div class="form-group">
+                        <label for="PatientAddress" class="left-aligned-label control-label col-xs-12 col-sm-4">Lang.Address</label>
+                        <div class="col-xs-12 col-sm-8">
+                            <textarea id="PatientAddress" name="PatientAddress" value="@PatientAddress" rows="3" class="form-control input-sm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-10 col-md-6 col-md-offset-4 form-group-container">
+                    <div class="form-group">
+                        <label class="pull-left-sm pull-left-md">
+                            <span class="control-label left-aligned-label padding-0-left padding-0-right">Lang.Incurable</span>
+                            <input type="checkbox" id="IncurablePatient" name="IncurablePatient" v="@IncurablePatient" class="ios-switch" />
+                            <div class="switch" style="margin: 0px !important"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-10-bottom">
+                <div class="col-xs-12">
+                    <div class="compact detail scroll-y" style="max-height: 200px;">
+                        <div class="dummyth"><div></div></div>
+                        <table id="tableStoreDraft" class="full-width awesome-table table-with-border headerfixed">
+                            <tr class='th'>
+                                <td class="width-30 align-center"><div>Lang.Row</div></td>
+                                <td class="width-100 align-center"><div>Lang.FactorNo</div></td>
+                                <td class="width-100 align-center"><div>Lang.FactorDate</div></td>
+                                <td class="width-200 align-center"><div>Lang.CommodityName</div></td>
+                                <td class="width-90 align-center"><div>Lang.NumOrValue</div></td>
+                                <td class="align-center"><div>Lang.Comments</div></td>
+                            </tr>
+                            <tr style="height:28px"></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

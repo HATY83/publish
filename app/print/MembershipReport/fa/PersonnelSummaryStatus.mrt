@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer type="Flex" version="1.02" application="StiReport">
+  <Dictionary type="Dictionary" isKey="true" Ref="1">
+    <BusinessObjects isList="true" count="0"/>
+    <Databases isList="true" count="0"/>
+    <DataSources isList="true" count="2">
+      <Memberships type="DataTableSource" isKey="true" Ref="2">
+        <Alias>Memberships</Alias>
+        <Columns isList="true" count="5">
+          <value>ID,System.Int32</value>
+          <value>PersonnelName,System.String</value>
+          <value>FundName,System.String</value>
+          <value>TotalPaied,System.Decimal</value>
+          <value>MonthlyPay,System.Decimal</value>
+        </Columns>
+        <Dictionary isRef="1"/>
+        <Name>Memberships</Name>
+        <NameInSource>Tables.Memberships</NameInSource>
+      </Memberships>
+      <MembershipItems type="DataTableSource" isKey="true" Ref="3">
+        <Alias>MembershipItems</Alias>
+        <Columns isList="true" count="5">
+          <value>MembershipID,System.Int32</value>
+          <value>PayMonth,System.Int32</value>
+          <value>PayYear,System.Int32</value>
+          <value>PayAmount,System.Decimal</value>
+          <value>PayMonthName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1"/>
+        <Name>MembershipItems</Name>
+        <NameInSource>Tables.MembershipItems</NameInSource>
+      </MembershipItems>
+    </DataSources>
+    <Relations isList="true" count="1">
+      <RelationMembershipMembershipItems type="DataRelation" isKey="true" Ref="4">
+        <Alias>RelationMembershipMembershipItems</Alias>
+        <ChildColumns isList="true" count="1">
+          <value>MembershipID</value>
+        </ChildColumns>
+        <ChildSource isRef="3"/>
+        <Dictionary isRef="1"/>
+        <Name>RelationMembershipMembershipItems</Name>
+        <NameInSource>RelationMembershipMembershipItems</NameInSource>
+        <ParentColumns isList="true" count="1">
+          <value>ID</value>
+        </ParentColumns>
+        <ParentSource isRef="2"/>
+      </RelationMembershipMembershipItems>
+    </Relations>
+    <Report isRef="0"/>
+    <Variables isList="true" count="4">
+      <value>,Year,Year,System.Int32,_x0031_394,False,False</value>
+      <value>,Month,Month,System.String,اردیبهشت,False,False</value>
+      <value>,ReportTitle,ReportTitle,System.String,,False,False</value>
+      <value>,Today,Today,System.String,_x0031_399_x002F_4_x002F_17,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0"/>
+  <MetaTags isList="true" count="0"/>
+  <Pages isList="true" count="1">
+    <Page1 type="Page" isKey="true" Ref="5">
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="4">
+        <DataBand1 type="DataBand" isKey="true" Ref="6">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.2,7.49,1.2</ClientRectangle>
+          <Components isList="true" count="8">
+            <Text2 type="Text" isKey="true" Ref="7">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.3,0.1,1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,14</Font>
+              <Guid>f3352123ad23434c8f15d680e9b48ed1</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="5"/>
+              <Parent isRef="6"/>
+              <Text>: عنوان صندوق</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text2>
+            <Text1 type="Text" isKey="true" Ref="8">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.1,0.1,2.2,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,12</Font>
+              <Guid>48879a32e7a64a69a9e4123e4a7ff10b</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="5"/>
+              <Parent isRef="6"/>
+              <Text>{Memberships.FundName}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text1>
+            <Text3 type="Text" isKey="true" Ref="9">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2,0.1,1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,14</Font>
+              <Guid>c245e5909ef4487b8db0fa895417dda4</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text3</Name>
+              <Page isRef="5"/>
+              <Parent isRef="6"/>
+              <Text>: پرسنل</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text3>
+            <Text4 type="Text" isKey="true" Ref="10">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.4,0.1,1.6,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,12</Font>
+              <Guid>5b06279f2a7742d8a8b368ec3eb1a264</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text4</Name>
+              <Page isRef="5"/>
+              <Parent isRef="6"/>
+              <Text>{Memberships.PersonnelName}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text4>
+            <Text5 type="Text" isKey="true" Ref="11">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>6.3,0.7,1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,14</Font>
+              <Guid>810b3b501954420f8371b105d914169f</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text5</Name>
+              <Page isRef="5"/>
+              <Parent isRef="6"/>
+              <Text>: پرداختی ماهیانه</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text5>
+            <Text6 type="Text" isKey="true" Ref="12">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.1,0.7,2.2,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,12</Font>
+              <Guid>3e3cf2cba921485088e12e7791274a3c</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text6</Name>
+              <Page isRef="5"/>
+              <Parent isRef="6"/>
+              <Text>{Memberships.MonthlyPay}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat type="CurrencyFormat" isKey="true" Ref="13">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>0</NegativePattern>
+                <PositivePattern>0</PositivePattern>
+                <Symbol/>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text6>
+            <Text7 type="Text" isKey="true" Ref="14">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2,0.7,1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,14</Font>
+              <Guid>64095e5debf440fbb506c6cbb89e3fab</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text7</Name>
+              <Page isRef="5"/>
+              <Parent isRef="6"/>
+              <Text>: موجودی</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text7>
+            <Text8 type="Text" isKey="true" Ref="15">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.4,0.7,1.6,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,12</Font>
+              <Guid>76d82e7fa57e44e59c1404057bc0cc73</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text8</Name>
+              <Page isRef="5"/>
+              <Parent isRef="6"/>
+              <Text>{Memberships.TotalPaied}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat type="CurrencyFormat" isKey="true" Ref="16">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>0</NegativePattern>
+                <PositivePattern>0</PositivePattern>
+                <Symbol/>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text8>
+          </Components>
+          <Conditions isList="true" count="0"/>
+          <DataSourceName>Memberships</DataSourceName>
+          <Filters isList="true" count="0"/>
+          <Name>DataBand1</Name>
+          <Page isRef="5"/>
+          <Parent isRef="5"/>
+          <Sort isList="true" count="0"/>
+        </DataBand1>
+        <HeaderBand1 type="HeaderBand" isKey="true" Ref="17">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,1.8,7.49,0.3</ClientRectangle>
+          <Components isList="true" count="4">
+            <Text13 type="Text" isKey="true" Ref="18">
+              <Border>Top, Left, Right;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>5.6,0,1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,14</Font>
+              <Guid>8eb48bb49c8045e0afe44ae90a2718ee</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text13</Name>
+              <Page isRef="5"/>
+              <Parent isRef="17"/>
+              <Text>ردیف</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text13>
+            <Text14 type="Text" isKey="true" Ref="19">
+              <Border>Top, Left, Right;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.4,0,1.2,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,14</Font>
+              <Guid>f73006a2536f430b8d6a15a3c8ba09d0</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text14</Name>
+              <Page isRef="5"/>
+              <Parent isRef="17"/>
+              <Text>سال پرداخت</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text14>
+            <Text15 type="Text" isKey="true" Ref="20">
+              <Border>Top, Left, Right;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.8,0,2.4,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,14</Font>
+              <Guid>f1b06eb9df59417e835aa20e8919d11d</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text15</Name>
+              <Page isRef="5"/>
+              <Parent isRef="17"/>
+              <Text>مبلغ پرداختی</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text15>
+            <Text9 type="Text" isKey="true" Ref="21">
+              <Border>Top, Left, Right;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.2,0,1.2,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,14</Font>
+              <Guid>4480188b08a3df22f04828d1beb4f841</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text9</Name>
+              <Page isRef="5"/>
+              <Parent isRef="17"/>
+              <Text>ماه پرداخت</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text9>
+          </Components>
+          <Conditions isList="true" count="0"/>
+          <Name>HeaderBand1</Name>
+          <Page isRef="5"/>
+          <Parent isRef="5"/>
+        </HeaderBand1>
+        <DataBand2 type="DataBand" isKey="true" Ref="22">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,2.5,7.49,7.3</ClientRectangle>
+          <Components isList="true" count="4">
+            <Text16 type="Text" isKey="true" Ref="23">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.8,0,2.4,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,12</Font>
+              <Guid>bf604aec0f4946d190591e0827b5303b</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text16</Name>
+              <Page isRef="5"/>
+              <Parent isRef="22"/>
+              <Text>{MembershipItems.PayAmount}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat type="CurrencyFormat" isKey="true" Ref="24">
+                <DecimalDigits>0</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>0</NegativePattern>
+                <PositivePattern>0</PositivePattern>
+                <Symbol/>
+                <UseLocalSetting>False</UseLocalSetting>
+              </TextFormat>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text16>
+            <Text17 type="Text" isKey="true" Ref="25">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>5.6,0,1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,12</Font>
+              <Guid>78cc7c0b590d4140881309ab5c0f9478</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text17</Name>
+              <Page isRef="5"/>
+              <Parent isRef="22"/>
+              <Text>{Line}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text17>
+            <Text18 type="Text" isKey="true" Ref="26">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>4.4,0,1.2,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,12</Font>
+              <Guid>5461f552941147a8a932e1a11c7e80d4</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text18</Name>
+              <Page isRef="5"/>
+              <Parent isRef="22"/>
+              <Text>{MembershipItems.PayYear}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text18>
+            <Text10 type="Text" isKey="true" Ref="27">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.2,0,1.2,0.3</ClientRectangle>
+              <Conditions isList="true" count="0"/>
+              <Font>B Mitra,12</Font>
+              <Guid>a9c5d35aa45a5567a32128d20d5f60f5</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text10</Name>
+              <Page isRef="5"/>
+              <Parent isRef="22"/>
+              <Text>{MembershipItems.PayMonthName}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text10>
+          </Components>
+          <Conditions isList="true" count="0"/>
+          <DataSourceName>MembershipItems</DataSourceName>
+          <Filters isList="true" count="0"/>
+          <MasterComponent isRef="6"/>
+          <Name>DataBand2</Name>
+          <Page isRef="5"/>
+          <Parent isRef="5"/>
+          <Sort isList="true" count="0"/>
+        </DataBand2>
+        <FooterBand1 type="FooterBand" isKey="true" Ref="28">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,10.2,7.49,0.3</ClientRectangle>
+          <Components isList="true" count="0"/>
+          <Conditions isList="true" count="0"/>
+          <Name>FooterBand1</Name>
+          <Page isRef="5"/>
+          <Parent isRef="5"/>
+        </FooterBand1>
+      </Components>
+      <ComponentStyle>Mitra</ComponentStyle>
+      <Conditions isList="true" count="0"/>
+      <Guid>9ba2de40c5bc4d3782b6f0690c669420</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>Page1</Name>
+      <PageHeight>11.69</PageHeight>
+      <PageWidth>8.27</PageWidth>
+      <PaperSize>A4</PaperSize>
+      <Report isRef="0"/>
+      <RightToLeft>True</RightToLeft>
+      <Watermark type="Stimulsoft.Report.Components.StiWatermark" isKey="true" Ref="29">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+  </Pages>
+  <PrinterSettings type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" Ref="30"/>
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>07/07/2020 02:53:04 PM</ReportChanged>
+  <ReportCreated>12/20/2014 12:47:41 PM</ReportCreated>
+  <ReportFile/>
+  <ReportGuid>724fae8b02a2052ca59f28cce7e5c259</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Inches</ReportUnit>
+  <ReportVersion>2012.2.1304</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="7">
+    <Mitra type="Stimulsoft.Report.StiStyle" isKey="true" Ref="31">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0"/>
+      <Font>B Mitra,12</Font>
+      <Name>Mitra</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra>
+    <Mitra_x0020_bold type="Stimulsoft.Report.StiStyle" isKey="true" Ref="32">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0"/>
+      <Font>B Mitra,12,Bold</Font>
+      <Name>Mitra bold</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra_x0020_bold>
+    <CellHeader type="Stimulsoft.Report.StiStyle" isKey="true" Ref="33">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0"/>
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellHeader</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellHeader>
+    <First_x0020_cell_x0020_Header type="Stimulsoft.Report.StiStyle" isKey="true" Ref="34">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0"/>
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>First cell Header</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </First_x0020_cell_x0020_Header>
+    <CellData type="Stimulsoft.Report.StiStyle" isKey="true" Ref="35">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0"/>
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellData>
+    <FirstCellData type="Stimulsoft.Report.StiStyle" isKey="true" Ref="36">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0"/>
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Right</HorAlignment>
+      <Name>FirstCellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </FirstCellData>
+    <Sum type="Stimulsoft.Report.StiStyle" isKey="true" Ref="37">
+      <Border>Left, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0"/>
+      <Font>B Mitra,14,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>Sum</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Sum>
+  </Styles>
+</StiSerializer>

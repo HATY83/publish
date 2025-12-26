@@ -1,0 +1,1559 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="37">
+      <FishView Ref="2" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FishView</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="29">
+          <value>ID,System.Int32</value>
+          <value>PersonnelID,System.Int32</value>
+          <value>OrderID,System.Int32</value>
+          <value>FishDefID,System.Int32</value>
+          <value>Status,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>FishMonth,System.Int32</value>
+          <value>DateJalali,System.String</value>
+          <value>PersonnelName,System.String</value>
+          <value>FishDefName,System.String</value>
+          <value>OrderName,System.String</value>
+          <value>InsuranceWork,System.Decimal</value>
+          <value>DayWage,System.Decimal</value>
+          <value>InsuranceWage,System.Decimal</value>
+          <value>IncludedBenefit,System.Decimal</value>
+          <value>IncludedWage,System.Decimal</value>
+          <value>TotalIncludedUnIncluded,System.Decimal</value>
+          <value>InsuranceWorker,System.Decimal</value>
+          <value>InsurancePrice,System.Decimal</value>
+          <value>TotalPayed,System.Decimal</value>
+          <value>PasportNo,System.String</value>
+          <value>NationalCode,System.String</value>
+          <value>Father,System.String</value>
+          <value>InsuranceNo,System.String</value>
+          <value>Job,System.String</value>
+          <value>StartDateJalali,System.String</value>
+          <value>EndDateJalali,System.String</value>
+          <value>AccountNo,System.String</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>b7f4ce48c98f48c78ff4f52a362da39f</Guid>
+        <Name>FishView</Name>
+      </FishView>
+      <Personnel Ref="3" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>Personnel</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="119">
+          <value>AccountNo,System.String</value>
+          <value>AccountTypeID,System.Int32</value>
+          <value>AdditionalInformation,System.Boolean</value>
+          <value>AttendanceCode,System.Int32</value>
+          <value>BankCardNo,System.String</value>
+          <value>Bedridden,System.Boolean</value>
+          <value>BirthDate,System.DateTime</value>
+          <value>BirthDateJalali,System.String</value>
+          <value>CategoryID,System.Int32</value>
+          <value>CategoryName,System.String</value>
+          <value>CellNumber1,System.String</value>
+          <value>CellNumber2,System.Int32</value>
+          <value>ChartID,System.Int32</value>
+          <value>CheckCredit,System.Decimal</value>
+          <value>Code,System.String</value>
+          <value>Coding,System.String</value>
+          <value>Comments,System.String</value>
+          <value>CooperationTypeID,System.Int32</value>
+          <value>CooperationTypeName,System.String</value>
+          <value>DarsadJanbaziID,System.Int32</value>
+          <value>DegreeFieldID,System.Int32</value>
+          <value>DepartmentID,System.Int32</value>
+          <value>DiscountPercent,System.Decimal</value>
+          <value>EducationID,System.Int32</value>
+          <value>EducationLevelID,System.Int32</value>
+          <value>EducationLevelName,System.String</value>
+          <value>EducationName,System.String</value>
+          <value>Email,System.String</value>
+          <value>EmergencyAddress,System.String</value>
+          <value>EmergencyNum,System.Int32</value>
+          <value>EmployeeStatusID,System.Int32</value>
+          <value>EmployeeStatusName,System.String</value>
+          <value>EmploymentDate,System.DateTime</value>
+          <value>EmploymentDateJalali,System.String</value>
+          <value>EmploymentTypeID,System.Int32</value>
+          <value>EmploymentTypeName,System.String</value>
+          <value>Enabled,System.Boolean</value>
+          <value>EndDate,System.DateTime</value>
+          <value>EndDateJalali,System.String</value>
+          <value>Father,System.String</value>
+          <value>Floor,System.Decimal</value>
+          <value>GallantryLevelID,System.Int32</value>
+          <value>GallantryLevelName,System.String</value>
+          <value>GallantryStatusID,System.Int32</value>
+          <value>GallantryStatusName,System.String</value>
+          <value>GenderID,System.Int32</value>
+          <value>GenderName,System.String</value>
+          <value>GetMessage,System.Boolean</value>
+          <value>HomeAddress,System.String</value>
+          <value>HomeTelNum,System.String</value>
+          <value>ID,System.Int32</value>
+          <value>IDCardNo,System.String</value>
+          <value>IDCardSerial,System.String</value>
+          <value>InsuranceNo,System.String</value>
+          <value>InsuranceOrganizationID,System.Int32</value>
+          <value>InsuranceOrganizationName,System.String</value>
+          <value>InsuranceTypeID,System.Int32</value>
+          <value>InsuranceTypeName,System.String</value>
+          <value>IsarTypeID,System.Int32</value>
+          <value>IssueDate,System.DateTime</value>
+          <value>IssueDateJalali,System.String</value>
+          <value>IssuePlaceID,System.Int32</value>
+          <value>IssuePlaceName,System.String</value>
+          <value>JobCategoryID,System.Int32</value>
+          <value>JobCategoryName,System.String</value>
+          <value>JobID,System.Int32</value>
+          <value>JobName,System.String</value>
+          <value>KPercent,System.Double</value>
+          <value>MaritalID,System.Int32</value>
+          <value>MaritalName,System.String</value>
+          <value>MarriageDate,System.DateTime</value>
+          <value>MarriageDateJalali,System.String</value>
+          <value>MaxCredit,System.Decimal</value>
+          <value>MilitaryStatusID,System.Int32</value>
+          <value>MilitaryStatusName,System.String</value>
+          <value>ModateEsaratID,System.Int32</value>
+          <value>ModateKhedmatID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>NatinoalCode,System.String</value>
+          <value>NationalityID,System.Int32</value>
+          <value>NationalityName,System.String</value>
+          <value>Nature,System.Int32</value>
+          <value>NumChildren,System.Int32</value>
+          <value>NumDependants,System.Int32</value>
+          <value>Oncall,System.Boolean</value>
+          <value>PCoding,System.String</value>
+          <value>Person,System.String</value>
+          <value>PersonnelGroupID,System.Int32</value>
+          <value>PersonnelGroupName,System.String</value>
+          <value>PersonneliNum,System.String</value>
+          <value>PIdentify,System.String</value>
+          <value>PlaceofbirthID,System.Int32</value>
+          <value>PlaceofbirthName,System.String</value>
+          <value>PostCode,System.String</value>
+          <value>PostID,System.Int32</value>
+          <value>PostName,System.String</value>
+          <value>RetirementDate,System.DateTime</value>
+          <value>RetirementDateJalali,System.String</value>
+          <value>Source,System.Int32</value>
+          <value>SpecialtyID,System.Int32</value>
+          <value>SpecialtyName,System.String</value>
+          <value>StartDate,System.DateTime</value>
+          <value>StartDateJalali,System.String</value>
+          <value>Surname,System.String</value>
+          <value>SyncVer,System.Int64</value>
+          <value>TaxPercent,System.Double</value>
+          <value>Teacher,System.Boolean</value>
+          <value>Type,System.Int32</value>
+          <value>UnTaxPersonID,System.Int32</value>
+          <value>UnTaxPersonName,System.String</value>
+          <value>Url,System.String</value>
+          <value>WardID,System.Int32</value>
+          <value>WardName,System.String</value>
+          <value>WorkGroup,System.Int32</value>
+          <value>Remain,System.Decimal</value>
+          <value>NotPassedChecks,System.Int32</value>
+          <value>FullName,System.String</value>
+          <value>FullAddressAndIdentity,System.String</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>fdd1bd248c884e92b4804a570a111094</Guid>
+        <Name>Personnel</Name>
+      </Personnel>
+      <FWorkDays Ref="4" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FWorkDays</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>200531207a1f4ae3af8e8712aa094dec</Guid>
+        <Name>FWorkDays</Name>
+      </FWorkDays>
+      <FMOverTime Ref="5" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FMOverTime</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>e9fd22005b364fb7b40f0614cfaa4d8b</Guid>
+        <Name>FMOverTime</Name>
+      </FMOverTime>
+      <FMonthWage Ref="6" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FMonthWage</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>a3aaec0ea1c14e42afa609413a715b93</Guid>
+        <Name>FMonthWage</Name>
+      </FMonthWage>
+      <FHMaskan Ref="7" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FHMaskan</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>78f861f08b5c4918a818dca42a364df0</Guid>
+        <Name>FHMaskan</Name>
+      </FHMaskan>
+      <FHOwlad Ref="8" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FHOwlad</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>131b7a8ed8c04bdf95695b68721039dd</Guid>
+        <Name>FHOwlad</Name>
+      </FHOwlad>
+      <FOverTimeWage Ref="9" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FOverTimeWage</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>93a22374618841ae8700d66d4840a2a8</Guid>
+        <Name>FOverTimeWage</Name>
+      </FOverTimeWage>
+      <FMissionsDays Ref="10" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FMissionsDays</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>c04883fdf86546e98082e53780e271f0</Guid>
+        <Name>FMissionsDays</Name>
+      </FMissionsDays>
+      <FMDelay Ref="11" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FMDelay</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>04df4023d4f542eb872348c81da25c69</Guid>
+        <Name>FMDelay</Name>
+      </FMDelay>
+      <FDayWage Ref="12" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FDayWage</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>f850d340b51b4d36a72fcda3ec2ddf01</Guid>
+        <Name>FDayWage</Name>
+      </FDayWage>
+      <FBon Ref="13" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FBon</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>99d8f505394c4d0baea4975a80d9f517</Guid>
+        <Name>FBon</Name>
+      </FBon>
+      <FOtherBenefits Ref="14" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FOtherBenefits</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>05668dba64534cb781a789c297b9a322</Guid>
+        <Name>FOtherBenefits</Name>
+      </FOtherBenefits>
+      <FEncouragement Ref="15" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FEncouragement</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>fc864828311a42d588a7f6a1da143448</Guid>
+        <Name>FEncouragement</Name>
+      </FEncouragement>
+      <FHService Ref="16" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FHService</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>6e0f97891db74b4cb89775073c478fb0</Guid>
+        <Name>FHService</Name>
+      </FHService>
+      <FHMission Ref="17" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FHMission</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>c8e0b950912c4ad3b1b49caea161b8f4</Guid>
+        <Name>FHMission</Name>
+      </FHMission>
+      <FReward Ref="18" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FReward</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>e5e4aa315a9f4db18ccb12b001cac063</Guid>
+        <Name>FReward</Name>
+      </FReward>
+      <FSanawat Ref="19" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FSanawat</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>62f07a2e56284a6592237059bf300013</Guid>
+        <Name>FSanawat</Name>
+      </FSanawat>
+      <FMosaedeh Ref="20" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FMosaedeh</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>b81c716612634611bd37c709f3dc0aa5</Guid>
+        <Name>FMosaedeh</Name>
+      </FMosaedeh>
+      <FInsurance1 Ref="21" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FInsurance1</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>018d33d4e773459da9daa5086c573549</Guid>
+        <Name>FInsurance1</Name>
+      </FInsurance1>
+      <FKasreKarfarma Ref="22" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FKasreKarfarma</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>721d8c776d4a44af949a2e0e10f6f5a9</Guid>
+        <Name>FKasreKarfarma</Name>
+      </FKasreKarfarma>
+      <FLoan Ref="23" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FLoan</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>9569bc8b4dac449dbc489afaa1dec688</Guid>
+        <Name>FLoan</Name>
+      </FLoan>
+      <FMembership Ref="24" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FMembership</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>8384cfab25af4bae9fa950e3c2e19cd5</Guid>
+        <Name>FMembership</Name>
+      </FMembership>
+      <FTax Ref="25" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FTax</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>4bddc325dd224663b94b0e568e28e138</Guid>
+        <Name>FTax</Name>
+      </FTax>
+      <FDelayPrice Ref="26" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FDelayPrice</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>d2b9eb3abf9d4837808429a590f42f11</Guid>
+        <Name>FDelayPrice</Name>
+      </FDelayPrice>
+      <FReprimand Ref="27" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FReprimand</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>acb2e215b6974cdd9a606fbfcac63196</Guid>
+        <Name>FReprimand</Name>
+      </FReprimand>
+      <FTotalDeduction Ref="28" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FTotalDeduction</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>04e01cc52a9d400a826d621cf72740b4</Guid>
+        <Name>FTotalDeduction</Name>
+      </FTotalDeduction>
+      <FTotalPrice Ref="29" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FTotalPrice</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>463b29aacd9b493babae1e9d9bd5ed28</Guid>
+        <Name>FTotalPrice</Name>
+      </FTotalPrice>
+      <FTotalPaied Ref="30" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FTotalPaied</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>192097c403cf46a4b9840816e94fbad5</Guid>
+        <Name>FTotalPaied</Name>
+      </FTotalPaied>
+      <FHMembership Ref="31" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FHMembership</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>fe5a142baea547c087e749229cefb520</Guid>
+        <Name>FHMembership</Name>
+      </FHMembership>
+      <FTotalPayed Ref="32" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>FTotalPayed</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>e0d1fe4a73114c28ad596d14b497fa40</Guid>
+        <Name>FTotalPayed</Name>
+      </FTotalPayed>
+      <fishValueFunctions Ref="33" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>fishValueFunctions</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>1456e75de3954985a87a259118af9b08</Guid>
+        <Name>fishValueFunctions</Name>
+      </fishValueFunctions>
+      <fishValueBenefits Ref="34" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>fishValueBenefits</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>908926c318214dcb813e48082bd47ad4</Guid>
+        <Name>fishValueBenefits</Name>
+      </fishValueBenefits>
+      <fishValueDeductions Ref="35" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>fishValueDeductions</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>FieldName,System.String</value>
+          <value>FieldTitle,System.String</value>
+          <value>DecimalPlaces,System.Int32</value>
+          <value>ID,System.Int32</value>
+          <value>FishID,System.Int32</value>
+          <value>FishDefFieldID,System.Int32</value>
+          <value>Value,System.Decimal</value>
+          <value>FishMonth,System.Int32</value>
+          <value>FishYear,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>c24c3ae40b7b436ab2b7f7ca72ea3ec1</Guid>
+        <Name>fishValueDeductions</Name>
+      </fishValueDeductions>
+      <CompanyName Ref="36" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>CompanyName</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="10">
+          <value>ID,System.Int32</value>
+          <value>Name,System.String</value>
+          <value>Display,System.String</value>
+          <value>Type,System.Int32</value>
+          <value>Value,System.String</value>
+          <value>Hidden,System.Boolean</value>
+          <value>Section,System.Int32</value>
+          <value>DisplayValue,System.String</value>
+          <value>ProgramID,System.Int32</value>
+          <value>AppName,System.String</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>8138a09ce1314a708efc22930656ce0c</Guid>
+        <Name>CompanyName</Name>
+      </CompanyName>
+      <SumBenefits Ref="37" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>SumBenefits</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="1">
+          <value>Data,System.Decimal</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>e516948fa8d04b088a84c629b6f64885</Guid>
+        <Name>SumBenefits</Name>
+      </SumBenefits>
+      <SumDeductions Ref="38" type="Stimulsoft.Report.Dictionary.StiBusinessObject" isKey="true">
+        <Alias>SumDeductions</Alias>
+        <BusinessObjects isList="true" count="0" />
+        <Category />
+        <Columns isList="true" count="1">
+          <value>Data,System.Decimal</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Guid>2685e04a1d10425691533c493cb4938b</Guid>
+        <Name>SumDeductions</Name>
+      </SumDeductions>
+    </BusinessObjects>
+    <Databases isList="true" count="0" />
+    <DataSources isList="true" count="0" />
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Variables isList="true" count="1">
+      <value>,Today,Today,System.String,_x0031_394_x002F_3_x002F_25,False,False</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="1">
+    <Page1 Ref="39" type="Page" isKey="true">
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="12">
+        <Text10 Ref="40" type="Text" isKey="true">
+          <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>1.8,5.8,0.8,0.4</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,9,Bold</Font>
+          <Guid>a6bb878b809e4f91b65d0d2bcb91aa0e</Guid>
+          <HorAlignment>Center</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text10</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+          <Text>{SumBenefits.Data}</Text>
+          <TextBrush>Black</TextBrush>
+          <TextFormat Ref="41" type="CurrencyFormat" isKey="true">
+            <DecimalDigits>0</DecimalDigits>
+            <GroupSeparator>,</GroupSeparator>
+            <NegativePattern>5</NegativePattern>
+            <PositivePattern>1</PositivePattern>
+            <Symbol />
+            <UseLocalSetting>False</UseLocalSetting>
+          </TextFormat>
+          <VertAlignment>Center</VertAlignment>
+        </Text10>
+        <Text22 Ref="42" type="Text" isKey="true">
+          <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.2,5.8,0.7,0.4</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,9,Bold</Font>
+          <Guid>c4438189036541aeb7cead0e0caec2fc</Guid>
+          <HorAlignment>Center</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text22</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+          <Text>{SumDeductions.Data}</Text>
+          <TextBrush>Black</TextBrush>
+          <TextFormat Ref="43" type="CurrencyFormat" isKey="true">
+            <DecimalDigits>0</DecimalDigits>
+            <GroupSeparator>,</GroupSeparator>
+            <NegativePattern>5</NegativePattern>
+            <PositivePattern>1</PositivePattern>
+            <Symbol />
+            <UseLocalSetting>False</UseLocalSetting>
+          </TextFormat>
+          <VertAlignment>Center</VertAlignment>
+        </Text22>
+        <Text12 Ref="44" type="Text" isKey="true">
+          <Border>All;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.2,5.4,4.7,0.3</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,9,Bold</Font>
+          <Guid>3ec41d4d939001e34f2eb362f5113964</Guid>
+          <HorAlignment>Center</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text12</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+          <Text>مبلغ {SumBenefits.Data-SumDeductions.Data} ریال به حساب {Personnel.AccountNo} واریز خواهد گردید</Text>
+          <TextBrush>Black</TextBrush>
+          <VertAlignment>Center</VertAlignment>
+        </Text12>
+        <Text21 Ref="45" type="Text" isKey="true">
+          <Border>Top, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>2.6,5.8,1,0.4</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,9,Bold</Font>
+          <Guid>96182a51e94f1f05809bb42b12c0bebe</Guid>
+          <HorAlignment>Center</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text21</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+          <Text>جمع حقوق و مزایا</Text>
+          <TextBrush>Black</TextBrush>
+          <VertAlignment>Center</VertAlignment>
+        </Text21>
+        <Text25 Ref="46" type="Text" isKey="true">
+          <Border>Top, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0.9,5.8,0.9,0.4</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Font>B Mitra,9,Bold</Font>
+          <Guid>36ebe541f5cabf2f8e86b42b12c1d0fc</Guid>
+          <HorAlignment>Center</HorAlignment>
+          <Margins>0,0,0,0</Margins>
+          <Name>Text25</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+          <Text>جمع کسورات</Text>
+          <TextBrush>Black</TextBrush>
+          <VertAlignment>Center</VertAlignment>
+        </Text25>
+        <ReportTitleBand1 Ref="47" type="ReportTitleBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,0.2,5.07,1.9</ClientRectangle>
+          <Components isList="true" count="20">
+            <Panel3 Ref="48" type="Stimulsoft.Report.Components.StiPanel" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>0.2,1.9,1.6,3.2</ClientRectangle>
+              <Components isList="true" count="2">
+                <DataBand3 Ref="49" type="DataBand" isKey="true">
+                  <Brush>Transparent</Brush>
+                  <BusinessObjectGuid>c24c3ae40b7b436ab2b7f7ca72ea3ec1</BusinessObjectGuid>
+                  <ClientRectangle>0,0.2,1.6,0.4</ClientRectangle>
+                  <Components isList="true" count="2">
+                    <Text19 Ref="50" type="Text" isKey="true">
+                      <Brush>Transparent</Brush>
+                      <ClientRectangle>0.7,0,0.8,0.4</ClientRectangle>
+                      <Conditions isList="true" count="0" />
+                      <Font>B Mitra,8,Bold</Font>
+                      <HorAlignment>Right</HorAlignment>
+                      <Margins>0,0,0,0</Margins>
+                      <Name>Text19</Name>
+                      <Page isRef="39" />
+                      <Parent isRef="49" />
+                      <Text>{fishValueDeductions.FieldTitle}</Text>
+                      <TextBrush>Black</TextBrush>
+                      <VertAlignment>Center</VertAlignment>
+                    </Text19>
+                    <Text20 Ref="51" type="Text" isKey="true">
+                      <Brush>Transparent</Brush>
+                      <ClientRectangle>0.1,0,0.6,0.4</ClientRectangle>
+                      <Conditions isList="true" count="0" />
+                      <Font>B Mitra,8,Bold</Font>
+                      <Margins>0,0,0,0</Margins>
+                      <Name>Text20</Name>
+                      <Page isRef="39" />
+                      <Parent isRef="49" />
+                      <Text>{fishValueDeductions.Value}</Text>
+                      <TextBrush>Black</TextBrush>
+                      <TextFormat Ref="52" type="CurrencyFormat" isKey="true">
+                        <DecimalDigits>0</DecimalDigits>
+                        <GroupSeparator>,</GroupSeparator>
+                        <NegativePattern>5</NegativePattern>
+                        <PositivePattern>1</PositivePattern>
+                        <Symbol />
+                        <UseLocalSetting>False</UseLocalSetting>
+                      </TextFormat>
+                      <VertAlignment>Center</VertAlignment>
+                    </Text20>
+                  </Components>
+                  <Conditions isList="true" count="0" />
+                  <DataSourceName isNull="true" />
+                  <Filters isList="true" count="0" />
+                  <Name>DataBand3</Name>
+                  <Page isRef="39" />
+                  <Parent isRef="48" />
+                  <Sort isList="true" count="0" />
+                </DataBand3>
+                <EndPointPrimitive5 Ref="53" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
+                  <ClientRectangle>1.6,0,0,0</ClientRectangle>
+                  <Name>EndPointPrimitive5</Name>
+                  <Page isRef="39" />
+                  <Parent isRef="48" />
+                  <ReferenceToGuid>e256daf4ab0f9ee21a07b3410a6922eb</ReferenceToGuid>
+                </EndPointPrimitive5>
+              </Components>
+              <Conditions isList="true" count="0" />
+              <Name>Panel3</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+            </Panel3>
+            <Panel2 Ref="54" type="Stimulsoft.Report.Components.StiPanel" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>1.8,1.9,1.8,3.2</ClientRectangle>
+              <Components isList="true" count="2">
+                <DataBand2 Ref="55" type="DataBand" isKey="true">
+                  <Brush>Transparent</Brush>
+                  <BusinessObjectGuid>908926c318214dcb813e48082bd47ad4</BusinessObjectGuid>
+                  <ClientRectangle>0,0.2,1.8,0.4</ClientRectangle>
+                  <Components isList="true" count="2">
+                    <Text17 Ref="56" type="Text" isKey="true">
+                      <Brush>Transparent</Brush>
+                      <ClientRectangle>0.7,0,1,0.4</ClientRectangle>
+                      <Conditions isList="true" count="0" />
+                      <Font>B Mitra,8,Bold</Font>
+                      <HorAlignment>Right</HorAlignment>
+                      <Margins>0,0,0,0</Margins>
+                      <Name>Text17</Name>
+                      <Page isRef="39" />
+                      <Parent isRef="55" />
+                      <Text>{fishValueBenefits.FieldTitle}</Text>
+                      <TextBrush>Black</TextBrush>
+                      <VertAlignment>Center</VertAlignment>
+                    </Text17>
+                    <Text18 Ref="57" type="Text" isKey="true">
+                      <Brush>Transparent</Brush>
+                      <ClientRectangle>0.1,0,0.6,0.4</ClientRectangle>
+                      <Conditions isList="true" count="0" />
+                      <Font>B Mitra,8,Bold</Font>
+                      <Margins>0,0,0,0</Margins>
+                      <Name>Text18</Name>
+                      <Page isRef="39" />
+                      <Parent isRef="55" />
+                      <Text>{fishValueBenefits.Value}</Text>
+                      <TextBrush>Black</TextBrush>
+                      <TextFormat Ref="58" type="CurrencyFormat" isKey="true">
+                        <DecimalDigits>0</DecimalDigits>
+                        <GroupSeparator>,</GroupSeparator>
+                        <NegativePattern>5</NegativePattern>
+                        <PositivePattern>1</PositivePattern>
+                        <Symbol />
+                        <UseLocalSetting>False</UseLocalSetting>
+                      </TextFormat>
+                      <VertAlignment>Center</VertAlignment>
+                    </Text18>
+                  </Components>
+                  <Conditions isList="true" count="0" />
+                  <DataSourceName isNull="true" />
+                  <Filters isList="true" count="0" />
+                  <Name>DataBand2</Name>
+                  <Page isRef="39" />
+                  <Parent isRef="54" />
+                  <Sort isList="true" count="0" />
+                </DataBand2>
+                <EndPointPrimitive4 Ref="59" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
+                  <ClientRectangle>1.8,0,0,0</ClientRectangle>
+                  <Name>EndPointPrimitive4</Name>
+                  <Page isRef="39" />
+                  <Parent isRef="54" />
+                  <ReferenceToGuid>c324bc75ffc57cb86b19b34088089354</ReferenceToGuid>
+                </EndPointPrimitive4>
+              </Components>
+              <Conditions isList="true" count="0" />
+              <Name>Panel2</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+            </Panel2>
+            <Panel1 Ref="60" type="Stimulsoft.Report.Components.StiPanel" isKey="true">
+              <Border>All;Black;1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <CanGrow>True</CanGrow>
+              <ClientRectangle>3.6,1.9,1.3,3.2</ClientRectangle>
+              <Components isList="true" count="2">
+                <DataBand1 Ref="61" type="DataBand" isKey="true">
+                  <Brush>Transparent</Brush>
+                  <BusinessObjectGuid>1456e75de3954985a87a259118af9b08</BusinessObjectGuid>
+                  <ClientRectangle>0,0.2,1.3,0.4</ClientRectangle>
+                  <Components isList="true" count="2">
+                    <Text15 Ref="62" type="Text" isKey="true">
+                      <Brush>Transparent</Brush>
+                      <ClientRectangle>0.4,0,0.8,0.4</ClientRectangle>
+                      <Conditions isList="true" count="0" />
+                      <Font>B Mitra,8,Bold</Font>
+                      <HorAlignment>Right</HorAlignment>
+                      <Margins>0,0,0,0</Margins>
+                      <Name>Text15</Name>
+                      <Page isRef="39" />
+                      <Parent isRef="61" />
+                      <Text>{fishValueFunctions.FieldTitle}</Text>
+                      <TextBrush>Black</TextBrush>
+                      <VertAlignment>Center</VertAlignment>
+                    </Text15>
+                    <Text16 Ref="63" type="Text" isKey="true">
+                      <Brush>Transparent</Brush>
+                      <ClientRectangle>0.1,0,0.3,0.4</ClientRectangle>
+                      <Conditions isList="true" count="0" />
+                      <Font>B Mitra,8,Bold</Font>
+                      <Margins>0,0,0,0</Margins>
+                      <Name>Text16</Name>
+                      <Page isRef="39" />
+                      <Parent isRef="61" />
+                      <Text>{fishValueFunctions.Value}</Text>
+                      <TextBrush>Black</TextBrush>
+                      <VertAlignment>Center</VertAlignment>
+                    </Text16>
+                  </Components>
+                  <Conditions isList="true" count="0" />
+                  <DataSourceName isNull="true" />
+                  <Filters isList="true" count="0" />
+                  <Name>DataBand1</Name>
+                  <Page isRef="39" />
+                  <Parent isRef="60" />
+                  <Sort isList="true" count="0" />
+                </DataBand1>
+                <EndPointPrimitive3 Ref="64" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
+                  <ClientRectangle>1.3,0,0,0</ClientRectangle>
+                  <Name>EndPointPrimitive3</Name>
+                  <Page isRef="39" />
+                  <Parent isRef="60" />
+                  <ReferenceToGuid>14534a64e77f5b8cdbd4b3404c78d958</ReferenceToGuid>
+                </EndPointPrimitive3>
+              </Components>
+              <Conditions isList="true" count="0" />
+              <Name>Panel1</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+            </Panel1>
+            <Text13 Ref="65" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.9,1.1,0.8,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,8,Bold</Font>
+              <Guid>ba521bef20bf46f7998acb44eaded67e</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text13</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>: نام و نام خانوادگی</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text13>
+            <Text1 Ref="66" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>3.1,1.1,0.7,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,8,Bold</Font>
+              <Guid>0c2c4d831c8142de84b9a1f699ea141a</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text1</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>{Personnel.Name}     {Personnel.Surname}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text1>
+            <Text2 Ref="67" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>2.5,0.7,0.6,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,8,Bold</Font>
+              <Guid>d2ceedb7e7244ad99ad37d9cf58f5a33</Guid>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text2</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>: شماره پرسنلی</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text2>
+            <Text3 Ref="68" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.8,0.7,0.7,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,8,Bold</Font>
+              <Guid>c03c748cdf0b40c59a759da8f115b146</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text3</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>{Personnel.PersonneliNum}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text3>
+            <Text4 Ref="69" type="Text" isKey="true">
+              <Border>None;[184:184:184];1;Solid;False;4;Black</Border>
+              <Brush>[184:184:184]</Brush>
+              <ClientRectangle>3.6,1.6,1.3,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>47819cbe9adc499b9d297e3c879d6ebe</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text4</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>کارکرد</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text4>
+            <Text5 Ref="70" type="Text" isKey="true">
+              <Brush>[184:184:184]</Brush>
+              <ClientRectangle>2.5,1.6,1.1,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>aa7da209af164865986ee9badc917ab5</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text5</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>حقوق و مزایا</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text5>
+            <Text6 Ref="71" type="Text" isKey="true">
+              <Brush>[184:184:184]</Brush>
+              <ClientRectangle>1.8,1.6,0.7,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>4209e59741a24a898f5f00fa73bb8848</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text6</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>ریال</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text6>
+            <Text7 Ref="72" type="Text" isKey="true">
+              <Brush>[184:184:184]</Brush>
+              <ClientRectangle>0.9,1.6,0.9,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>f2019f5f71024193a59219d278233b05</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text7</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>کسورات</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text7>
+            <Text8 Ref="73" type="Text" isKey="true">
+              <Brush>[184:184:184]</Brush>
+              <ClientRectangle>0.2,1.6,0.7,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,9,Bold</Font>
+              <Guid>31f691fd5870420eaf74240f25baee1c</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text8</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>ریال</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text8>
+            <Text14 Ref="74" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0.8,1.1,1.7,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,8,Bold</Font>
+              <Guid>45c9ef2c0e9b45d6abae8872408a0eca</Guid>
+              <HorAlignment>Right</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text14</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>صورتحساب حقوق سال {FishView.FishYear} ماه {FishView.FishMonth}</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text14>
+            <Text9 Ref="75" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>1.1,0.2,2.8,0.3</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Font>B Mitra,10,Bold</Font>
+              <Guid>1456ee5eacb444d29772e39a7a22f5ec</Guid>
+              <HorAlignment>Center</HorAlignment>
+              <Margins>0,0,0,0</Margins>
+              <Name>Text9</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <Text>فیش حقوقی شرکت {CompanyName.Value}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Text9>
+            <StartPointPrimitive1 Ref="76" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
+              <ClientRectangle>0.1,0.1,0,0</ClientRectangle>
+              <Name>StartPointPrimitive1</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <ReferenceToGuid>e904c37b3d214a06bfcc4ac10cbe20d6</ReferenceToGuid>
+            </StartPointPrimitive1>
+            <StartPointPrimitive2 Ref="77" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
+              <ClientRectangle>0.2,0.7,0,0</ClientRectangle>
+              <Name>StartPointPrimitive2</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <ReferenceToGuid>6e74fe241ca2024cfb7ab33a8d1ae2bf</ReferenceToGuid>
+            </StartPointPrimitive2>
+            <EndPointPrimitive2 Ref="78" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
+              <ClientRectangle>4.9,1.5,0,0</ClientRectangle>
+              <Name>EndPointPrimitive2</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <ReferenceToGuid>6e74fe241ca2024cfb7ab33a8d1ae2bf</ReferenceToGuid>
+            </EndPointPrimitive2>
+            <StartPointPrimitive3 Ref="79" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
+              <ClientRectangle>3.6,1.6,0,0</ClientRectangle>
+              <Name>StartPointPrimitive3</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <ReferenceToGuid>14534a64e77f5b8cdbd4b3404c78d958</ReferenceToGuid>
+            </StartPointPrimitive3>
+            <StartPointPrimitive4 Ref="80" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
+              <ClientRectangle>1.8,1.6,0,0</ClientRectangle>
+              <Name>StartPointPrimitive4</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <ReferenceToGuid>c324bc75ffc57cb86b19b34088089354</ReferenceToGuid>
+            </StartPointPrimitive4>
+            <StartPointPrimitive5 Ref="81" type="Stimulsoft.Report.Components.StiStartPointPrimitive" isKey="true">
+              <ClientRectangle>0.2,1.6,0,0</ClientRectangle>
+              <Name>StartPointPrimitive5</Name>
+              <Page isRef="39" />
+              <Parent isRef="47" />
+              <ReferenceToGuid>e256daf4ab0f9ee21a07b3410a6922eb</ReferenceToGuid>
+            </StartPointPrimitive5>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Name>ReportTitleBand1</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+        </ReportTitleBand1>
+        <RectanglePrimitive1 Ref="82" type="RectanglePrimitive" isKey="true">
+          <ClientRectangle>0.1,0.3,4.9,7</ClientRectangle>
+          <Color>Black</Color>
+          <Guid>e904c37b3d214a06bfcc4ac10cbe20d6</Guid>
+          <Name>RectanglePrimitive1</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+        </RectanglePrimitive1>
+        <EndPointPrimitive1 Ref="83" type="Stimulsoft.Report.Components.StiEndPointPrimitive" isKey="true">
+          <ClientRectangle>5,7.3,0,0</ClientRectangle>
+          <Name>EndPointPrimitive1</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+          <ReferenceToGuid>e904c37b3d214a06bfcc4ac10cbe20d6</ReferenceToGuid>
+        </EndPointPrimitive1>
+        <RectanglePrimitive2 Ref="84" type="RectanglePrimitive" isKey="true">
+          <ClientRectangle>0.2,0.9,4.7,0.8</ClientRectangle>
+          <Color>Black</Color>
+          <Guid>6e74fe241ca2024cfb7ab33a8d1ae2bf</Guid>
+          <Name>RectanglePrimitive2</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+        </RectanglePrimitive2>
+        <RectanglePrimitive3 Ref="85" type="RectanglePrimitive" isKey="true">
+          <ClientRectangle>3.6,1.8,1.3,0.3</ClientRectangle>
+          <Color>Black</Color>
+          <Guid>14534a64e77f5b8cdbd4b3404c78d958</Guid>
+          <Name>RectanglePrimitive3</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+        </RectanglePrimitive3>
+        <RectanglePrimitive4 Ref="86" type="RectanglePrimitive" isKey="true">
+          <ClientRectangle>1.8,1.8,1.8,0.3</ClientRectangle>
+          <Color>Black</Color>
+          <Guid>c324bc75ffc57cb86b19b34088089354</Guid>
+          <Name>RectanglePrimitive4</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+        </RectanglePrimitive4>
+        <RectanglePrimitive5 Ref="87" type="RectanglePrimitive" isKey="true">
+          <ClientRectangle>0.2,1.8,1.6,0.3</ClientRectangle>
+          <Color>Black</Color>
+          <Guid>e256daf4ab0f9ee21a07b3410a6922eb</Guid>
+          <Name>RectanglePrimitive5</Name>
+          <Page isRef="39" />
+          <Parent isRef="39" />
+        </RectanglePrimitive5>
+      </Components>
+      <ComponentStyle>Mitra</ComponentStyle>
+      <Conditions isList="true" count="0" />
+      <Guid>9ba2de40c5bc4d3782b6f0690c669420</Guid>
+      <Margins>0.39,0.39,0.39,0.39</Margins>
+      <Name>Page1</Name>
+      <PageHeight>8.27</PageHeight>
+      <PageWidth>5.85</PageWidth>
+      <PaperSize>A5</PaperSize>
+      <Report isRef="0" />
+      <RightToLeft>True</RightToLeft>
+      <Watermark Ref="88" type="Stimulsoft.Report.Components.StiWatermark" isKey="true">
+        <Font>Arial,100</Font>
+        <TextBrush>[50:0:0:0]</TextBrush>
+      </Watermark>
+    </Page1>
+  </Pages>
+  <PrinterSettings Ref="89" type="Stimulsoft.Report.Print.StiPrinterSettings" isKey="true" />
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>Report</ReportAlias>
+  <ReportChanged>6/15/2015 11:31:45 AM</ReportChanged>
+  <ReportCreated>12/20/2014 12:47:41 PM</ReportCreated>
+  <ReportFile />
+  <ReportGuid>2443ebf3085cffed3be1f6061d192ef3</ReportGuid>
+  <ReportName>Report</ReportName>
+  <ReportUnit>Inches</ReportUnit>
+  <ReportVersion>2012.2.1304</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class Report : Stimulsoft.Report.StiReport
+    {
+        public Report()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+		#endregion StiReport Designer generated code - do not modify
+    }
+}</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <Styles isList="true" count="7">
+    <Mitra Ref="90" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12</Font>
+      <Name>Mitra</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra>
+    <Mitra_x0020_bold Ref="91" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,12,Bold</Font>
+      <Name>Mitra bold</Name>
+      <TextBrush>Black</TextBrush>
+    </Mitra_x0020_bold>
+    <CellHeader Ref="92" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellHeader</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellHeader>
+    <First_x0020_cell_x0020_Header Ref="93" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>First cell Header</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </First_x0020_cell_x0020_Header>
+    <CellData Ref="94" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>CellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </CellData>
+    <FirstCellData Ref="95" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,11</Font>
+      <HorAlignment>Right</HorAlignment>
+      <Name>FirstCellData</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </FirstCellData>
+    <Sum Ref="96" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Left, Right, Bottom;Black;1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Description />
+      <Font>B Mitra,14,Bold</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>Sum</Name>
+      <TextBrush>Black</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Sum>
+  </Styles>
+</StiSerializer>

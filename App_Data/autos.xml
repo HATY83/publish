@@ -1,0 +1,2134 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<queries>
+  <query n="_" q="autocompletes: all should have ID, Title [, Code, [Price]]" />
+  <query n="idnameauto" q="SELECT ID, Name AS Title  FROM @Table WHERE Name LIKE N'%@Title%' AND Enabled=1" />
+  <query n="enumauto" q="SELECT ID, Title AS Title  FROM @Table WHERE Title LIKE N'%@Title%' AND Enabled=1" />  
+  <query n="enumauto1" q="SELECT ID, Title AS Title  FROM @Table WHERE Title LIKE N'%@Title%' AND __CloudAccountCondition__" />
+  <query n="enumauto2" q="SELECT ID, Title AS Title, Code  FROM @Table WHERE (Title+' : '+Code LIKE N'%@Title%' OR Title LIKE N'%@Title%' OR Code LIKE N'%@Title%') AND Enabled=1" />
+  <query n="penumauto" q="SELECT ID, Title AS Title, Code  FROM @Table WHERE (Title LIKE N'%@Title%' OR Code LIKE N'%@Title%') AND Enabled=1 AND __PrOgrAmconD__" />
+  <query n="codeenumauto" q="SELECT ID, Title AS Title  FROM @Table WHERE (Title+' '+Code) LIKE N'%@Title%' AND Enabled=1"/>
+  <query n="userauto" q="SELECT ID, Fullname AS Title  FROM Users WHERE Username LIKE N'%@Title%' OR Fullname LIKE N'%@Title%'" />
+
+  <query n="idnameauto" q="SELECT ID, Name AS Title  FROM @Table WHERE Name LIKE N'%@Title%'" />
+  <query n="enumauto3" q="SELECT ID, Title AS Title  FROM @Table WHERE Title LIKE N'%@Title%'" />
+  <query n="enum2auto" q="SELECT ID, Name AS Title  FROM @Table WHERE Name LIKE N'%@Title%'" />
+
+  <query n="bankprintauto" q="SELECT ID, Title  FROM BankPrint WHERE Title LIKE N'%@Title%'" />
+
+  
+  <query n="countryauto" q="SELECT ID, (PTitle + ' ' + Title) AS Title  FROM Country WHERE (PTitle + ' ' + Title) LIKE N'%@Title%' AND Enabled=1" />
+  <query n="insorgauto" q="SELECT ID, Title AS Title, Code, Number FROM InsuranceOrganization WHERE (Title + ' ' + Code) LIKE N'%@Title%' AND Enabled=1" />
+  <query n="idtitlecodeauto" q="SELECT ID, Title, Code FROM @Table WHERE (Title + ' ' + CONVERT(nvarchar(255), Code)) LIKE N'%@Title%'" />
+  <query n="treesallauto" q="SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, EquipmentNeed, dbo.TreePathToTopicCode(TreePath) 
+         , (SELECT TOP 1 TreePath FROM Trees A  WHERE A.TreePath LIKE (Trees.TreePath + '-%')) Child
+        , Trees.Owe, Trees.Due FROM Trees 
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%') AND __PrOgrAmconD__ " />
+  <query n="treesauto" q="SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         ,[dbo].[TreeHasChild](TreePath, Depth) Child
+         ,Trees.Owe, Trees.Due, dbo.TreePathToTopicTitle(TreePath), dbo.TreePathToProgramCode(TreePath) ProgramCode, Topic.Nature, EquipmentNeed, CanHaveSubTree
+		     , (SELECT Title FROM Topic WHERE ID = [dbo].[TreePathToFirstTopicID](Trees.TreePath)) AS MainParentName  
+			, OverheadNeed , CostCenterNeed, AssetNeed, ServiceNeed, BOMNeed
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' 
+         OR dbo.TreePathToTopicCode(TreePath) LIKE N'%@Title%'
+         OR (dbo.TreePathToTopicCode(TreePath)
+          + '(' +(SELECT Title FROM Topic WHERE ID = [dbo].[TreePathToFirstTopicID](Trees.TreePath)) + ')') LIKE N'%@Title%')
+         AND __PrOgrAmconD__ AND [dbo].[TreeHasChild](TreePath, Depth) = 0
+         ORDER BY dbo.TreePathToTopicCode(TreePath)" />
+  <query n="treesautowithnolevellimitation" q="SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         , 0 Child
+         ,Trees.Owe, Trees.Due, dbo.TreePathToTopicTitle(TreePath), dbo.TreePathToProgramCode(TreePath) ProgramCode, Topic.Nature, EquipmentNeed, 0 CanHaveSubTree
+		     , (SELECT Title FROM Topic WHERE ID = [dbo].[TreePathToFirstTopicID](Trees.TreePath)) AS MainParentName  
+			, OverheadNeed , CostCenterNeed, AssetNeed, ServiceNeed, BOMNeed
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' 
+         OR dbo.TreePathToTopicCode(TreePath) LIKE N'%@Title%'
+         OR (dbo.TreePathToTopicCode(TreePath)
+          + '(' +(SELECT Title FROM Topic WHERE ID = [dbo].[TreePathToFirstTopicID](Trees.TreePath)) + ')') LIKE N'%@Title%')
+         AND __PrOgrAmconD__ 
+         ORDER BY dbo.TreePathToTopicCode(TreePath)" />
+  <query n="assetleveltreesauto" q="SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         ,[dbo].[TreeHasChild](TreePath, Depth) Child
+         ,Trees.Owe, Trees.Due, dbo.TreePathToTopicTitle(TreePath), dbo.TreePathToProgramCode(TreePath) ProgramCode, Topic.Nature, EquipmentNeed, 0
+		     , (SELECT Title FROM Topic WHERE ID = [dbo].[TreePathToFirstTopicID](Trees.TreePath)) AS MainParentName
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%' OR (dbo.TreePathToTopicCode(TreePath) + '(' +(SELECT Title FROM Topic WHERE ID = [dbo].[TreePathToFirstTopicID](Trees.TreePath)) + ')') LIKE N'%@Title%')
+         AND __PrOgrAmconD__ AND [dbo].[TreeHasChild](TreePath, Depth) = 0  " />
+  <query n="treestypedauto" q="
+         DECLARE @@TheType AS INT,  @@ParentTreePath NVARCHAR(500),  @@PTreePath NVARCHAR(500),  @@PCode NVARCHAR(500)
+         
+         SET @@TheType = dbo.ToInt('@Type', 0);
+         -- // 0:Bank, 1:Fund, 2:Person, 3:TopicOutcome, 4:TopicIncome, 5:Loan, 10:PayLoan
+         -- , 6:CheckBank, 7:SaleDiscountParent, 8:BuyDiscountParent, 9:ArzBank
+         IF @@TheType = 0
+          SET @@ParentTreePath = dbo.GetSetting2('BankTreePath', __PrOgramiD__)
+         IF @@TheType = 1
+          SET @@ParentTreePath = dbo.GetSetting2('FundTreePath', __PrOgramiD__)
+         IF @@TheType = 3
+          SET @@ParentTreePath = dbo.GetSetting2('OutcomeTreePath', __PrOgramiD__)
+         IF @@TheType = 4
+          SET @@ParentTreePath = dbo.GetSetting2('IncomeTreePath', __PrOgramiD__)
+         IF @@TheType = 5
+          SET @@ParentTreePath = dbo.GetSetting2('LoanTreePath', __PrOgramiD__)
+         IF @@TheType = 6
+          SET @@ParentTreePath = dbo.GetSetting2('CheckBankTreePath', __PrOgramiD__)
+         IF @@TheType = 7
+          SET @@ParentTreePath = dbo.GetSetting2('SaleDiscountParentTreePath', __PrOgramiD__)
+         IF @@TheType = 8
+          SET @@ParentTreePath = dbo.GetSetting2('BuyDiscountParentTreePath', __PrOgramiD__)
+         IF @@TheType = 9
+          SET @@ParentTreePath = dbo.GetSetting2('ArzBankTreePath', __PrOgramiD__)
+         IF @@TheType = 10
+          SET @@ParentTreePath = dbo.GetSetting2('PayLoanTreePath', __PrOgramiD__)
+
+        SET @@PTreePath = @@ParentTreePath
+        SET @@PTreePath = REVERSE(@@PTreePath);
+        SET @@PTreePath = SUBSTRING(@@PTreePath,CHARINDEX('-', @@PTreePath) + 1,LEN(@@PTreePath))
+        SET @@PTreePath = REVERSE(@@PTreePath);
+        SELECT @@PCode = dbo.TreePathToTopicCode(@@PTreePath) 
+
+         SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         ,[dbo].[TreeHasChild](TreePath, Depth) Child
+        , Trees.Owe, Trees.Due, Topic.Nature , dbo.TreePathToTopicTitle(TreePath), dbo.TreePathToProgramCode(TreePath) ProgramCode, EquipmentNeed, CanHaveSubTree
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (TreePath LIKE (@@ParentTreePath + '-%') OR TreePath LIKE (@@PTreePath + '-%') OR (Topic.Code LIKE (CONVERT(nvarchar(1), @@PCode) + '%') AND @@TheType = 3))
+           AND (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%') AND __PrOgrAmconD__ 
+          AND [dbo].[TreeHasChild](TreePath, Depth) = 0" />
+  <query n="treesbanksauto" q="
+         DECLARE @@RialParentTreePath NVARCHAR(500),  @@RialPTreePath NVARCHAR(500)
+         DECLARE @@ArzParentTreePath NVARCHAR(500),  @@ArzPTreePath NVARCHAR(500)
+         
+         SET @@RialParentTreePath = dbo.GetSetting2('BankTreePath', __PrOgramiD__)
+         SET @@ArzParentTreePath = dbo.GetSetting2('ArzBankTreePath', __PrOgramiD__)
+
+        SET @@RialPTreePath = @@RialParentTreePath
+        SET @@RialPTreePath = REVERSE(@@RialPTreePath);
+        SET @@RialPTreePath = SUBSTRING(@@RialPTreePath,CHARINDEX('-', @@RialPTreePath) + 1,LEN(@@RialPTreePath))
+        SET @@RialPTreePath = REVERSE(@@RialPTreePath);
+        
+        SET @@ArzPTreePath = @@ArzParentTreePath
+        SET @@ArzPTreePath = REVERSE(@@ArzPTreePath);
+        SET @@ArzPTreePath = SUBSTRING(@@ArzPTreePath,CHARINDEX('-', @@ArzPTreePath) + 1,LEN(@@ArzPTreePath))
+        SET @@ArzPTreePath = REVERSE(@@ArzPTreePath);
+
+        SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         , NULL Child
+        , Trees.Owe, Trees.Due, Topic.Nature , dbo.TreePathToTopicTitle(TreePath), dbo.TreePathToProgramCode(TreePath) ProgramCode
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (TreePath LIKE (@@RialParentTreePath + '-%') OR TreePath LIKE (@@RialPTreePath + '-%')
+            OR TreePath LIKE (@@ArzParentTreePath + '-%') OR TreePath LIKE (@@ArzPTreePath + '-%'))
+          AND (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%') 
+          AND __PrOgrAmconD__  AND [dbo].[TreeHasChild](TreePath, Depth) = 0" />
+  <query n="treesbanksauto" q="
+         DECLARE @@RialParentTreePath NVARCHAR(500),  @@RialPTreePath NVARCHAR(500)
+         DECLARE @@ArzParentTreePath NVARCHAR(500),  @@ArzPTreePath NVARCHAR(500)
+         
+         SET @@RialParentTreePath = dbo.GetSetting2('BankTreePath', __PrOgramiD__)
+         SET @@ArzParentTreePath = dbo.GetSetting2('ArzBankTreePath', __PrOgramiD__)
+
+        SET @@RialPTreePath = @@RialParentTreePath
+        SET @@RialPTreePath = REVERSE(@@RialPTreePath);
+        SET @@RialPTreePath = SUBSTRING(@@RialPTreePath,CHARINDEX('-', @@RialPTreePath) + 1,LEN(@@RialPTreePath))
+        SET @@RialPTreePath = REVERSE(@@RialPTreePath);
+        
+        SET @@ArzPTreePath = @@ArzParentTreePath
+        SET @@ArzPTreePath = REVERSE(@@ArzPTreePath);
+        SET @@ArzPTreePath = SUBSTRING(@@ArzPTreePath,CHARINDEX('-', @@ArzPTreePath) + 1,LEN(@@ArzPTreePath))
+        SET @@ArzPTreePath = REVERSE(@@ArzPTreePath);
+
+        SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         , NULL Child
+        , Trees.Owe, Trees.Due, Topic.Nature , dbo.TreePathToTopicTitle(TreePath), dbo.TreePathToProgramCode(TreePath) ProgramCode
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (TreePath LIKE (@@RialParentTreePath + '-%') OR TreePath LIKE (@@RialPTreePath + '-%')
+            OR TreePath LIKE (@@ArzParentTreePath + '-%') OR TreePath LIKE (@@ArzPTreePath + '-%'))
+          AND (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%') 
+          AND __PrOgrAmconD__  AND [dbo].[TreeHasChild](TreePath, Depth) = 0" />
+  <query n="treesauto_OK" q="SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         , (SELECT TOP 1 TreePath FROM Trees A
+			      INNER JOIN Topic T ON [dbo].[TreePathToProgramID](TreePath) = T.ID
+			      WHERE (T.ProgramID = Topic.ProgramID OR (T.ProgramID IS NULL AND Topic.ProgramID IS NULL)) AND A.TreePath LIKE (Trees.TreePath + '-%')) Child
+        , Trees.Owe, Trees.Due FROM Trees 
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%') AND __PrOgrAmconD__ " />
+  <query n="settingtreesauto" q="SELECT TreePath, dbo.TreePathToString(TreePath, 1), dbo.TreePathToTopicCode(TreePath), dbo.TreePathToTopicTitle(TreePath) FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID WHERE TreePath=dbo.GetSetting2('@Title', __PrOgramiD__) AND __PrOgrAmconD__ " />
+  <query n="settingtreesnochildauto" q="SELECT TOP 1 TreePath, dbo.TreePathToString(TreePath, 1), dbo.TreePathToTopicCode(TreePath), dbo.TreePathToTopicTitle(TreePath) FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID 
+         WHERE (TreePath =dbo.GetSetting2('@Title', __PrOgramiD__) OR TreePath LIKE (dbo.GetSetting2('@Title', __PrOgramiD__) + '-%'))
+         AND dbo.TreeHasChild(TreePath, Depth) = 0
+         AND __PrOgrAmconD__ " />
+  <query n="persontreesauto" q=" -- Divide @@Title to @@PersonName and @@TreePathName
+DECLARE @@idx INT, @@slice VARCHAR(8000), @@TreePathName NVARCHAR(1000), @@PersonName NVARCHAR(1000)
+SET @@PersonName = N'@Title'         
+SET @@TreePathName = ''
+SET @@idx = CHARINDEX('-', @@PersonName)
+IF NOT @@idx = 0       
+BEGIN
+	SET @@slice = LEFT(@@PersonName, @@idx - 1)     
+	SET @@TreePathName = REPLACE(LTRIM(RTRIM(RIGHT(@@PersonName, LEN(@@PersonName) - @@idx))), N'ي', N'ی')
+	SET @@PersonName = REPLACE(LTRIM(RTRIM(@@slice)), N'ي', N'ی')
+END
+			
+SELECT top 15 T.TreePath, P.FullName + ' - ' + TreePathName, P.ID, T.PersonNeed, T.ProjectNeed , TreePathTopicCode
+        , T.Owe, T.Due FROM 
+			(SELECT top 10 [dbo].[DisplayPerson](ID, 0) FullName, ID FROM Personnel 
+				WHERE Personnel.Type=101 AND NOT (ISNULL(Personnel.Name,'') + ISNULL(Personnel.Surname,'') = '')
+				AND (LTRIM(RTRIM(Name)) + ' ' + LTRIM(RTRIM(Surname))) LIKE ('%' + @@PersonName + '%')) P
+        , (SELECT TOP 15 *, dbo.TreePathToString(TreePath, 1) TreePathName, dbo.TreePathToTopicCode(TreePath) TreePathTopicCode, [dbo].[TreePathToProgramID](TreePath) TopicID 
+			FROM Trees WHERE LTRIM(RTRIM(dbo.TreePathToString(TreePath, 1))) LIKE (@@TreePathName + '%'))  T
+         INNER JOIN Topic ON  T.TopicID = Topic.ID
+         -- it should have no child
+         WHERE  NOT EXISTS (SELECT TOP 1 TreePath FROM Trees A
+			      INNER JOIN Topic Tp ON TopicID = Tp.ID
+			      WHERE (Tp.ProgramID = Topic.ProgramID OR (Tp.ProgramID IS NULL AND Topic.ProgramID IS NULL)) 
+					AND A.TreePath LIKE (T.TreePath + '-%')) AND __PrOgrAmconD__" />
+
+  <query n="personneedtreesauto" q="SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         ,[dbo].[TreeHasChild](TreePath, Depth) Child
+         ,Trees.Owe, Trees.Due, dbo.TreePathToTopicTitle(TreePath), dbo.TreePathToProgramCode(TreePath) ProgramCode, Topic.Nature, EquipmentNeed, CanHaveSubTree
+		     , (SELECT Title FROM Topic WHERE ID = [dbo].[TreePathToFirstTopicID](Trees.TreePath)) AS MainParentName
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%' OR (dbo.TreePathToTopicCode(TreePath) + '(' +(SELECT Title FROM Topic WHERE ID = [dbo].[TreePathToFirstTopicID](Trees.TreePath)) + ')') LIKE N'%@Title%')
+         AND __PrOgrAmconD__ AND [dbo].[TreeHasChild](TreePath, Depth) = 0 AND ISNULL(PersonNeed, 0) = 1 " />
+
+  
+  <query n="fundauto" q="SELECT ID, Name FROM Fund WHERE ID IN (SELECT FundID FROM Clinic WHERE ID=@ClinicID)" />
+  <query n="accountauto" q="SELECT ID, (Account.BankName + ' - ' + Account.AccountNo) AS Title FROM Account WHERE (Account.BankName + ' - ' + Account.AccountNo) LIKE N'%@Title%'" />
+  <query n="subsystemauto" q="SELECT ID, TitleFa AS Title, TitleEn FROM Subsystem WHERE TitleFa LIKE N'%@Title%' OR TitleEn LIKE N'%@Title%'" />
+  <query n="bankaccountauto" q="SELECT ID, (BankName + ' ' + ISNULL(AccountNo, '')) AS BankAccount  FROM @Table WHERE (BankName + ' ' + ISNULL(AccountNo, '')) LIKE N'%@Title%' AND Enabled=1 AND __PrOgrAmconD__ AND BankAccountType != 2 "/>
+  <query n="bankaccountcheckauto" q="SELECT BankAccountCheck.ID, (ISNULL(BankName, '') + ' ' + ISNULL(AccountNo, '') + ' (' + ISNULL(BankAccountCheck.FromSerial, '')+'_'+ ISNULL(BankAccountCheck.ToSerial, '') + ')'  ) AS Title, TreePath BankTreePath, dbo.TreePathToString(TreePath, 1) AS BankName, FromSerial, NumOfPage  FROM BankAccountCheck  
+         INNER JOIN BankAccount On BankAccountCheck.BankAccountID=BankAccount.ID 
+         WHERE Finished = 0 AND (ISNULL(BankName, '') + ' ' + ISNULL(AccountNo, '') + ' (' + ISNULL(BankAccountCheck.FromSerial, '')+'_'+ ISNULL(BankAccountCheck.ToSerial, '') + ')' ) LIKE N'%@Title%'" />
+  <query n="bankaccountcheckserialauto" q="IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[SerialAuto]') AND type in (N'U'))
+	          DROP TABLE SerialAuto
+          CREATE TABLE SerialAuto (Serial NVARCHAR(500))
+          DECLARE @@FromSerial NVARCHAR(500), @@ToSerial NVARCHAR(500), @@TreePath1 NVARCHAR(500), @@SerialLenght INT;
+          SET @@TreePath1 = '@TreePath'
+          SELECT @@FromSerial = FromSerial, @@ToSerial = ToSerial FROM BankAccountCheck
+          LEFT OUTER JOIN BankAccount ON BankAccountCheck.BankAccountID = BankAccount.ID
+          WHERE BankAccount.TreePath = @@TreePath1 OR BankAccountCheck.ID = @BankAccountCheckID
+          SET @@SerialLenght = LEN(@@FromSerial);
+          IF @@TreePath1 = 'NULL'
+          BEGIN
+          SELECT @@TreePath1 = TreePath FROM BankAccount WHERE ID IN ( SELECT BankAccountID FROM BankAccountCheck WHERE ID = @BankAccountCheckID)          
+          END
+		  IF (CONVERT(NUMERIC(18, 0), @@ToSerial) >= CONVERT(NUMERIC(18, 0), @@FromSerial))
+          BEGIN
+	          WHILE CONVERT(NUMERIC(18, 0), @@ToSerial) >= CONVERT(NUMERIC(18, 0), @@FromSerial)
+            BEGIN
+              INSERT INTO SerialAuto VALUES(@@FromSerial)
+              SET @@FromSerial = CONVERT(NVARCHAR(500), CONVERT(NUMERIC(18, 0), @@FromSerial) + 1)
+            END
+          END
+          SELECT RIGHT(REPLICATE('0', @@SerialLenght) + CONVERT(NVARCHAR(500), SerialAuto.Serial), @@SerialLenght) AS Title, RIGHT(REPLICATE('0', @@SerialLenght) + CONVERT(NVARCHAR(500), SerialAuto.Serial), @@SerialLenght) Serial2, Amount, DueDate, ReceiverName, PayCheckView.No, A.DocumentNo, Status FROM SerialAuto
+            LEFT OUTER JOIN  PayCheckView ON RIGHT(REPLICATE('0', @@SerialLenght) + CONVERT(NVARCHAR(500), SerialAuto.Serial), @@SerialLenght) = PayCheckView.Serial
+            LEFT OUTER JOIN (SELECT DocumentAccountingItems.*, DocumentAccounting.No DocumentNo FROM DocumentAccountingItems
+            LEFT OUTER JOIN DocumentAccounting ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID  WHERE TreePath=@@TreePath1) A ON SerialAuto.Serial=A.DocNo
+            WHERE RIGHT(REPLICATE('0', @@SerialLenght) + CONVERT(NVARCHAR(500), SerialAuto.Serial), @@SerialLenght) LIKE N'%@Title%'" />
+    <query n="checksauto" q="SELECT Checks.ID, No AS Title, Amount, DueDate FROM Checks WHERE No LIKE N'%@Title%' AND __PrOgrAmconD__" />
+  <query n="paycheckauto" q="SELECT PayCheck.ID, PayCheck.Serial AS Title, Amount, DueDate FROM PayCheck WHERE PayCheck.Serial LIKE N'%@Title%' AND __PrOgrAmconD__" />
+  <query n="checksnewauto" q="SELECT Checks.ID, No AS Title, Amount, DueDate FROM Checks WHERE Status = 0 AND No LIKE N'%@Title%' AND __PrOgrAmconD__" />
+  <query n="paychecknewauto" q="SELECT PayCheck.ID, PayCheck.Serial AS Title, Amount, DueDate FROM PayCheck WHERE Status = 0 AND PayCheck.Serial LIKE N'%@Title%' AND __PrOgrAmconD__" />
+  <query n="checkvouchers_old" q="SELECT DocumentAccounting.ID, DocumentAccounting.[No] FROM DocumentAccounting WHERE Mode=3 AND OtherID=@Title
+         UNION
+          SELECT DocumentAccounting.ID, DocumentAccounting.[No] FROM DocumentAccounting WHERE DocumentAccounting.ID IN(SELECT DocumentAccountingID FROM DocumentAccountingItems WHERE CheckID = @Title)
+         UNION
+	        SELECT DocumentAccounting.ID, DocumentAccounting.[No] FROM DocumentAccounting WHERE Mode=14 AND OtherID=@Title
+         UNION
+	        SELECT DocumentAccounting.ID, DocumentAccounting.[No] FROM DocumentAccounting WHERE Mode=16 AND OtherID=@Title" />
+  <query n="checkvouchers" q="SELECT TOP 1 DocumentAccounting.ID, DocumentAccounting.[No], DocumentAccountingItems.ID FROM DocumentAccounting
+INNER JOIN DocumentAccountingItems ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID
+ WHERE DocumentAccountingItems.CheckID = @Title AND DocumentAccountingItems.[Types] IN (0, 6, 7) -- new,Visitor,guarantee
+UNION ALL
+SELECT TOP 1 DocumentAccounting.ID, DocumentAccounting.[No], DocumentAccountingItems.ID FROM DocumentAccounting
+ INNER JOIN DocumentAccountingItems ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID
+WHERE DocumentAccountingItems.CheckID = @Title AND DocumentAccountingItems.[Types] IN (1,2,3,4,9)-- Received,refuse,sleep,expand,giveback
+UNION ALL
+SELECT TOP 1 DocumentAccounting.ID, DocumentAccounting.[No], DocumentAccountingItems.ID FROM DocumentAccounting
+INNER JOIN DocumentAccountingItems ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID
+WHERE DocumentAccountingItems.CheckID = @Title AND DocumentAccountingItems.[Types] IN (5,14,15) -- sleepreceived,sleeprefused,expandrefused" />
+  <query n="paycheckvouchers_old" q="SELECT DocumentAccounting.ID, DocumentAccounting.[No] FROM DocumentAccounting
+	INNER JOIN  DocumentAccountingItems ON DocumentAccountingID = DocumentAccounting.ID WHERE PayCheckID = @Title
+	ORDER BY DocumentAccounting.ID, DocumentAccountingItems.ID" />
+  <query n="paycheckvouchers" q="SELECT TOP 1 DocumentAccounting.ID, DocumentAccounting.[No], DocumentAccountingItems.ID FROM DocumentAccounting
+INNER JOIN DocumentAccountingItems ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID
+WHERE  DocumentAccountingItems.PayCheckID = @Title AND DocumentAccountingItems.[Types] IN (0, 12, 7)
+UNION ALL
+SELECT TOP 1 DocumentAccounting.ID, DocumentAccounting.[No], DocumentAccountingItems.ID FROM DocumentAccounting
+INNER JOIN DocumentAccountingItems ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID 
+WHERE DocumentAccountingItems.PayCheckID = @Title AND DocumentAccountingItems.[Types] IN (1, 2, 13, 8)" />
+  <query n="checkslast" q="SELECT TOP 1 AccountNo, BankAccountID,  BankAccountName, Branch FROM CheckView WHERE PersonnelID=@Title ORDER BY ID DESC" />
+
+  <query n="serviceauto" q="SELECT ID, Title, Code FROM Service WHERE (Title +'  '+ Code) LIKE N'%@Title%' AND (Service.IsVirtual IS NULL OR IsVirtual=0) ORDER BY Title"/>
+  <query n="servicecodeauto" q="SELECT Code, Title FROM Service WHERE Title LIKE N'%@Title%' OR Code LIKE N'%@Title%' OR GenericCode LIKE N'%@Title%' OR BarCode LIKE N'%@Title%'
+          OR ID IN (SELECT ServiceID FROM ServiceVariate WHERE VarBarCode LIKE N'%@Title%')
+          ORDER BY Title"/>
+  <query n="service2auto" q="SELECT ServiceID, ServiceFullName FROM ServicePriceView WHERE ServiceFullName LIKE N'%@Title%'"/>
+  <query n="service3auto" q="SELECT ID, Title, Code FROM Service WHERE (Title +'  '+ Code) LIKE N'%@Title%' AND ISNULL(Service.Enabled, 0) = 1 ORDER BY Title"/>
+  <query n="servicecodingauto" q="SELECT ID, Title AS Title  FROM ServiceCoding WHERE Title LIKE N'%@Title%'"/>
+
+  <query n="wardstauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=@SectionType AND Name LIKE N'%@Title%'" />
+  <query n="wardlabauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=0 AND Name LIKE N'%@Title%'" />
+  <query n="wardradioauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=1 AND Name LIKE N'%@Title%'" />
+  <query n="wardpharmacyauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=2 AND Name LIKE N'%@Title%'" />
+  <query n="wardclinicauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=3 AND Name LIKE N'%@Title%'" />
+  <query n="wardsectionauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=4 AND Name LIKE N'%@Title%'" />
+  <query n="wardsurgeryauto" q="SELECT ID, Name AS Title, Code FROM Ward WHERE SectionType=5 AND Name LIKE N'%@Title%'" />
+  <query n="wardautoOLD" q="SELECT ID, Name AS Title FROM Ward WHERE Name LIKE N'%@Title%'" />
+  <query n="wardauto" q="SELECT ID, FullName, Code, Name, CompanyUnit FROM WardView WHERE (FullName LIKE N'%@Title%' OR Code LIKE N'%@Title%')" />
+  <query n="wardchildsauto" q="SELECT ID, (ISNULL(Code, '') +' - '+ FullName), Code, Name FROM WardView WHERE NOT ID IN (SELECT ISNULL(ParentID, 0) FROM Ward) AND (CompanyUnit = 0 OR CompanyUnit IS NULL) AND ((ISNULL(Code, '') +' - '+ FullName) LIKE N'%@Title%' OR Code LIKE N'%@Title%')" />
+  <query n="companyunitchildsauto" q="SELECT ID, (ISNULL(Code, '') +' - '+ FullName), Code, Name FROM WardView WHERE NOT ID IN (SELECT ISNULL(ParentID, 0) FROM Ward) AND (CompanyUnit = 1 OR NOT CompanyUnit IS NULL) AND ((ISNULL(Code, '') +' - '+ FullName) LIKE N'%@Title%' OR Code LIKE N'%@Title%'  OR Name LIKE N'%@Title%')" />
+  <query n="clinicfundauto" q="select WardFundView.ID, WardFundView.FundName AS Title, WardFundView.WardID, WardFundView.FundID from WardFundView where WardFundView.WardID=@WardID AND WardFundView.FundName LIKE N'%@Title%'" />
+
+  <query n="titlecodeauto" q="SELECT ID, Title, Code FROM @Table WHERE Title LIKE N'%@Title%' OR Code LIKE N'%@Title%'" />
+  <query n="diagnosisauto" q="SELECT ID, Title AS Title  FROM Diagnosis WHERE Title LIKE N'%@Title%'" />
+  <query n="doserviceitemauto" q="SELECT FileServiceItem.ID, FileServiceItem.ServiceID, Service.Title, FileServiceItem.ServiceID, FileServiceItem.Num, FileService.StartDate, FileService.FileID FROM FileService LEFT JOIN FileServiceItem on FileService.ID=FileServiceItem.FileServiceID
+  LEFT JOIN Ward on FileService.WardID=Ward.ID
+  LEFT JOIN Service on FileServiceItem.ServiceID=Service.ID
+  WHERE FileService.ID IN
+  (SELECT MAX(FileService.ID) FROM FileService GROUP BY FileService.FileID) and (Ward.SectionType=0)" />
+  <query n="countryauto" q="SELECT ID, (PTitle + ' ' + Title) AS Title  FROM Country WHERE (PTitle + ' ' + Title) LIKE N'%@Title%'" />
+  <query n="purchaserequestauto" q="SELECT ID, (NOSerial + ' ' +  Convert(nvarchar, RequestDate)) AS Title FROM PurchaseRequest WHERE (PurchaseRequest.NOSerial + ' ' +  Convert(nvarchar, PurchaseRequest.RequestDate)) LIKE N'%@Title%'" />
+  <query n="purchaserequest1auto" q="SELECT ID, NOSerial AS Title  FROM PurchaseRequest WHERE NOSerial LIKE N'%@Title%'" />
+  <query n="commodityauto" q="SELECT ID, Title AS Title  FROM Service WHERE (Service.IsVirtual IS NULL OR Service.IsVirtual=0) AND Title LIKE N'%@Title%'" />
+  <query n="personnelauto" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title, Code FROM Personnel WHERE (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%' AND dbo.CanWorkToday(Personnel.ID)=1" />  
+  <query n="personnelauto" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title, Code FROM Personnel WHERE (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%' AND dbo.CanWorkToday(Personnel.ID)=1" />
+  <query n="personnelaccauto" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title, Code FROM Personnel WHERE (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%' AND Personnel.Type=101" />
+  <query n="personnelselectauto" q="
+DECLARE @@MainMonetaryUnitID INT, @@SelectedMonetaryUnitID INT, @@CheckMonetary BIT;
+SELECT @@MainMonetaryUnitID = ISNULL([Value], 0) FROM Config WHERE Name = 'MonetaryUnit';
+SELECT @@SelectedMonetaryUnitID = ISNULL([Value], @@MainMonetaryUnitID) FROM Options WHERE [Name] = 'MonetaryUnit' AND UserID = _UserID_
+SET @@CheckMonetary = 0;	
+IF @@SelectedMonetaryUnitID != @@MainMonetaryUnitID
+  SET @@CheckMonetary = 1;
+IF @@CheckMonetary = 0
+BEGIN
+SELECT TOP 50 Personnel.ID, [dbo].[DisplayPerson](ID, 1) AS Title
+		 , ISNULL( (SELECT SUM(ISNULL(DocumentAccountingItems.Due, 0) - ISNULL(DocumentAccountingItems.Owe, 0))
+         FROM DocumentAccountingItems 
+         INNER JOIN DocumentAccounting ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID
+          WHERE DocumentAccounting.WorkflowStatus = 1 
+            AND PersonnelID=Personnel.ID
+            AND TreePath IN (SELECT TreePath FROM Trees WHERE PersonNeed=1)), 0) Remain
+         , Code, PCoding, PIdentify, Personnel.Nature
+         , Personnel.HomeAddress
+FROM Personnel WHERE Enabled = 1 AND
+('@TreePath'='' 
+OR NOT EXISTS (SELECT ID FROM TreePersonnel WHERE TreePath='@TreePath') -- the Tree has no personnel
+OR EXISTS (SELECT ID FROM TreePersonnel WHERE TreePath='@TreePath' AND PersonnelID=Personnel.ID) -- the tree has this personnel
+)
+AND
+((Personnel.Name + ' ' + Personnel.Surname + ISNULL(PIdentify, '') + ' ' + ISNULL(Code, '')) LIKE N'%@Title%'
+OR PCoding LIKE N'%@Title%' OR PIdentify LIKE N'%@Title%' OR [dbo].[DisplayPerson](ID, 1) LIKE N'%@Title%')
+
+AND (NOT EXISTS (SELECT OtherID FROM GroupingMember 
+ INNER JOIN Grouping ON Grouping.ID = GroupingMember.GroupingID
+ WHERE OtherID = Personnel.ID AND ISNULL(Grouping.GroupingType, -1) = 0)
+ OR (EXISTS (SELECT OtherID FROM GroupingMember 
+ INNER JOIN Grouping ON Grouping.ID = GroupingMember.GroupingID
+ WHERE OtherID = Personnel.ID AND ISNULL(Grouping.GroupingType, -1) = 0
+ AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_	
+ AND Roles.Access LIKE ('%;pg_' + CONVERT(nvarchar(10), Grouping.ID) + ';%')))))
+ AND (0 = ISNULL(__CloudAccountID__, 0) OR ISNULL(Personnel.CloudAccountID, 0) = __CloudAccountID__)
+ END
+ ELSE
+ BEGIN
+SELECT TOP 50 Personnel.ID, [dbo].[DisplayPerson](ID, 1) AS Title
+		 , ISNULL( (SELECT SUM( [dbo].[ToMonetary](_UserID_ , DocumentAccounting.Date, (ISNULL(DocumentAccountingItems.Due, 0) - ISNULL(DocumentAccountingItems.Owe, 0)))) 
+         FROM DocumentAccountingItems 
+         INNER JOIN DocumentAccounting ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID
+          WHERE DocumentAccounting.WorkflowStatus = 1 
+            AND PersonnelID=Personnel.ID
+            AND TreePath IN (SELECT TreePath FROM Trees WHERE PersonNeed=1)), 0) Remain
+         , Code, PCoding, PIdentify, Personnel.Nature
+         , Personnel.HomeAddress
+FROM Personnel WHERE Enabled = 1 AND
+('@TreePath'='' 
+OR NOT EXISTS (SELECT ID FROM TreePersonnel WHERE TreePath='@TreePath') -- the Tree has no personnel
+OR EXISTS (SELECT ID FROM TreePersonnel WHERE TreePath='@TreePath' AND PersonnelID=Personnel.ID) -- the tree has this personnel
+)
+AND
+((Personnel.Name + ' ' + Personnel.Surname + ISNULL(PIdentify, '') + ' ' + ISNULL(Code, '')) LIKE N'%@Title%'
+OR PCoding LIKE N'%@Title%' OR PIdentify LIKE N'%@Title%' OR [dbo].[DisplayPerson](ID, 1) LIKE N'%@Title%')
+
+AND (NOT EXISTS (SELECT OtherID FROM GroupingMember 
+ INNER JOIN Grouping ON Grouping.ID = GroupingMember.GroupingID
+ WHERE OtherID = Personnel.ID AND ISNULL(Grouping.GroupingType, -1) = 0)
+ OR (EXISTS (SELECT OtherID FROM GroupingMember 
+ INNER JOIN Grouping ON Grouping.ID = GroupingMember.GroupingID
+ WHERE OtherID = Personnel.ID AND ISNULL(Grouping.GroupingType, -1) = 0
+ AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_	
+ AND Roles.Access LIKE ('%;pg_' + CONVERT(nvarchar(10), Grouping.ID) + ';%')))))
+ AND (0 = ISNULL(__CloudAccountID__, 0) OR ISNULL(Personnel.CloudAccountID, 0) = __CloudAccountID__)
+ END" />
+
+  <query n="personnelselectauto2" q="
+DECLARE @@MainMonetaryUnitID INT, @@SelectedMonetaryUnitID INT, @@CheckMonetary BIT;
+SELECT @@MainMonetaryUnitID = ISNULL([Value], 0) FROM Config WHERE Name = 'MonetaryUnit';
+SELECT @@SelectedMonetaryUnitID = ISNULL([Value], @@MainMonetaryUnitID) FROM Options WHERE [Name] = 'MonetaryUnit' AND UserID = _UserID_
+SELECT TOP 50 Personnel.ID, [dbo].[DisplayPerson](ID, 1) AS Title
+		 , ISNULL( (SELECT SUM( [dbo].[ToMonetary](_UserID_ , DocumentAccounting.Date, (ISNULL(DocumentAccountingItems.Due, 0) - ISNULL(DocumentAccountingItems.Owe, 0)))) 
+         FROM DocumentAccountingItems 
+         INNER JOIN DocumentAccounting ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID
+          WHERE DocumentAccounting.WorkflowStatus = 1 
+            AND PersonnelID=Personnel.ID
+            AND TreePath IN (SELECT TreePath FROM Trees WHERE PersonNeed=1)), 0) Remain
+         , Code, PCoding, PIdentify, Personnel.Nature
+         , Personnel.HomeAddress
+FROM Personnel WHERE Enabled = 1 AND
+('@TreePath'='' 
+OR NOT EXISTS (SELECT ID FROM TreePersonnel WHERE TreePath='@TreePath') -- the Tree has no personnel
+OR EXISTS (SELECT ID FROM TreePersonnel WHERE TreePath='@TreePath' AND PersonnelID=Personnel.ID) -- the tree has this personnel
+)
+AND
+((Personnel.Name + ' ' + Personnel.Surname + ISNULL(PIdentify, '') + ' ' + ISNULL(Code, '')) LIKE N'%@Title%'
+OR PCoding LIKE N'%@Title%' OR PIdentify LIKE N'%@Title%' OR [dbo].[DisplayPerson](ID, 1) LIKE N'%@Title%')
+
+AND (NOT EXISTS (SELECT OtherID FROM GroupingMember 
+ INNER JOIN Grouping ON Grouping.ID = GroupingMember.GroupingID
+ WHERE OtherID = Personnel.ID AND ISNULL(Grouping.GroupingType, -1) = 0)
+ OR (EXISTS (SELECT OtherID FROM GroupingMember 
+ INNER JOIN Grouping ON Grouping.ID = GroupingMember.GroupingID
+ WHERE OtherID = Personnel.ID AND ISNULL(Grouping.GroupingType, -1) = 0
+ AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_	
+ AND Roles.Access LIKE ('%;pg_' + CONVERT(nvarchar(10), Grouping.ID) + ';%')))))" />
+  <query n="defaultstoredraftperson" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title FROM Personnel WHERE Personnel.ID = dbo.GetSetting('StoreDraftBuyerID') " />
+  <query n="personneldetailauto" q="SELECT Personnel.ID, NatinoalCode, Code, DiscountPercent FROM Personnel WHERE ID = '@Title' " />
+
+  <query n="ppersonnelauto" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title, Personnel.Type FROM Personnel WHERE Enabled = 1 AND (Personnel.Name + ' ' + Personnel.Surname) LIKE N'%@Title%'" />
+  <query n="personnelallauto" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title, Code FROM Personnel WHERE Enabled = 1 AND (Personnel.Type=1 or Personnel.Type=0) AND (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%' AND dbo.CanWorkToday(Personnel.ID)=1" />
+  <query n="personnelforshift" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title, Code FROM Personnel WHERE (Personnel.Type=1 or Personnel.Type=0) AND (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%' " />
+
+  <query n="shiftfilterauto" q="select Shifts.ID, (Shifts.Title +' '+ ShiftGroup.Title) AS Title ,Shifts.ShiftGroupID from Shifts  inner join ShiftGroup on Shifts.ShiftGroupID=ShiftGroup.ID where (Shifts.Title + ' ' + ShiftGroup.Title) LIKE N'%@Title%' "/>
+  <query n="storepersonnelauto" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title FROM Personnel INNER JOIN AllocationShifts ON Personnel.ID=AllocationShifts.PersonnelID INNER JOIN Shifts ON AllocationShifts.ShiftID=Shifts.ID WHERE (Personnel.Type=100 OR Personnel.Type=1) AND (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%' AND CONVERT(time, CURRENT_TIMESTAMP ) BETWEEN Shifts.StartTime AND Shifts.EndTime AND CONVERT(date,CURRENT_TIMESTAMP) between AllocationShifts.FromDate and AllocationShifts.ToDate" />
+  <query n="allocationshiftauto_OLD" q="select AllocationShiftsView.ID, (AllocationShiftsView.PersonnelName +' '+ AllocationShiftsView.ShiftName+''+Convert(nvarchar, AllocationShifts.Date)) AS Title FROM AllocationShiftsView inner join AllocationShifts On AllocationShiftsView.ID=AllocationShifts.ID where AllocationShifts.Date &gt;= @Dates_ISDATE AND (AllocationShiftsView.PersonnelName + ' ' + AllocationShiftsView.ShiftName) LIKE N'%@Title%' "/>
+  <query n="allocationshiftauto" q="SELECT AllocationShiftsView.ID, AllocationShiftsView.PersonnelName, AllocationShiftsView.ShiftName, AllocationShifts.Date FROM AllocationShiftsView inner join AllocationShifts On AllocationShiftsView.ID=AllocationShifts.ID where AllocationShifts.Date &gt;= @Dates_ISDATE AND (AllocationShiftsView.PersonnelName + ' ' + AllocationShiftsView.ShiftName) LIKE N'%@Title%' "/>
+
+  
+  <query n="pharmacyauto" q="SELECT Ward.Name FROM Ward WHERE Ward.SectionType=2 AND Enabled=1"/>
+  <query n="labauto" q="SELECT Ward.Name FROM Ward WHERE Ward.SectionType=0 AND Enabled=1"/>
+  <query n="radiologyauto" q="SELECT Ward.Name FROM Ward WHERE Ward.SectionType=1 AND Enabled=1"/>
+  <query n="topicauto" q="select ID, Title, Code from Topic WHERE (Title like N'%@Title%' OR Code LIKE N'%@Title%') AND __PrOgrAmconD__"/>
+  
+  <query n="purchaseitemauto" q="select ID,StoreServiceName AS Title from PurchaseItemsView where StoreServiceName LIKE N'%@Title%'"/>
+
+  <query n="surgerydefinitionauto" q="SELECT ID, Title, Code, Price FROM SurgeryDefinition WHERE (Title + ' ' + CONVERT(nvarchar(255), Code)) LIKE N'%@Title%'" />
+  <query n="bedauto" q="SELECT ID, No FROM Bed WHERE No LIKE N'%@Title%' AND Enabled=1" />
+
+  <query n="supplierauto" q="SELECT ID, ISNULL(CompanyName, ''), (ISNULL(Name, '') + ' ' + ISNULL(Surname, '')) AS Fullname FROM Supplier WHERE ISNULL(CompanyName, '') LIKE N'%@Title%' OR (ISNULL(Name, '') + ' ' + ISNULL(Surname, '')) LIKE N'%@Title%'" />
+  <query n="supplierdefaultauto" q="SELECT ID, CompanyName, (Name + ' ' + Surname) AS Fullname FROM Supplier WHERE IsDefault=1" />
+  <query n="agentauto" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title, Personnel.Code FROM Personnel WHERE (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%' AND (Personnel.Type=2) " />
+  <query n="agentautoOLD" q="SELECT Personnel.ID, [dbo].[DisplayPerson](Personnel.ID, 0) AS Title, Personnel.Code FROM Personnel INNER JOIN AllocationShifts ON Personnel.ID=AllocationShifts.PersonnelID INNER JOIN Shifts ON AllocationShifts.ShiftID=Shifts.ID WHERE (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%' AND CONVERT(time, CURRENT_TIMESTAMP ) BETWEEN Shifts.StartTime AND Shifts.EndTime  AND (Personnel.Type=2) AND CONVERT(date,CURRENT_TIMESTAMP) between AllocationShifts.FromDate and AllocationShifts.ToDate" />
+  <query n="servicetypeauto1" q="SELECT ID, FullName, Code FROM ServiceTypeView WHERE FullName LIKE N'%@Title%' AND Enabled=1 AND ID != @CurId
+         AND ID NOT IN (SELECT ST.ID FROM ServiceType ST WHERE ST.ParentID = @CurId)" />
+  <query n="servicetypeauto" q="SELECT ID, FullName, Code FROM ServiceTypeView WHERE ID  NOT IN (SELECT ISNULL(ParentID, -1) FROM ServiceType) AND (FullName + ' ' + CONVERT(nvarchar(255), Code)) LIKE N'%@Title%' AND Enabled=1" />
+  <query n="servicetypeauto2" q="SELECT ID, FullName, Code FROM ServiceTypeView WHERE (FullName + ' ' + CONVERT(nvarchar(255), Code)) LIKE N'%@Title%' AND Enabled=1" />
+  <query n="drug1auto" q="SELECT Service.ID, Service.Title, Service.Code, Service.Available FROM Service INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE ServiceType.Type=1 AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+  <query n="storeservicesauto" q="DECLARE @@HideZero BIT, @@SalePriceDecimalRound INT;
+    SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+    SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+    SELECT TOP 15
+    StoreServicesView.ID
+    , ServicePriceView.ServiceFullName
+    , ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END , @@SalePriceDecimalRound)
+    , ExpireDate
+    , CASE WHEN ServiceBatches.ID IS NULL THEN
+        StoreServicesView.Income
+      ELSE
+        ServiceBatches.Income
+      END Income
+    , CASE WHEN ServiceBatches.ID IS NULL THEN
+        StoreServicesView.Outcome
+      ELSE
+        ServiceBatches.Outcome
+      END Outcome
+    , UnitID
+    , UnitName
+    , ModelName
+    , ServicePriceView.SalesMancommission
+    , FreeBase
+    , ProfitPercent
+    , ISNULL( [dbo].[GetServicePriceWithCurrencyPriceDifference](StoreServicesView.ID), ISNULL([dbo].[GetServiceCityBasePrice](ServicePriceView.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE()), ISNULL(ServicePriceView.TheLPSP, ServicePriceView.TheLPBP))) SalePrice
+    , ISNULL(ServiceView.Code, ISNULL(ServicePriceView.SCoding ,'' )) Coding
+    , ServicePriceView.TheLPBP ByePrice
+    , StoreServicesView.NotConfirmOutcome
+    , (SELECT TOP 1 SalePrice FROM GroupingPrice
+	    WHERE ServicePriceID = ServicePriceView.ID 
+	    AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] 
+	    ON GroupingMember.GroupingID=[Grouping].ID
+			     WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID)) GroupingSalePrice
+    , -1 ServiceVariateID
+    , '' ServiceVarTitle
+    , CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+    , ServicePriceView.DefaultDiscount
+    , ServiceView.IsVirtual
+    , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = ServiceView.ID) AS GraterUnitContext
+    , (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = ServiceView.ID) AS MiddleUnitContext
+    , ServiceView.Pricing
+	  , ServiceView.HasRelatedService
+    , ServicePriceView.ConsumerPrice
+	  , ServicePriceView.PricingSalePrice
+    , CONVERT(NVARCHAR(50), CONVERT(DATE, ExpireDate)) AS ExpireDateStirng
+    , ServiceView.ID AS ServiceID
+    , ServiceBatches.ID AS ServiceBatchID
+    , ServiceBatches.BatchNumber
+    , ServiceView.ServiceTaxVat
+    FROM StoreServicesView
+    INNER JOIN StoreServiceDefView ON StoreServicesView.StoreServiceDefID = StoreServiceDefView.ID 
+    INNER JOIN ServicePriceView ON StoreServiceDefView.ServicePriceID = ServicePriceView.ID 
+    INNER JOIN ServiceView ON ServiceView.ID=ServicePriceView.ServiceID 
+    LEFT OUTER JOIN ServiceBatches ON ServiceBatches.StoreServiceID = StoreServicesView.ID
+   -- LEFT JOIN ServiceVariate ON ServiceView.ID = ServiceVariate.ServiceID
+    WHERE ServiceView.[Enabled] = 1 AND (@@HideZero = 0 OR (ISNULL(ServiceView.IsVirtual, 0) = 1) OR (StoreServicesView.Income - StoreServicesView.Outcome) > 0)
+    AND (StoreServiceDefView.StoreID = ISNULL(@StoreID, 0) OR ( 0 >= ISNULL(@StoreID, 0) AND StoreServiceDefView.StoreID IN (SELECT ID FROM Stores WHERE Enabled=1
+		    AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		    AND Roles.Access LIKE ('%;store_' + CONVERT(nvarchar(10), Stores.ID) + ';%')))))
+    AND [dbo].[ShowStoreServiceBaseAvailability] (StoreServicesView.ID) = 1	
+    AND (0 = ISNULL(__CloudAccountID__, 0) OR (0 != ISNULL(__CloudAccountID__, 0) AND ServiceView.ID IN (SELECT ISNULL(ServiceID, 0) FROM ServiceTaxPayer WHERE __CloudAccountCondition__)))
+    AND ((ServicePriceView.ServiceFullName) LIKE N'%@Title%'
+    OR (ServicePriceView.ServiceFullName + '-'  + StoreServiceDefView.StoreTitle) LIKE N'%@Title%'
+    OR ServiceView.BarCode LIKE '@Title' OR ServiceView.Code LIKE '%@Title%' OR ServiceView.GenericCode LIKE '%@Title%' OR ServiceBatches.BatchNumber LIKE '%@Title%')
+    ORDER BY ServicePriceView.ServiceFullName, StoreServicesView.ExpireDate" s="" f=""/>
+
+  <query n="storeservicesautostorehandling" q="DECLARE @@HideZero BIT, @@SalePriceDecimalRound INT;
+   -- SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+    SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 4), 0);
+    SELECT TOP 100
+    StoreServicesView.ID
+    , Service.Title
+    , ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END , @@SalePriceDecimalRound)
+    , ExpireDate
+    , StoreServicesView.Income
+    , StoreServicesView.Outcome
+    , UnitID
+    , (SELECT Title FROM Units WHERE ID = Service.UnitID) AS UnitName
+    , '' ModelName
+    , 0 SalesMancommission
+    , FreeBase
+    , ProfitPercent
+    --, ISNULL( [dbo].[GetServicePriceWithCurrencyPriceDifference](StoreServicesView.ID), ISNULL([dbo].[GetServiceCityBasePrice](ServicePriceView.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE())
+	, ISNULL(ServicePrice.TheLPSP, ServicePrice.TheLPBP) SalePrice
+	--)) SalePrice
+    , Service.Code Coding
+    , ServicePrice.TheLPBP ByePrice
+    ,0 NotConfirmOutcome
+    --, (SELECT TOP 1 SalePrice FROM GroupingPrice
+	   -- WHERE ServicePriceID = ServicePriceView.ID 
+	   -- AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] 
+	   -- ON GroupingMember.GroupingID=[Grouping].ID
+			 --    WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID))
+	, 0 GroupingSalePrice
+    , -1 ServiceVariateID
+    , '' ServiceVarTitle
+    , CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+    , 0 DefaultDiscount
+    , Service.IsVirtual
+    , 0 AS GraterUnitContext
+    , 0 AS MiddleUnitContext
+    , Service.Pricing
+	, 0 HasRelatedService
+  , CONVERT(NVARCHAR(50), CONVERT(DATE, ExpireDate)) AS ExpireDateStirng
+  , (SELECT ServiceTypeView.FullName FROM ServiceTypeView WHERE ID = Service.ServiceTypeID) AS ServiceTypeName
+    FROM StoreServicesView
+    LEFT OUTER JOIN StoreServiceDefView ON StoreServicesView.StoreServiceDefID = StoreServiceDefView.ID 
+    LEFT OUTER JOIN ServicePrice ON StoreServiceDefView.ServicePriceID = ServicePrice.ID 
+    LEFT OUTER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+    --LEFT JOIN ServiceVariate ON Service.ID = ServiceVariate.ServiceID
+    WHERE Service.[Enabled] = 1 
+    --AND (@@HideZero = 0 OR (ISNULL(Service.IsVirtual, 0) = 1) OR (StoreServicesView.Income - StoreServicesView.Outcome) > 0)
+    AND (StoreServiceDefView.StoreID = ISNULL(@StoreID, 0) OR ( 0 >= ISNULL(@StoreID, 0) AND StoreServiceDefView.StoreID IN (SELECT ID FROM Stores WHERE Enabled=1
+		    AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		    AND Roles.Access LIKE ('%;store_' + CONVERT(nvarchar(10), Stores.ID) + ';%')))))
+    --AND [dbo].[ShowStoreServiceBaseAvailability] (StoreServicesView.ID) = 1 
+	 -- AND CONVERT(DATE, StoreServicesView.ExpireDate) > CONVERT(DATE, (SELECT StartDate FROM StoreHandling WHERE ID = @StoreHandlingID))
+    AND ((Service.Title) LIKE N'%@Title%'
+    OR (Service.Title + '-'  + StoreServiceDefView.StoreTitle) LIKE N'%@Title%'
+   -- OR (Service.BarCode = '@Title' OR ('@Title' LIKE ('%' + Service.BarCode + '%') AND ISNULL(Service.BarCode, '') != ''))
+	 -- OR (ServiceVariate.VarBarCode = '@Title' OR ('@Title' LIKE ('%' + ServiceVariate.VarBarCode + '%') AND ISNULL(ServiceVariate.VarBarCode, '') != ''))
+	  OR Service.Code LIKE '%@Title%' OR Service.GenericCode LIKE '%@Title%')
+    ORDER BY ISNULL(Service.SellCounter, 0) DESC 
+	, Service.Title
+	,  StoreServicesView.ExpireDate" s="" f=""/>
+
+  <query n="storeservicesautodrugstore" q="DECLARE @@HideZero BIT, @@SalePriceDecimalRound INT;
+    SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+    SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+    SELECT TOP 15
+    StoreServicesView.ID
+    , Service.Title
+    , ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END , @@SalePriceDecimalRound)
+    , ExpireDate
+    , CASE WHEN ServiceBatches.ID IS NULL THEN
+        StoreServicesView.Income
+      ELSE
+        ServiceBatches.Income
+      END Income
+    , CASE WHEN ServiceBatches.ID IS NULL THEN
+        StoreServicesView.Outcome
+      ELSE
+        ServiceBatches.Outcome
+      END Outcome
+    , UnitID
+    , (SELECT Title FROM Units WHERE ID = Service.UnitID) AS UnitName
+    , '' ModelName
+    , 0 SalesMancommission
+    , FreeBase
+    , ProfitPercent
+    --, ISNULL( [dbo].[GetServicePriceWithCurrencyPriceDifference](StoreServicesView.ID), ISNULL([dbo].[GetServiceCityBasePrice](ServicePrice.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE())
+	, ISNULL(ServicePrice.TheLPSP, ServicePrice.TheLPBP) SalePrice
+	--)) SalePrice
+    , Service.Code Coding
+    , ServicePrice.TheLPBP ByePrice
+    ,0 NotConfirmOutcome
+    --, (SELECT TOP 1 SalePrice FROM GroupingPrice
+	   -- WHERE ServicePriceID = ServicePrice.ID 
+	   -- AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] 
+	   -- ON GroupingMember.GroupingID=[Grouping].ID
+			 --    WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID))
+	, 0 GroupingSalePrice
+    , -1 ServiceVariateID
+    , '' ServiceVarTitle
+    , CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+    , 0 DefaultDiscount
+    , Service.IsVirtual
+    , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+    , (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+    , Service.Pricing
+	, (CASE WHEN Service.ID IN (SELECT ServiceID FROM ServiceRelation) THEN 1 ELSE 0 END) AS HasRelatedService
+  , CONVERT(NVARCHAR(50), CONVERT(DATE, ExpireDate)) AS ExpireDateStirng
+  , Service.GenericCode
+  , StoreServiceDefView.StoreLayoutName
+	, ServicePrice.PricingSalePrice
+  , '' Title2
+  , Service.Comments
+  , Service.HasTechnicalRight
+  , [dbo].[CheckServiceTypeIsSupplement](Service.ServiceTypeID) AS IsSupplement
+  , Service.ID AS ServiceID
+  , ServiceBatches.ID AS ServiceBatchID
+  , ServiceBatches.BatchNumber  
+    FROM StoreServicesView
+    LEFT OUTER JOIN StoreServiceDefView ON StoreServicesView.StoreServiceDefID = StoreServiceDefView.ID 
+    LEFT OUTER JOIN ServicePrice ON StoreServiceDefView.ServicePriceID = ServicePrice.ID 
+    LEFT OUTER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+    LEFT OUTER JOIN ServiceBatches ON ServiceBatches.StoreServiceID = StoreServicesView.ID
+   -- LEFT JOIN ServiceVariate ON Service.ID = ServiceVariate.ServiceID
+    WHERE Service.[Enabled] = 1 AND (@@HideZero = 0 OR (ISNULL(Service.IsVirtual, 0) = 1) OR (StoreServicesView.Income - StoreServicesView.Outcome) > 0)
+    AND (StoreServiceDefView.StoreID = ISNULL(@StoreID, 0) OR ( 0 >= ISNULL(@StoreID, 0) AND StoreServiceDefView.StoreID IN (SELECT ID FROM Stores WHERE Enabled=1
+		    AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		    AND Roles.Access LIKE ('%;store_' + CONVERT(nvarchar(10), Stores.ID) + ';%')))))
+    --AND [dbo].[ShowStoreServiceBaseAvailability] (StoreServicesView.ID) = 1 
+	AND CONVERT(DATE, StoreServicesView.ExpireDate) > CONVERT(DATE, GETDATE())
+    AND ((Service.Title) LIKE N'%@Title%'
+    OR ISNULL(ServicePrice.TheLPSP, 0) LIKE N'%@Title%'
+    OR (Service.Title + '-'  + StoreServiceDefView.StoreTitle) LIKE N'%@Title%'
+    OR Service.GenericCode LIKE '%@Title%' OR (@IsPrescription = 0 AND Service.Code LIKE '%@Title%') OR ServiceBatches.BatchNumber LIKE '%@Title%')
+    ORDER BY ISNULL(Service.SellCounter, 0) DESC
+    ,  StoreServicesView.ExpireDate" s="" f=""/>
+  
+  <query n="storeservicesautodrugstorebytitle2" q="DECLARE @@HideZero BIT, @@SalePriceDecimalRound INT;
+    SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+    SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+    SELECT TOP 15
+    StoreServicesView.ID
+    , Service.Title
+    , ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END , @@SalePriceDecimalRound)
+    , ExpireDate
+    , CASE WHEN ServiceBatches.ID IS NULL THEN
+        StoreServicesView.Income
+      ELSE
+        ServiceBatches.Income
+      END Income
+    , CASE WHEN ServiceBatches.ID IS NULL THEN
+        StoreServicesView.Outcome
+      ELSE
+        ServiceBatches.Outcome
+      END Outcome
+    , UnitID
+    , (SELECT Title FROM Units WHERE ID = Service.UnitID) AS UnitName
+    , '' ModelName
+    , 0 SalesMancommission
+    , FreeBase
+    , ProfitPercent
+    --, ISNULL( [dbo].[GetServicePriceWithCurrencyPriceDifference](StoreServicesView.ID), ISNULL([dbo].[GetServiceCityBasePrice](ServicePrice.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE())
+	, ISNULL(ServicePrice.TheLPSP, ServicePrice.TheLPBP) SalePrice
+	--)) SalePrice
+    , Service.Code Coding
+    , ServicePrice.TheLPBP ByePrice
+    ,0 NotConfirmOutcome
+    --, (SELECT TOP 1 SalePrice FROM GroupingPrice
+	   -- WHERE ServicePriceID = ServicePrice.ID 
+	   -- AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] 
+	   -- ON GroupingMember.GroupingID=[Grouping].ID
+			 --    WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID))
+	, 0 GroupingSalePrice
+    , -1 ServiceVariateID
+    , '' ServiceVarTitle
+    , CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+    , 0 DefaultDiscount
+    , Service.IsVirtual
+    , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+    , (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+    , Service.Pricing
+	, (CASE WHEN Service.ID IN (SELECT ServiceID FROM ServiceRelation) THEN 1 ELSE 0 END) AS HasRelatedService
+  , CONVERT(NVARCHAR(50), CONVERT(DATE, ExpireDate)) AS ExpireDateStirng
+  , Service.GenericCode
+  , StoreServiceDefView.StoreLayoutName
+	, ServicePrice.PricingSalePrice
+  , Service.Title2
+  , Service.Comments
+  , Service.HasTechnicalRight
+  , [dbo].[CheckServiceTypeIsSupplement](Service.ServiceTypeID) AS IsSupplement
+  , Service.ID AS ServiceID
+  , ServiceBatches.ID AS ServiceBatchID
+  , ServiceBatches.BatchNumber  
+    FROM StoreServicesView
+    LEFT OUTER JOIN StoreServiceDefView ON StoreServicesView.StoreServiceDefID = StoreServiceDefView.ID 
+    LEFT OUTER JOIN ServicePrice ON StoreServiceDefView.ServicePriceID = ServicePrice.ID 
+    LEFT OUTER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+    LEFT OUTER JOIN ServiceBatches ON ServiceBatches.StoreServiceID = StoreServicesView.ID
+   -- LEFT JOIN ServiceVariate ON Service.ID = ServiceVariate.ServiceID
+    WHERE Service.[Enabled] = 1 AND (@@HideZero = 0 OR (ISNULL(Service.IsVirtual, 0) = 1) OR (StoreServicesView.Income - StoreServicesView.Outcome) > 0)
+    AND (StoreServiceDefView.StoreID = ISNULL(@StoreID, 0) OR ( 0 >= ISNULL(@StoreID, 0) AND StoreServiceDefView.StoreID IN (SELECT ID FROM Stores WHERE Enabled=1
+		    AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		    AND Roles.Access LIKE ('%;store_' + CONVERT(nvarchar(10), Stores.ID) + ';%')))))
+    --AND [dbo].[ShowStoreServiceBaseAvailability] (StoreServicesView.ID) = 1 
+	AND CONVERT(DATE, StoreServicesView.ExpireDate) > CONVERT(DATE, GETDATE())
+    AND ((Service.Title2) LIKE N'%@Title%'
+    OR (Service.Title2 + '-'  + StoreServiceDefView.StoreTitle) LIKE N'%@Title%'
+    OR Service.Title LIKE '%@Title%'
+    OR Service.GenericCode LIKE '%@Title%' OR (@IsPrescription = 0 AND Service.Code LIKE '%@Title%') OR ServiceBatches.BatchNumber LIKE '%@Title%')
+    ORDER BY ISNULL(Service.SellCounter, 0) DESC,  StoreServicesView.ExpireDate" s="" f=""/>
+  
+  <query n="storeservicesbarcodeauto" q="DECLARE @@SalePriceDecimalRound INT, @@BeginingOfScaleBarCode NVARCHAR(50), @@HideZero BIT;
+SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+SET @@BeginingOfScaleBarCode = dbo.GetSetting('BeginingOfScaleBarCode');
+
+BEGIN TRY 
+    DROP TABLE #StoreServicesBarcodeAuto
+END TRY
+BEGIN CATCH END CATCH
+CREATE TABLE #StoreServicesBarcodeAuto (ID INT, Title nvarchar(1000), SalePrice NUMERIC(18, 4), ExpireDate DateTime
+, Income FLOAT, Outcome FLOAT, UnitID INT, UnitName nvarchar(100), ModelName nvarchar(100), SalesMancommission FLOAT
+, FreeBase NUMERIC(18, 4), ProfitPercent FLOAT, TheLPSP NUMERIC(18, 4), Code NVARCHAR(100)
+, ByePrice NUMERIC(18, 4), NotConfirmOutcome FLOAT, GroupingSalePrice NUMERIC(18, 4)
+, ServiceVariateID INT, ServiceVarTitle nvarchar(1000), StoreName nvarchar(200), DefaultDiscount  NUMERIC(18, 4)
+, IsVirtual BIT, GraterUnitContext FLOAT, MiddleUnitContext FLOAT, Pricing INT, HasRelatedService INT
+, ConsumerPrice NUMERIC(18, 4), PricingSalePrice NUMERIC(18, 4), ExpireDateStirng NVARCHAR(100), ServiceID INT);
+
+INSERT INTO #StoreServicesBarcodeAuto
+SELECT 
+StoreServices.ID
+, ServicePriceView.ServiceFullName
+, ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END , @@SalePriceDecimalRound)
+, ExpireDate
+, StoreServices.Income
+, StoreServices.Outcome
+, UnitID
+, UnitName
+, ModelName
+, ServicePriceView.SalesMancommission
+, FreeBase
+, ProfitPercent
+, ISNULL([dbo].[GetServiceCityBasePrice](ServicePriceView.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE()), ServicePriceView.TheLPSP) SalePrice
+, ISNULL(ServiceView.Code, [dbo].[GetCoding](1, ServicePriceView.ID )) Coding
+, ServicePriceView.TheLPBP ByePrice
+, 0 NotConfirmOutcome -- not used
+, (SELECT TOP 1 SalePrice FROM GroupingPrice
+	WHERE ServicePriceID = ServicePriceView.ID 
+	AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] ON GroupingMember.GroupingID=[Grouping].ID
+			 WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID)) GroupingSalePrice
+, -1 ServiceVariateID
+, '' ServiceVarTitle
+, CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+, ServicePriceView.DefaultDiscount
+, ServiceView.IsVirtual
+, (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = ServiceView.ID) AS GraterUnitContext
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = ServiceView.ID) AS MiddleUnitContext
+, ServiceView.Pricing
+, ServiceView.HasRelatedService
+, ServicePriceView.ConsumerPrice
+, ServicePriceView.PricingSalePrice
+, '' ExpireDateStirng
+, ServiceView.ID AS ServiceID
+, ServiceBatches.ID AS ServiceBatchID
+, ServiceBatches.BatchNumber
+, ServiceView.ServiceTaxVat
+FROM StoreServices 
+INNER JOIN StoreServiceDefView ON StoreServices.StoreServiceDefID = StoreServiceDefView.ID 
+INNER JOIN ServicePriceView ON StoreServiceDefView.ServicePriceID = ServicePriceView.ID 
+INNER JOIN ServiceView ON ServiceView.ID=ServicePriceView.ServiceID 
+LEFT JOIN ServiceVariate ON ServiceView.ID = ServiceVariate.ServiceID 
+WHERE ServiceView.[Enabled] = 1
+AND (0 = ISNULL(__CloudAccountID__, 0) OR (0 != ISNULL(__CloudAccountID__, 0) AND ServiceView.ID IN (SELECT ISNULL(ServiceID, 0) FROM ServiceTaxPayer WHERE __CloudAccountCondition__)))
+AND (@@HideZero = 0 OR (ISNULL(ServiceView.IsVirtual, 0) = 1) OR (StoreServices.Income - StoreServices.Outcome) > 0) AND
+(StoreServiceDefView.StoreID = ISNULL(@StoreID, 0) OR ( 0 >= ISNULL(@StoreID, 0) AND StoreServiceDefView.StoreID IN (SELECT ID FROM Stores WHERE Enabled=1
+		    AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		    AND Roles.Access LIKE ('%;store_' + CONVERT(nvarchar(10), Stores.ID) + ';%')))))
+AND CONVERT(DATE, StoreServices.ExpireDate) > CONVERT(DATE, GETDATE())
+AND (ServiceView.BarCode = '@Title' OR ( ISNULL(ServiceView.BarCode, '') != '' AND LEN(ServiceView.BarCode) >= 30 AND ServiceView.BarCode LIKE '%@Title%')
+OR (ISNULL(@@BeginingOfScaleBarCode, '') != '' AND LEN(ServiceView.BarCode) > LEN(@@BeginingOfScaleBarCode) AND '@Title' LIKE @@BeginingOfScaleBarCode + '%' AND '@Title' LIKE ServiceView.BarCode + '%')
+)
+ORDER BY StoreServices.ExpireDate
+
+SELECT * FROM #StoreServicesBarcodeAuto
+WHERE (ISNULL(#StoreServicesBarcodeAuto.Income, 0) - ISNULL(#StoreServicesBarcodeAuto.Outcome, 0)) > 0  
+
+UNION ALL
+
+SELECT * FROM #StoreServicesBarcodeAuto
+WHERE 0 >= (ISNULL(#StoreServicesBarcodeAuto.Income, 0) - ISNULL(#StoreServicesBarcodeAuto.Outcome, 0)) " s="" f=""/>
+
+  <query n="storeservicesbarcodeautodrugstore" q="DECLARE @@HideZero BIT, @@SalePriceDecimalRound INT;
+    SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+
+BEGIN TRY 
+    DROP TABLE #StoreServicesBarcodeAutoDrugstore
+END TRY
+BEGIN CATCH END CATCH
+CREATE TABLE #StoreServicesBarcodeAutoDrugstore (ID INT, Title nvarchar(1000), SalePrice NUMERIC(18, 4), ExpireDate DateTime
+, Income FLOAT, Outcome FLOAT, UnitID INT, UnitName nvarchar(100), ModelName nvarchar(100), SalesMancommission FLOAT
+, FreeBase NUMERIC(18, 4), ProfitPercent FLOAT, TheLPSP NUMERIC(18, 4), Code NVARCHAR(100)
+, ByePrice NUMERIC(18, 4), NotConfirmOutcome FLOAT, GroupingSalePrice NUMERIC(18, 4)
+, ServiceVariateID INT, ServiceVarTitle nvarchar(1000), StoreName nvarchar(200), DefaultDiscount  NUMERIC(18, 4)
+, IsVirtual BIT, GraterUnitContext FLOAT, MiddleUnitContext FLOAT, Pricing INT, HasRelatedService INT, ExpireDateStirng nvarchar(200)
+, GenericCode nvarchar(200), StoreLayoutName nvarchar(200), PricingSalePrice NUMERIC(18, 4), Title2 nvarchar(1000)
+, Comments nvarchar(2000), HasTechnicalRight BIT, IsSupplement INT, ServiceID INT);
+         
+INSERT INTO #StoreServicesBarcodeAutoDrugstore
+SELECT 
+StoreServices.ID
+, Service.Title
+, ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END, @@SalePriceDecimalRound)
+, ExpireDate
+, StoreServices.Income
+, StoreServices.Outcome
+, UnitID
+, (SELECT Title FROM Units WHERE ID = Service.UnitID) AS UnitName
+, '' ModelName
+, 0 SalesMancommission
+, FreeBase
+, ProfitPercent
+, ISNULL(ServicePrice.TheLPSP, ServicePrice.TheLPBP) --ISNULL([dbo].[GetServiceCityBasePrice](ServicePrice.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE()), ServicePrice.TheLPSP) SalePrice
+, Service.Code --ISNULL(Service.Code, [dbo].[GetCoding](1, ServicePrice.ID )) Coding
+, ServicePrice.TheLPBP ByePrice
+, 0 NotConfirmOutcome -- not used
+--, (SELECT TOP 1 SalePrice FROM GroupingPrice
+	--WHERE ServicePriceID = ServicePrice.ID 
+	--AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] ON GroupingMember.GroupingID=[Grouping].ID
+			-- WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID)) GroupingSalePrice
+ , 0 GroupingSalePrice
+, -1 ServiceVariateID
+, '' ServiceVarTitle
+, CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+, 0 DefaultDiscount
+, Service.IsVirtual
+, (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+, Service.Pricing
+, (CASE WHEN Service.ID IN (SELECT ServiceID FROM ServiceRelation) THEN 1 ELSE 0 END) AS HasRelatedService
+, CONVERT(NVARCHAR(50), CONVERT(DATE, ExpireDate)) AS ExpireDateStirng
+, Service.GenericCode
+, StoreServiceDefView.StoreLayoutName
+, ServicePrice.PricingSalePrice
+, '' Title2
+, service.Comments
+, Service.HasTechnicalRight
+, [dbo].[CheckServiceTypeIsSupplement](Service.ServiceTypeID) AS IsSupplement
+, Service.ID AS ServiceID
+FROM StoreServices 
+INNER JOIN StoreServiceDefView ON StoreServices.StoreServiceDefID = StoreServiceDefView.ID 
+INNER JOIN ServicePrice ON StoreServiceDefView.ServicePriceID = ServicePrice.ID 
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN ServiceVariate ON Service.ID = ServiceVariate.ServiceID 
+WHERE Service.[Enabled] = 1 AND (@@HideZero = 0 OR (ISNULL(Service.IsVirtual, 0) = 1) OR (StoreServices.Income - StoreServices.Outcome) > 0)
+AND (StoreServiceDefView.StoreID = ISNULL(@StoreID, 0) OR ( 0 >= ISNULL(@StoreID, 0) AND StoreServiceDefView.StoreID IN (SELECT ID FROM Stores WHERE Enabled=1
+		    AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		    AND Roles.Access LIKE ('%;store_' + CONVERT(nvarchar(10), Stores.ID) + ';%')))))
+AND CONVERT(DATE, StoreServices.ExpireDate) > CONVERT(DATE, GETDATE())
+AND (Service.BarCode = '@Title' OR ( ISNULL(Service.BarCode, '') != '' AND LEN(Service.BarCode) >= 13 AND Service.BarCode LIKE '%@Title%'))
+AND (SUBSTRING(REPLACE(CONVERT(DATE, StoreServices.ExpireDate), '-', ''), 1, 6) = @EDate OR @EDate = -1) --202303
+ORDER BY StoreServices.ExpireDate
+SELECT * FROM #StoreServicesBarcodeAutoDrugstore
+WHERE (ISNULL(#StoreServicesBarcodeAutoDrugstore.Income, 0) - ISNULL(#StoreServicesBarcodeAutoDrugstore.Outcome, 0)) > 0  
+
+UNION ALL
+
+SELECT * FROM #StoreServicesBarcodeAutoDrugstore
+WHERE 0 >= (ISNULL(#StoreServicesBarcodeAutoDrugstore.Income, 0) - ISNULL(#StoreServicesBarcodeAutoDrugstore.Outcome, 0)) " s="" f=""/>
+  
+  <query n="storeservicesvariatebarcodeauto" q="DECLARE @@SalePriceDecimalRound INT, @@BeginingOfScaleBarCode NVARCHAR(50), @@HideZero BIT;
+SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+SET @@BeginingOfScaleBarCode = dbo.GetSetting('BeginingOfScaleBarCode');
+BEGIN TRY 
+    DROP TABLE #StoreServicesVariateBarcodeAuto
+END TRY
+BEGIN CATCH END CATCH
+CREATE TABLE #StoreServicesVariateBarcodeAuto (ID INT, Title nvarchar(1000), SalePrice NUMERIC(18, 4), ExpireDate DateTime
+, Income FLOAT, Outcome FLOAT, UnitID INT, UnitName nvarchar(100), ModelName nvarchar(100), SalesMancommission FLOAT
+, FreeBase NUMERIC(18, 4), ProfitPercent FLOAT, TheLPSP NUMERIC(18, 4), Code NVARCHAR(100)
+, ByePrice NUMERIC(18, 4), NotConfirmOutcome FLOAT, GroupingSalePrice NUMERIC(18, 4)
+, ServiceVariateID INT, ServiceVarTitle nvarchar(1000), StoreName nvarchar(200), DefaultDiscount  NUMERIC(18, 4)
+, IsVirtual BIT, GraterUnitContext FLOAT, MiddleUnitContext FLOAT, Pricing INT, HasRelatedService INT
+, ConsumerPrice NUMERIC(18, 4), PricingSalePrice NUMERIC(18, 4), ExpireDateStirng NVARCHAR(100), ServiceID INT);
+
+INSERT INTO #StoreServicesVariateBarcodeAuto
+SELECT 
+StoreServices.ID
+, ServicePriceView.ServiceFullName
+, ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END , @@SalePriceDecimalRound)
+, ExpireDate
+, StoreServices.Income
+, StoreServices.Outcome
+, UnitID
+, UnitName
+, ModelName
+, ServicePriceView.SalesMancommission
+, FreeBase
+, ProfitPercent
+, ISNULL([dbo].[GetServiceCityBasePrice](ServicePriceView.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE()), ServicePriceView.TheLPSP) SalePrice
+, ISNULL(ServiceView.Code, [dbo].[GetCoding](1, ServicePriceView.ID )) Coding
+, ServicePriceView.TheLPBP ByePrice
+, 0 NotConfirmOutcome -- not used
+, (SELECT TOP 1 SalePrice FROM GroupingPrice
+	WHERE ServicePriceID = ServicePriceView.ID 
+	AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] ON GroupingMember.GroupingID=[Grouping].ID
+			 WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID)) GroupingSalePrice
+, ServiceVariate.ID
+, ServiceVariate.VarTitle
+, CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+, ServicePriceView.DefaultDiscount
+, ServiceView.IsVirtual
+, (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = ServiceView.ID) AS GraterUnitContext
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = ServiceView.ID) AS MiddleUnitContext
+, ServiceView.Pricing
+, ServiceView.HasRelatedService
+, ServicePriceView.ConsumerPrice
+, ServicePriceView.PricingSalePrice
+, '' AS ExpireDateStirng
+, ServiceView.ID AS ServiceID
+FROM StoreServices 
+INNER JOIN StoreServiceDefView ON StoreServices.StoreServiceDefID = StoreServiceDefView.ID 
+INNER JOIN ServicePriceView ON StoreServiceDefView.ServicePriceID = ServicePriceView.ID 
+INNER JOIN ServiceView ON ServiceView.ID=ServicePriceView.ServiceID 
+LEFT JOIN ServiceVariate ON ServiceView.ID = ServiceVariate.ServiceID
+WHERE ServiceView.[Enabled] = 1
+AND (@@HideZero = 0 OR (ISNULL(ServiceView.IsVirtual, 0) = 1) OR (StoreServices.Income - StoreServices.Outcome) > 0)
+AND (StoreServiceDefView.StoreID = ISNULL(@StoreID, 0) OR ( 0 >= ISNULL(@StoreID, 0) AND StoreServiceDefView.StoreID IN (SELECT ID FROM Stores WHERE Enabled=1
+		    AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		    AND Roles.Access LIKE ('%;store_' + CONVERT(nvarchar(10), Stores.ID) + ';%')))))
+AND CONVERT(DATE, StoreServices.ExpireDate) > CONVERT(DATE, GETDATE())
+AND (ServiceVariate.VarBarCode = '@Title'
+OR (ISNULL(ServiceVariate.VarBarCode, '') != '' AND LEN(ServiceVariate.VarBarCode) >= 30 AND ServiceVariate.VarBarCode LIKE '%@Title%')
+OR (ISNULL(@@BeginingOfScaleBarCode, '') != '' AND LEN(ServiceVariate.VarBarCode) > LEN(@@BeginingOfScaleBarCode) AND '@Title' LIKE @@BeginingOfScaleBarCode + '%' AND '@Title' LIKE ServiceVariate.VarBarCode + '%')
+)
+ORDER BY StoreServices.ExpireDate
+SELECT * FROM #StoreServicesVariateBarcodeAuto
+WHERE (ISNULL(#StoreServicesVariateBarcodeAuto.Income, 0) - ISNULL(#StoreServicesVariateBarcodeAuto.Outcome, 0)) > 0  
+
+UNION ALL
+
+SELECT * FROM #StoreServicesVariateBarcodeAuto
+WHERE 0 >= (ISNULL(#StoreServicesVariateBarcodeAuto.Income, 0) - ISNULL(#StoreServicesVariateBarcodeAuto.Outcome, 0))" s="" f=""/>
+  <query n="storeservicesvariatebarcodeautodrugstore" q="DECLARE @@HideZero BIT, @@SalePriceDecimalRound INT;
+    SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+BEGIN TRY 
+    DROP TABLE #StoreServicesVariateBarcodeAutoDrugstore
+END TRY
+BEGIN CATCH END CATCH
+CREATE TABLE #StoreServicesVariateBarcodeAutoDrugstore (ID INT, Title nvarchar(1000), SalePrice NUMERIC(18, 4), ExpireDate DateTime
+, Income FLOAT, Outcome FLOAT, UnitID INT, UnitName nvarchar(100), ModelName nvarchar(100), SalesMancommission FLOAT
+, FreeBase NUMERIC(18, 4), ProfitPercent FLOAT, TheLPSP NUMERIC(18, 4), Code NVARCHAR(100)
+, ByePrice NUMERIC(18, 4), NotConfirmOutcome FLOAT, GroupingSalePrice NUMERIC(18, 4)
+, ServiceVariateID INT, ServiceVarTitle nvarchar(1000), StoreName nvarchar(200), DefaultDiscount  NUMERIC(18, 4)
+, IsVirtual BIT, GraterUnitContext FLOAT, MiddleUnitContext FLOAT, Pricing INT, HasRelatedService INT, ExpireDateStirng nvarchar(200)
+, GenericCode nvarchar(200), StoreLayoutName nvarchar(200), PricingSalePrice NUMERIC(18, 4)
+, Title2 nvarchar(1000), Comments nvarchar(2000), HasTechnicalRight BIT, IsSupplement INT, ServiceID INT);
+         
+INSERT INTO #StoreServicesVariateBarcodeAutoDrugstore
+
+SELECT 
+StoreServices.ID
+, Service.Title
+, ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END , @@SalePriceDecimalRound)
+, ExpireDate
+, StoreServices.Income
+, StoreServices.Outcome
+, UnitID
+, (SELECT Title FROM Units WHERE ID = Service.UnitID) AS UnitName
+,  '' ModelName
+, 0 SalesMancommission
+, FreeBase
+, ProfitPercent
+--, ISNULL([dbo].[GetServiceCityBasePrice](ServicePrice.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE()), ServicePrice.TheLPSP) SalePrice
+  , ISNULL(ServicePrice.TheLPSP, ServicePrice.TheLPBP)
+--, ISNULL(Service.Code, [dbo].[GetCoding](1, ServicePrice.ID )) Coding
+, Service.Code Coding
+, ServicePrice.TheLPBP ByePrice
+, 0 NotConfirmOutcome -- not used
+--, (SELECT TOP 1 SalePrice FROM GroupingPrice
+--	WHERE ServicePriceID = ServicePrice.ID 
+--	AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] ON GroupingMember.GroupingID=[Grouping].ID
+--			 WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID)) 
+, 0 GroupingSalePrice
+, ServiceVariate.ID
+, ServiceVariate.VarTitle
+, CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+, 0 DefaultDiscount
+, Service.IsVirtual
+, (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+, Service.Pricing
+, (CASE WHEN Service.ID IN (SELECT ServiceID FROM ServiceRelation) THEN 1 ELSE 0 END) AS HasRelatedService
+, CONVERT(NVARCHAR(50), CONVERT(DATE, ExpireDate)) AS ExpireDateStirng
+, Service.GenericCode
+, StoreServiceDefView.StoreLayoutName
+, ServicePrice.PricingSalePrice
+, '' Title2
+, Service.Comments
+, Service.HasTechnicalRight
+, [dbo].[CheckServiceTypeIsSupplement](Service.ServiceTypeID) AS IsSupplement
+, Service.ID AS ServiceID
+FROM StoreServices 
+INNER JOIN StoreServiceDefView ON StoreServices.StoreServiceDefID = StoreServiceDefView.ID 
+INNER JOIN ServicePrice ON StoreServiceDefView.ServicePriceID = ServicePrice.ID 
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN ServiceVariate ON Service.ID = ServiceVariate.ServiceID
+WHERE Service.[Enabled] = 1 AND (@@HideZero = 0 OR (ISNULL(Service.IsVirtual, 0) = 1) OR (StoreServices.Income - StoreServices.Outcome) > 0)
+ AND (StoreServiceDefView.StoreID = ISNULL(@StoreID, 0) OR ( 0 >= ISNULL(@StoreID, 0) AND StoreServiceDefView.StoreID IN (SELECT ID FROM Stores WHERE Enabled=1
+		    AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		    AND Roles.Access LIKE ('%;store_' + CONVERT(nvarchar(10), Stores.ID) + ';%')))))
+ AND CONVERT(DATE, StoreServices.ExpireDate) > CONVERT(DATE, GETDATE())
+ AND (ServiceVariate.VarBarCode = '@Title' OR (ISNULL(ServiceVariate.VarBarCode, '') != '' AND LEN(ServiceVariate.VarBarCode) >= 13 AND ServiceVariate.VarBarCode LIKE '%@Title%'))
+ AND (SUBSTRING(REPLACE(CONVERT(DATE, StoreServices.ExpireDate), '-', ''), 1, 6) = @EDate OR @EDate = -1) --202303
+ ORDER BY StoreServices.ExpireDate
+SELECT * FROM #StoreServicesVariateBarcodeAutoDrugstore
+WHERE (ISNULL(#StoreServicesVariateBarcodeAutoDrugstore.Income, 0) - ISNULL(#StoreServicesVariateBarcodeAutoDrugstore.Outcome, 0)) > 0  
+
+UNION ALL
+
+SELECT * FROM #StoreServicesVariateBarcodeAutoDrugstore
+WHERE 0 >= (ISNULL(#StoreServicesVariateBarcodeAutoDrugstore.Income, 0) - ISNULL(#StoreServicesVariateBarcodeAutoDrugstore.Outcome, 0))" s="" f=""/>
+  <query n="insorgauto" q="SELECT ID, Title AS Title, Code, Number FROM InsuranceOrganization WHERE (Title + ' ' + Code) LIKE N'%@Title%'" />
+  <query n="agentauto" q="SELECT ID, [dbo].[DisplayPerson](ID, 0) AS Title, Code FROM Personnel WHERE (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%'  AND (Personnel.Type=2)" />
+  <query n="idtitlecodeauto" q="SELECT ID, Title, Code FROM @Table WHERE (Title + ' ' + CONVERT(nvarchar(255), Code)) LIKE N'%@Title%'" />
+  <query n="servicetypeauto" q="SELECT TOP 1000 ID, Title, Code, Type FROM ServiceType WHERE (Title + ' ' + CONVERT(nvarchar(255), Code)) LIKE N'%@Title%'" />
+
+  <query n="servicesauto" q="SELECT Service.ID, Service.Title, Service.Code, ([dbo].[GetPriceWithInsurance](Service.ID, @InsuranceID, @InsuranceID1, @Date_ISDATE, 0)) AS PatientPrice
+, ([dbo].[GetPriceWithInsurance](Service.ID, @InsuranceID, @InsuranceID1, @Date_ISDATE, 1)) AS InsurancePrice
+, ([dbo].[GetPriceWithInsurance](Service.ID, @InsuranceID, @InsuranceID1, @Date_ISDATE, 2)) AS ComplementaryPrice, 100 AS Available FROM Service INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE ServiceTypeID=54 AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+  <query n="otherserviceauto" q="SELECT Service.ID, Service.Title, Service.Code, [dbo].[GetPrice](Service.ID, @InsuranceID, @Date_ISDATE, 0) AS PatientPrice, [dbo].[GetPrice](Service.ID, @InsuranceID, @Date_ISDATE, 1) AS InsurancePrice, [dbo].[GetPrice](Service.ID, @InsuranceID, @Date_ISDATE, 2) AS ComplementaryPrice, 100 AS Available FROM Service INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE ServiceType.Type=0 AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+
+  <query n="equipmentautoOLD" q="SELECT Service.ID, Service.Title, Service.Code, [dbo].[GetPrice](Service.ID, @InsuranceID, @Date_ISDATE, 0) AS PatientPrice, [dbo].[GetPrice](Service.ID, @InsuranceID, @Date_ISDATE, 1) AS InsurancePrice, [dbo].[GetPrice](Service.ID, @InsuranceID, @Date_ISDATE, 2) AS ComplementaryPrice, 100 AS Available FROM Service INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE ServiceType.Type=2 AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+  <query n="testdefinitionauto" q="SELECT Service.ID, Service.Title, Service.Code, Service.ResultType, [dbo].[GetPrice](Service.ID, @FileID, @Date_ISDATE, 0) AS PatientPrice, [dbo].[GetPrice](Service.ID, @FileID, @Date_ISDATE, 1) AS InsurancePrice, [dbo].[GetPrice](Service.ID, @FileID, @Date_ISDATE, 2) AS ComplementaryPrice, 100 AS Available FROM StoreServices 
+        INNER JOIN ServicePrice ON StoreServices.ServicePriceID=ServicePrice.ID
+        INNER JOIN Service ON ServicePrice.ServiceID=Service.ID
+        INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE StoreID=@StoreID AND (Income-Outcome>0) AND (ServiceType.Type=6 OR ServiceType.Type=3 OR ServiceType.Type=7) AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+  <query n="testdefinition2auto" q="SELECT Service.ID, Service.Title, Service.Title2, Service.Code AS Title FROM Service INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE ServiceType.Type=6 OR ServiceType.Type=3 AND (Service.Title + ' ' + Service.Title2 + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+  <query n="testdefinitionnewauto" q="SELECT Service.ID, Service.Title, Service.Code, Service.ResultType, ([dbo].[GetPriceWithInsurance](Service.ID, @InsuranceID, @InsuranceID1, @Date_ISDATE, 0)) AS PatientPrice
+        , ([dbo].[GetPriceWithInsurance](Service.ID, @InsuranceID, @InsuranceID1, @Date_ISDATE, 1)) AS InsurancePrice
+        , ([dbo].[GetPriceWithInsurance](Service.ID, @InsuranceID, @InsuranceID1, @Date_ISDATE, 2)) AS ComplementaryPrice, 100 AS Available FROM StoreServices 
+        INNER JOIN ServicePrice ON StoreServices.ServicePriceID=ServicePrice.ID
+        INNER JOIN Service ON ServicePrice.ServiceID=Service.ID
+        INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE StoreID=@StoreID AND (Income-Outcome>0) AND (ServiceType.Type=6 OR ServiceType.Type=3 OR ServiceType.Type=7) AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+  <query n="rserviceauto" q="SELECT Service.ID, Service.Title, Service.Code, [dbo].[GetPrice](Service.ID, @FileID, @Date_ISDATE, 0) AS PatientPrice, [dbo].[GetPrice](Service.ID, @FileID, @Date_ISDATE, 1) AS InsurancePrice, [dbo].[GetPrice](Service.ID, @FileID, @Date_ISDATE, 2) AS ComplementaryPrice, 100 AS Available FROM StoreServices 
+        INNER JOIN ServicePrice ON StoreServices.ServicePriceID=ServicePrice.ID
+        INNER JOIN Service ON ServicePrice.ServiceID=Service.ID
+        INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE StoreID=@StoreID AND (Income-Outcome>0) AND ServiceType.Type=4 AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+  <query n="rservicenewauto" q="SELECT Service.ID, Service.Title, Service.Code, ([dbo].[GetPriceWithInsurance](Service.ID, @InsuranceID, @InsuranceID1, @Date_ISDATE, 0)) AS PatientPrice
+        , ([dbo].[GetPriceWithInsurance](Service.ID, @InsuranceID, @InsuranceID1, @Date_ISDATE, 1)) AS InsurancePrice
+        , ([dbo].[GetPriceWithInsurance](Service.ID, @InsuranceID, @InsuranceID1, @Date_ISDATE, 2)) AS ComplementaryPrice, 100 AS Available FROM StoreServices 
+        INNER JOIN ServicePrice ON StoreServices.ServicePriceID=ServicePrice.ID
+        INNER JOIN Service ON ServicePrice.ServiceID=Service.ID
+        INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE StoreID=@StoreID AND (Income-Outcome>0) AND ServiceType.Type=4 AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+  <query n="surgeryauto" q="SELECT Service.ID, Service.Title, Service.Code, [dbo].[GetPrice](Service.ID, @InsuranceID, @Date_ISDATE, 0) AS PatientPrice, [dbo].[GetPrice](Service.ID, @InsuranceID, @Date_ISDATE, 1) AS InsurancePrice, [dbo].[GetPrice](Service.ID, @InsuranceID, @Date_ISDATE, 2) AS ComplementaryPrice, 100 AS Available FROM Service INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE ServiceType.Type=5 AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+  <query n="surgery2auto" q="SELECT Service.ID, Service.Title, Service.Code AS Title FROM Service INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID WHERE ServiceType.Type=5 AND (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'" />
+
+  <query n="surgerydefinitionauto" q="SELECT ID, Title, Code, Price FROM SurgeryDefinition WHERE (Title + ' ' + CONVERT(nvarchar(255), Code)) LIKE N'%@Title%'" />
+  <query n="bedauto" q="SELECT ID, No FROM Bed WHERE No LIKE N'%@Title%'" />
+
+  <query n="fundauto" q="SELECT ID, Name FROM Fund WHERE ID IN (SELECT FundID FROM Clinic WHERE ID=@ClinicID)" />
+  <query n="accountauto" q="SELECT ID, (Account.BankName + ' - ' + Account.AccountNo) AS Title FROM Account WHERE (Account.BankName + ' - ' + Account.AccountNo) LIKE N'%@Title%'" />
+  <query n="_" q="-----------------------------------------------------------------" />
+  <query n="wardlabauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=0 AND Name LIKE N'%@Title%'" />
+  <query n="wardradioauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=1 AND Name LIKE N'%@Title%'" />
+  <query n="wardpharmacyauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=2 AND Name LIKE N'%@Title%'" />
+  <query n="wardclinicauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=3 AND Name LIKE N'%@Title%'" />
+  <query n="wardsectionauto" q="SELECT ID, Name AS Title FROM Ward WHERE SectionType=4 AND Name LIKE N'%@Title%'" />
+  <query n="wardsurgeryauto" q="SELECT ID, Name AS Title, Code FROM Ward WHERE SectionType=5 AND Name LIKE N'%@Title%'" />
+
+  <query n="doctorservicespecialityauto" q="SELECT [dbo].[ChekPermitRequest] (@PersonnelID, @ServiceID)" />
+
+  <query n="queueauto" q="SELECT ID,Title From Queue WHERE Title LIKE N'%@Title%'"/>
+  <query n="queueitemauto" q="SELECT Name, Surname, NationalCode From QueueItems WHERE ID=@ID"/>
+  <query n="storlayoutauto" q="SELECT ID, Title FROM StoreLayout WHERE Title LIKE N'%@Title%' AND Enabled=1"/>
+  <query n="reportsauto" q="SELECT ID, [Name] AS Title FROM Reports WHERE [Name] LIKE N'%@Title%'"/>
+  <query n="formdeclareauto" q="SELECT ID, [Name] AS Title, Code FROM FormDeclare WHERE [Name] LIKE N'%@Title%' OR Code LIKE N'%@Title%'"/>
+
+  <query n="servicepriceauto" q="SELECT Top 30  ServicePrice.ID
+         , CAST(
+  CASE 
+      WHEN Supplier.IsDefault = 1
+          THEN Service.Title + ISNULL(ServicePrice.SIdentify, '') 
+      ELSE Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')
+  END AS nvarchar(2000)) AS Title
+    , Service.Code
+    , ServicePrice.Model
+    ,ServicePrice.TheLPBP BuyPrice
+, Service.UnitID
+, Units.Title UnitName
+, Supplier.CompanyName
+ , CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END 
+ ,( SELECT SUM(StoreServiceDef.Income) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Income
+ ,  ( SELECT SUM(StoreServiceDef.Outcome) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Outcome
+ , ServicePrice.FreeBase
+ , ISNULL(Service.Code, ISNULL(ServicePrice.SCoding, '') ) Coding
+ , ServicePrice.TheLPSP SalePrice
+ , ServicePrice.ProfitPercent
+ , Service.Acronym
+ , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+ , ServicePrice.ConsumerPrice
+  , -1 AS ServiceVariateID
+, '' AS ServiceVarTitle
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+, Service.Pricing
+, ServicePrice.PricingSalePrice
+, '' AS Title2 
+, ServicePrice.ServiceID
+FROM ServicePrice
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN Units ON Service.UnitID=Units.ID 
+LEFT JOIN Supplier ON ServicePrice.Model=Supplier.ID 
+--LEFT JOIN StoreServiceDef ON ServicePrice.ID = StoreServiceDef.ServicePriceID
+WHERE [Service].[Enabled]= 1 AND (IsVirtual IS NULL OR IsVirtual = 0 ) AND ((Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'
+ OR (Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')) LIKE N'%@Title%' OR Service.BarCode LIKE '%@Title%' OR Service.GenericCode LIKE '%@Title%' OR Service.Acronym LIKE '%@Title%')
+ ORDER BY Title"/>
+  <query n="servicepriceautotitle2" q="SELECT Top 30  ServicePrice.ID
+         , CAST(
+  CASE 
+      WHEN Supplier.IsDefault = 1
+          THEN Service.Title + ISNULL(ServicePrice.SIdentify, '') 
+      ELSE Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')
+  END AS nvarchar(2000)) AS Title
+    , Service.Code
+    , ServicePrice.Model
+    ,ServicePrice.TheLPBP BuyPrice
+, Service.UnitID
+, Units.Title UnitName
+, Supplier.CompanyName
+ , CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END 
+ ,( SELECT SUM(StoreServiceDef.Income) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Income
+ ,  ( SELECT SUM(StoreServiceDef.Outcome) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Outcome
+ , ServicePrice.FreeBase
+ , ISNULL(Service.Code, ISNULL(ServicePrice.SCoding, '') ) Coding
+ , ServicePrice.TheLPSP SalePrice
+ , ServicePrice.ProfitPercent
+ , Service.Acronym
+ , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+ , ServicePrice.ConsumerPrice
+  , -1 AS ServiceVariateID
+, '' AS ServiceVarTitle
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+, Service.Pricing
+, ServicePrice.PricingSalePrice
+, CAST(
+  CASE 
+      WHEN Supplier.IsDefault = 1
+          THEN Service.Title2 + ISNULL(ServicePrice.SIdentify, '') 
+      ELSE Service.Title2 + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')
+  END AS nvarchar(2000)) AS Title2 
+, ServicePrice.ServiceID
+FROM ServicePrice
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN Units ON Service.UnitID=Units.ID 
+LEFT JOIN Supplier ON ServicePrice.Model=Supplier.ID 
+--LEFT JOIN StoreServiceDef ON ServicePrice.ID = StoreServiceDef.ServicePriceID
+WHERE [Service].[Enabled]= 1 AND (IsVirtual IS NULL OR IsVirtual = 0 ) AND ((Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'
+ OR (Service.Title2 + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')) LIKE N'%@Title%' OR (Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')) LIKE N'%@Title%' OR Service.BarCode LIKE '%@Title%' OR Service.GenericCode LIKE '%@Title%' OR Service.Acronym LIKE '%@Title%')
+ ORDER BY Title"/>
+  <query n="purchaserequestservicepriceauto" q="SELECT Top 30  ServicePrice.ID
+         , CAST(
+  CASE 
+      WHEN Supplier.IsDefault = 1
+          THEN Service.Title + ISNULL(ServicePrice.SIdentify, '') 
+      ELSE Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')
+  END AS nvarchar(2000)) AS Title
+    , Service.Code
+    , ServicePrice.Model
+    ,ServicePrice.TheLPBP BuyPrice
+, Service.UnitID
+, Units.Title UnitName
+, Supplier.CompanyName
+ , CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END
+ ,( SELECT SUM(StoreServiceDef.Income) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Income
+ ,  ( SELECT SUM(StoreServiceDef.Outcome) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Outcome
+ , ServicePrice.FreeBase, ISNULL(Service.Code, ISNULL(ServicePrice.SCoding, '') ) Coding
+ ,ServicePrice.TheLPSP SalePrice
+ ,ServicePrice.ProfitPercent, Service.Acronym
+ , Service.Pricing
+FROM ServicePrice
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN Units ON Service.UnitID=Units.ID 
+LEFT JOIN Supplier ON ServicePrice.Model=Supplier.ID 
+--LEFT JOIN StoreServiceDef ON ServicePrice.ID = StoreServiceDef.ServicePriceID
+WHERE [Service].[Enabled] = 1 AND ServicePrice.ID IN ( SELECT ServicePriceID FROM StoreServiceDef WHERE StoreServiceDef.StoreID = @StoreID) AND (IsVirtual IS NULL OR IsVirtual = 0 ) AND ((Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'
+ OR (Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')) LIKE N'%@Title%' OR Service.BarCode LIKE '%@Title%' OR Service.Acronym LIKE '%@Title%')
+ ORDER BY Title"/>
+  
+  <query n="servicepricebarcodeauto" q="SELECT Top 30 ServicePrice.ID
+         , CAST(
+  CASE 
+      WHEN Supplier.IsDefault = 1
+          THEN Service.Title 
+      ELSE Service.Title + ' - ' + Supplier.CompanyName
+  END AS nvarchar(2000)) AS Title
+    , Service.Code
+    , ServicePrice.Model
+    ,ServicePrice.TheLPBP BuyPrice
+, Service.UnitID
+, Units.Title UnitName
+, Supplier.CompanyName
+ , CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END 
+ , StoreServiceDef.Income, StoreServiceDef.Outcome
+ , ServicePrice.FreeBase, ISNULL(Service.Code, [dbo].[GetCoding](1, ServicePrice.ID )) Coding
+ ,ServicePrice.TheLPSP SalePrice
+ ,ServicePrice.ProfitPercent
+ , Service.Acronym
+ , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+ , ServicePrice.ConsumerPrice
+ , -1 AS ServiceVariateID
+, '' AS ServiceVarTitle
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+ , Service.Pricing
+, ServicePrice.PricingSalePrice
+, '' AS Title2 
+, ServicePrice.ServiceID
+FROM ServicePrice
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN Units ON Service.UnitID=Units.ID 
+LEFT JOIN Supplier ON ServicePrice.Model=Supplier.ID 
+LEFT JOIN StoreServiceDef ON ServicePrice.ID = StoreServiceDef.ServicePriceID
+WHERE (IsVirtual IS NULL OR IsVirtual = 0 ) AND Service.BarCode LIKE '%@Title%'
+ "/>
+
+  <query n="servicepricevariatebarcodeauto" q=" SELECT Top 30 ServicePrice.ID
+         , CAST(
+  CASE 
+      WHEN Supplier.IsDefault = 1
+          THEN Service.Title 
+      ELSE Service.Title + ' - ' + Supplier.CompanyName
+  END AS nvarchar(2000)) AS Title
+    , Service.Code
+    , ServicePrice.Model
+    ,ServicePrice.TheLPBP BuyPrice
+, Service.UnitID
+, Units.Title UnitName
+, Supplier.CompanyName
+ , CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END
+ , StoreServiceDef.Income, StoreServiceDef.Outcome
+ , ServicePrice.FreeBase, ISNULL(Service.Code, [dbo].[GetCoding](1, ServicePrice.ID )) Coding
+ ,ServicePrice.TheLPSP SalePrice
+ ,ServicePrice.ProfitPercent
+ , Service.Acronym
+ , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+ , ServicePrice.ConsumerPrice
+ ,ServiceVariate.ID
+, ServiceVariate.VarTitle
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+, Service.Pricing
+, ServicePrice.PricingSalePrice
+, '' AS Title2 
+, ServicePrice.ServiceID
+FROM ServicePrice
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN Units ON Service.UnitID=Units.ID 
+LEFT JOIN Supplier ON ServicePrice.Model=Supplier.ID 
+LEFT JOIN StoreServiceDef ON ServicePrice.ID = StoreServiceDef.ServicePriceID 
+LEFT JOIN ServiceVariate ON Service.ID = ServiceVariate.ServiceID
+WHERE (IsVirtual IS NULL OR IsVirtual = 0 ) AND ServiceVariate.VarBarCode LIKE '%@Title%'"/>
+  
+  <query n="storeserviceauto" q="SELECT StoreServices.ID, ServicePriceView.ServiceName, ServicePriceID FROM StoreServices INNER JOIN ServicePriceView ON StoreServices.ServicePriceID=ServicePriceView.ID WHERE ServiceName LIKE N'%@ServiceName%'"/>
+  <query n="servicefirstmodel" q="SELECT TOP 1 ServicePrice.ID, Service.Title FROM ServicePrice
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN Supplier ON ServicePrice.Model=Supplier.ID 
+ WHERE Service.ID = @Title"/>
+  <query n="warfundauto" q="select FundID, FundName AS Title from WardFundView where WardID=@WardID AND FundName LIKE N'%@Title%'" />
+
+  <query n="historyauto" q="SELECT ID, (PTitle + ' ' + Title) AS Title  FROM History WHERE (PTitle + ' ' + Title) LIKE N'%@Title%' AND Enabled=1" />
+  <query n="physicalexaminationauto" q="SELECT ID, (PTitle + ' ' + Title) AS Title  FROM PhysicalExamination WHERE (PTitle + ' ' + Title) LIKE N'%@Title%' AND Enabled=1" />
+
+  <query n="treeauto" q="SELECT ID, dbo.TreePathToString(TreePath, 1) AS Title FROM Trees A
+WHERE NOT exists (SELECT ID FROM Trees B WHERE B.TreePath LIKE A.Treepath + '-%')
+AND (A.Treepath LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%')" />
+
+  <query n="unitauto" q="SELECT Units.ID, Units.Title FROM Units 
+                         INNER JOIN UnitConverter ON Units.ID=UnitConverter.SrcUnitsID 
+                         INNER JOIN Service ON Service.UnitID=UnitConverter.DestUnitsID
+                         INNER JOIN ServicePrice ON Service.ID=ServicePrice.ServiceID
+                         INNER JOIN StoreServices ON ServicePrice.ID=StoreServices.ServicePriceID
+                         WHERE Units.Title LIKE N'%@Title%'"/>
+  <query n="storeserviceunitauto" q="SELECT Units.ID, Units.Title FROM Units 
+                         INNER JOIN Service ON Service.UnitID=Units.ID
+                         INNER JOIN ServicePrice ON Service.ID=ServicePrice.ServiceID
+                         WHERE Units.Title LIKE N'%@Title%'"/>
+  <query n="porchaseunitauto" q="SELECT Units.ID, Units.Title FROM Units 
+                         INNER JOIN UnitConverter ON Units.ID=UnitConverter.SrcUnitsID 
+                         INNER JOIN Service ON Service.UnitID=UnitConverter.DestUnitsID
+                         INNER JOIN ServicePrice ON Service.ID=ServicePrice.ServiceID
+                         WHERE Units.Title LIKE N'%@Title%'"/>
+  <query n="personauto" q="SELECT ID, [dbo].[DisplayPerson](Personnel.ID, 0) AS Title
+         , ISNULL((SELECT SUM(ISNULL(Due, 0) - ISNULL(Owe, 0)) FROM DocumentAccountingItems INNER JOIN DocumentAccounting ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID
+            WHERE DocumentAccounting.WorkflowStatus = 1
+            AND PersonnelID=Personnel.ID
+            AND TreePath IN (SELECT TreePath FROM Trees WHERE PersonNeed=1)), 0) Remain
+         , Code, [dbo].[GetCoding](0, Personnel.ID) Coding
+         FROM Personnel WHERE Type=101 AND Enabled = 1 AND ((Name + ' '+ Surname +'(' + Code+')') LIKE N'%@Title%'
+          OR [dbo].[GetCoding](0, Personnel.ID)  LIKE N'%@Title%' ) "/>
+  <query n="personnameauto" q="SELECT DISTINCT TOP 10 -1, Name AS Title FROM Personnel WHERE Personnel.Name LIKE N'%@Title%' " />
+  <query n="personsurnameauto" q="SELECT DISTINCT TOP 10 -1, Surname AS Title FROM Personnel WHERE Personnel.Name=@Name AND Personnel.Surname LIKE N'%@Title%' " />
+  <query n="visitorauto" q="DECLARE @@VisitorGroupig int;
+SET @@VisitorGroupig = CONVERT(int, dbo.GetSetting('VisitorGrouping'), 0);
+SELECT Personnel.ID, (Personnel.Name + ' ' + Personnel.Surname) AS Title
+         , ISNULL((SELECT SUM(ISNULL(Due, 0) - ISNULL(Owe, 0)) FROM DocumentAccountingItems INNER JOIN DocumentAccounting ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID
+            WHERE DocumentAccounting.WorkflowStatus = 1
+            AND PersonnelID=Personnel.ID
+            AND TreePath IN (SELECT TreePath FROM Trees WHERE PersonNeed=1)), 0) Remain
+         , Code, PCoding, PIdentify, Personnel.Nature
+FROM Personnel WHERE 
+Personnel.ID IN (SELECT OtherID FROM GroupingMember WHERE GroupingID = @@VisitorGroupig) AND Enabled = 1 AND
+((Personnel.Name + ' ' + Personnel.Surname) LIKE N'%@Title%'
+OR PCoding LIKE N'%@Title%' OR PIdentify LIKE N'%@Title%')" />
+  <query n="personnelgroupauto" q="SELECT ID, TitleAndParentTitle FROM PersonnelGroupView 
+         WHERE PersonnelGroupView.ID NOT IN(SELECT ISNULL(PG1.ParentGroupID, 0) FROM PersonnelGroup PG1) AND TitleAndParentTitle LIKE N'%@Title%'" />
+  <query n="requeststoreservicesauto" q="SELECT StoreServices.ID,ServicePriceView.ServiceName  FROM StoreServices INNER JOIN ServicePriceView ON StoreServices.ServicePriceID=ServicePriceView.ID WHERE ServiceName LIKE N'%@ServiceName%' AND StoreID=@StoreID"/>
+  <query n="workflowauto" q="SELECT ID, Name, Type FROM Workflow WHERE Name LIKE N'%@Name%'" />
+  <query n="taskauto" q="SELECT ID, Title FROM Task WHERE Title LIKE N'%@Title%'" />
+  <query n="starttaskauto" q="SELECT Task.ID, Task.Title FROM Task INNER JOIN Workflow ON Task.WorkflowID = Workflow.ID 
+         WHERE Workflow.Active = 1 AND Workflow.Type = @Type AND (Task.State = 0 OR Task.State = 3) AND Title LIKE N'%@Title%'" />
+  <query n="anytaskauto" q="SELECT Task.ID, Task.Title FROM Task INNER JOIN Workflow ON Task.WorkflowID = Workflow.ID 
+         WHERE Workflow.Active = 1 AND Workflow.Type = @Type AND Title LIKE N'%@Title%'" />
+  <query n="transitionauto" q="SELECT ID, Name FROM Transition WHERE Name LIKE N'%@Title%'" />
+  <query n="allserviceauto" comments="for Sarpayi" q="
+         DECLARE @@StoreID INT;
+         -- Divide @@Title to @@Code and @Title
+         DECLARE @@idx INT, @@slice VARCHAR(8000), @@Code NVARCHAR(1000), @@Name NVARCHAR(1000)
+         SET @@Name = '@Title'         
+         SET @@Code = NULL
+         SET @@idx = CHARINDEX(' ', @@Name)
+         IF NOT @@idx = 0       
+         BEGIN
+          SET @@slice = LEFT(@@Name, @@idx - 1)     
+          IF ISNUMERIC(@@slice) = 1
+          BEGIN
+            SET @@Code = @@slice
+            SET @@Name = RIGHT(@@Name, LEN(@@Name) - @@idx)
+          END
+         END
+         -- todo: optimize it
+         SELECT @@StoreID=StoreID FROM Ward WHERE ID=@WardID;
+         SELECT TOP 30  Service.ID, ServicePrice.ID, Service.Title, Service.Code, FreeBase
+          , ([dbo].[GetPriceWithInsurance2](Service.ID, @InsID, @CInsID, @PInsID, @PCInsID, @Date_ISDATE, 0)) AS PatientPrice
+          , ([dbo].[GetPriceWithInsurance2](Service.ID, @InsID, @CInsID, @PInsID, @PCInsID, @Date_ISDATE, 1)) AS InsurancePrice
+          , ([dbo].[GetPriceWithInsurance2](Service.ID, @InsID, @CInsID, @PInsID, @PCInsID, @Date_ISDATE, 2)) AS ComplementaryPrice, 1000 AS Available 
+          FROM Service 
+            INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID 
+            INNER JOIN ServicePrice ON ServicePrice.ServiceID=Service.ID    
+            LEFT JOIN DrugType ON Service.DrugTypeID=DrugType.ID
+          WHERE Service.IsVirtual=1 AND ServiceType.Type IN (@Types) 
+            AND (@@Code IS NULL OR DrugType.Code LIKE ('%' + @@Code +'%'))
+            AND ((Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE ('%' + @@Name +'%') OR Service.BarCode LIKE ('%' + @@Name +'%'))
+            AND Service.Enabled=1
+        UNION
+         SELECT TOP 30  Service.ID, ServicePrice.ID, Service.Title, Service.Code, FreeBase
+          , ([dbo].[GetPriceWithInsurance2](Service.ID, @InsID, @CInsID, @PInsID, @PCInsID, @Date_ISDATE, 0)) AS PatientPrice
+          , ([dbo].[GetPriceWithInsurance2](Service.ID, @InsID, @CInsID, @PInsID, @PCInsID, @Date_ISDATE, 1)) AS InsurancePrice
+          , ([dbo].[GetPriceWithInsurance2](Service.ID, @InsID, @CInsID, @PInsID, @PCInsID, @Date_ISDATE, 2)) AS ComplementaryPrice, (Income-Outcome) AS Available 
+          FROM StoreServices 
+            INNER JOIN ServicePrice ON StoreServices.ServicePriceID=ServicePrice.ID
+            INNER JOIN Service ON ServicePrice.ServiceID=Service.ID
+            INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID 
+            LEFT JOIN DrugType ON Service.DrugTypeID=DrugType.ID
+          WHERE (Service.IsVirtual IS NULL OR Service.IsVirtual = 0) AND StoreID=@@StoreID  AND ServiceType.Type IN (@Types) 
+            AND (@@Code IS NULL OR DrugType.Code LIKE ('%' + @@Code +'%'))
+            AND ((Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE ('%' + @@Name +'%') OR Service.BarCode LIKE ('%' + @@Name +'%')) 
+            AND Service.Enabled=1" />
+  <query n="allservicesauto" comments="for Sarpayi" q="
+         DECLARE @@StoreID INT;
+         -- Divide @@Title to @@Code and @Title
+         DECLARE @@idx INT, @@slice VARCHAR(8000), @@Code NVARCHAR(1000), @@Name NVARCHAR(1000)
+         SET @@Name = '@Title'         
+         SET @@Code = NULL
+         SET @@idx = CHARINDEX(' ', @@Name)
+         IF NOT @@idx = 0       
+         BEGIN
+          SET @@slice = LEFT(@@Name, @@idx - 1)     
+          IF ISNUMERIC(@@slice) = 1
+          BEGIN
+            SET @@Code = @@slice
+            SET @@Name = RIGHT(@@Name, LEN(@@Name) - @@idx)
+          END
+         END
+         -- todo: optimize it
+         SELECT TOP 30  Service.ID, ServicePrice.ID, Service.Title, Service.Code, FreeBase
+          , ([dbo].[GetPriceWithInsurance2](Service.ID, @InsID, @CInsID, @PInsID, @PCInsID, @Date_ISDATE, 0)) AS PatientPrice
+          , ([dbo].[GetPriceWithInsurance2](Service.ID, @InsID, @CInsID, @PInsID, @PCInsID, @Date_ISDATE, 1)) AS InsurancePrice
+          , ([dbo].[GetPriceWithInsurance2](Service.ID, @InsID, @CInsID, @PInsID, @PCInsID, @Date_ISDATE, 2)) AS ComplementaryPrice, 1000 AS Available 
+          FROM Service 
+            INNER JOIN ServiceType ON Service.ServiceTypeID=ServiceType.ID 
+            INNER JOIN ServicePrice ON ServicePrice.ServiceID=Service.ID    
+            LEFT JOIN DrugType ON Service.DrugTypeID=DrugType.ID
+          WHERE ServiceType.Type IN (@Types) 
+            AND (@@Code IS NULL OR DrugType.Code LIKE ('%' + @@Code +'%'))
+            AND ((Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE ('%' + @@Name +'%') OR Service.BarCode LIKE ('%' + @@Name +'%'))
+            AND Service.Enabled=1" />
+  <query n="servicegroupauto" q="SELECT TOP 50 ID, dbo.[CodeToString](Code, GroupingType) AS Title FROM Grouping WHERE GroupingType=1 AND (dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' OR Code LIKE N'%@Title%') ORDER BY Code" />
+  <query n="servicegroupauto_modified" q="SELECT TOP 50 ID, dbo.[CodeToString](Code, GroupingType) AS Title FROM Grouping WHERE GroupingType=1 AND (dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' OR Code LIKE N'%@Title%') AND dbo.[IsParentGroup](ID)=0 ORDER BY Code" />
+  <query n="groupauto" q="SELECT ID, dbo.[CodeToString](Code, GroupingType) AS Title, GroupingType FROM Grouping WHERE (dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' OR Code LIKE N'%@Title%') ORDER BY Code" />
+  <query n="storeusergroupauto" q="SELECT ID, dbo.[CodeToString](Code, GroupingType) AS Title, GroupingType FROM Grouping WHERE Grouping.ID IN (SELECT * FROM [dbo].[GetAllGroupingChilds] (ISNULL((SELECT RelatedGroupID FROM Users WHERE ID = _UserID_), -1))) AND (dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' OR Code LIKE N'%@Title%') " />
+  <query n="grouppersonauto" q="SELECT ID, dbo.[CodeToString](Code, GroupingType) AS Title FROM Grouping WHERE (NOT GroupingType=1) AND dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' ORDER BY Title" />
+  <query n="groupserviceauto" q="SELECT ID, dbo.[CodeToString](Code, GroupingType) AS Title FROM Grouping WHERE GroupingType=1
+            AND (dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' OR Grouping.Code LIKE N'%@Title%') ORDER BY Title " />
+  <query n="storeusergroupserviceauto" q="SELECT ID, dbo.[CodeToString](Code, GroupingType) AS Title FROM Grouping WHERE Grouping.ID IN (SELECT * FROM [dbo].[GetAllGroupingChilds] (ISNULL((SELECT RelatedGroupID FROM Users WHERE ID = _UserID_), -1))) AND  GroupingType=1 AND dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' " />
+  <query n="grouprootsauto" q="SELECT ID, dbo.[CodeToString](Code, GroupingType) AS Title FROM Grouping WHERE ParentID IS NULL AND dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' " />
+  <query n="grouprootstypeauto" q="SELECT ID, dbo.[CodeToString](Code, GroupingType) AS Title FROM Grouping WHERE ParentID IS NULL AND GroupingType=@GroupingType AND dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' " />
+  <query n="_" q="---------------------------------------------------------------------------------" />
+  <query n="offerserviceauto" q="SELECT ID, ServiceName AS ServiceName FROM ServicePriceView WHERE ServiceName LIKE N'%@Title%'" />
+<query n="storedraftunitsauto" q="
+ DECLARE @@MainUnitID INT;
+ SELECT @@MainUnitID = ISNULL(UnitID, -1) FROM ServiceView 
+ INNER JOIN ServicePriceView ON ServiceView.ID = ServicePriceView.ServiceID
+ INNER JOIN StoreServiceDef ON StoreServiceDef.ServicePriceID = ServicePriceView.ID 
+ INNER JOIN StoreServices ON StoreServices.StoreServiceDefID =StoreServiceDef.ID WHERE StoreServices.ID = @StoreServiceID
+
+ SELECT UnitsID , UnitsName, CurrencyConverter FROM ServiceUnitsView 
+ WHERE ServiceID IN(SELECT ServiceView.ID FROM ServiceView 
+INNER JOIN ServicePriceView ON ServiceView.ID = ServicePriceView.ServiceID
+INNER JOIN StoreServiceDef ON StoreServiceDef.ServicePriceID = ServicePriceView.ID 
+INNER JOIN StoreServices ON StoreServices.StoreServiceDefID =StoreServiceDef.ID WHERE StoreServices.ID = @StoreServiceID ) 
+UNION
+SELECT ID  UnitsID, Title  UnitsName, 0 CurrencyConverter FROM Units WHERE ID = @@MainUnitID" />
+  <query n="purchaseunitsauto" q="
+  DECLARE @@MainUnitID INT;
+   SELECT @@MainUnitID = ISNULL(UnitID, -1) FROM ServiceView 
+   INNER JOIN ServicePriceView ON ServiceView.ID = ServicePriceView.ServiceID WHERE ServicePriceView.ID = @ServicePriceID
+   
+  SELECT UnitsID , UnitsName, CurrencyConverter FROM ServiceUnitsView 
+  WHERE ServiceID IN(SELECT ServiceView.ID FROM ServiceView 
+  INNER JOIN ServicePriceView ON ServiceView.ID = ServicePriceView.ServiceID WHERE ServicePriceView.ID = @ServicePriceID) 
+  UNION
+  SELECT ID  UnitsID, Title  UnitsName, 0 CurrencyConverter FROM Units WHERE ID = @@MainUnitID" />
+  <query n="constdefinitionitemauto" q="SELECT ID, ConstItemName  FROM ConstDefinitionItemsView WHERE  ConstItemName LIKE N'%@Title%' " />
+<query n="groupmembersauto" q=" -- for StoreDraft mode, we need to check the storeID too
+         DECLARE @@StoreID INT;
+         SET @@StoreID = -1;
+         IF @FactType = 6
+          SELECT Top 1 @@StoreID = StoreID FROM StoreDraft WHERE ID=@CurID
+         SELECT StoreServices.ID, ServicePriceView.ServiceFullName , ServiceView.ID ServiceID
+, CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END Price, ExpireDate
+, StoreServices.Income, StoreServices.Outcome, UnitID, UnitName
+FROM StoreServices 
+INNER JOIN StoreServiceDef ON StoreServices.StoreServiceDefID = StoreServiceDef.ID 
+INNER JOIN ServicePriceView ON StoreServiceDef.ServicePriceID = ServicePriceView.ID 
+INNER JOIN ServiceView ON ServiceView.ID=ServicePriceView.ServiceID 
+WHERE (StoreServiceDef.StoreID = @@StoreID OR @@StoreID = -1) AND 
+  ServicePriceView.ID IN 
+	(SELECT OtherID FROM GroupingMember INNER JOIN Grouping ON Grouping.ID=GroupingMember.GroupingID WHERE [GroupingType] = 1 AND 
+    (@GroupingID = -1 OR GroupingID IN (SELECT ID FROM [GetAllGroupingChilds](@GroupingID)))
+	)
+  AND (ServicePriceView.ServiceFullName LIKE N'%@Title%' OR ServiceView.BarCode LIKE N'%@Title%' OR ServiceView.Code LIKE N'%@Title%')  
+" />
+  <query n="commentsauto" q="
+DECLARE @@userData TABLE(
+	ID INT Identity(1, 1),
+    Title nvarchar(4000) NOT NULL
+);
+INSERT INTO @@userData
+  SELECT Title FROM (SELECT DISTINCT TOP 5 Comments AS Title, MAX(ID) MaxID FROM DocumentAccountingItems 
+    WHERE (NOT TreePath=@TreePath) AND Comments LIKE N'@Title%'
+  GROUP BY Comments ORDER BY MAX(ID) DESC) A
+INSERT INTO @@userData
+  SELECT Title FROM (SELECT DISTINCT TOP 5 Comments AS Title, MAX(ID) MaxID  FROM DocumentAccountingItems
+    WHERE TreePath=@TreePath AND Comments LIKE N'@Title%'
+  GROUP BY Comments ORDER BY MAX(ID) DESC) B
+SELECT * FROM @@userData ORDER BY ID" />
+  <query n="staffauto" q="SELECT Personnel.ID, [dbo].[DisplayPerson](Personnel.ID, 0) AS Title, Code FROM Personnel WHERE (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '') + ' ' + ISNULL(PersonneliNum, '')) LIKE N'%@Title%' AND Personnel.Type=101 AND PersonnelGroupID=dbo.GetSetting('PersonnelGroup')" />
+  <query n="purchaseauto" q="SELECT ID, NOSerial, Date, SellerID, SellerName, FactorTotalDiscount, StoreID, StoreName FROM PurchaseView WHERE NOSerial LIKE N'%@Title%' " />
+  <query n="storedraftauto" q="SELECT ID, NOSerial, Date, BuyerID, BuyerName, VisitorID, VisitorName, Pursant, FactorTotalDiscount, StoreID, StoreName FROM StoreDraftView WHERE NOSerial LIKE N'%@Title%' " />
+  <query n="storedraftautonotemp" q="SELECT StoreDraft.ID, NOSerial, FactorDate, BuyerID, ISNULL(P1.Name, '') + ' ' + ISNULL(p1.Surname, ''), StoreDraft.VisitorID
+, ISNULL(P2.Name, '') + ' ' + ISNULL(p2.Surname, ''), Pursant
+, (CASE WHEN EXISTS(SELECT ID FROM DocumentAccountingItems WHERE StoreDraftPayInfoID = StoreDraft.ID) THEN 1 ELSE 0 END) AS IsAlreadyPaid
+, FactorTotalDiscount, StoreID, (SELECT Stores.Title FROM Stores WHERE Stores.ID = StoreDraft.StoreID) AS StoreName
+FROM StoreDraft
+ LEFT OUTER JOIN Personnel P1 ON StoreDraft.BuyerID = P1.ID  
+ LEFT OUTER JOIN Personnel P2 ON StoreDraft.VisitorID = P2.ID 
+ WHERE ISNULL(IsTemp, 0) != 1 AND (NOSerial LIKE N'%@Title%' OR ISNULL(P1.Name, '') + ' ' + ISNULL(p1.Surname, '') LIKE N'%@Title%')
+ORDER BY FactorDate DESC " />
+  <query n="storedraftautonotempservicetitle" q="
+  SELECT *
+  FROM (
+        SELECT TOP 25 StoreDraft.ID, NOSerial, FactorDate, BuyerID, ISNULL(P1.Name, '') + ' ' + ISNULL(p1.Surname, '') AS BuyerName, StoreDraft.VisitorID
+        , ISNULL(P2.Name, '') + ' ' + ISNULL(p2.Surname, '') AS VisitorName, Pursant
+        , (CASE WHEN EXISTS(SELECT ID FROM DocumentAccountingItems WHERE StoreDraftPayInfoID = StoreDraft.ID) THEN 1 ELSE 0 END) AS IsAlreadyPaid
+        , FactorTotalDiscount, StoreDraft.StoreID, (SELECT Stores.Title FROM Stores WHERE Stores.ID = StoreDraft.StoreID) AS StoreName
+        FROM StoreDraft
+         LEFT OUTER JOIN Personnel P1 ON StoreDraft.BuyerID = P1.ID  
+         LEFT OUTER JOIN Personnel P2 ON StoreDraft.VisitorID = P2.ID 
+        WHERE ISNULL(IsTemp, 0) != 1 AND (NOSerial LIKE N'%@Title%' OR ISNULL(P1.Name, '') + ' ' + ISNULL(p1.Surname, '') LIKE N'%@Title%')
+        ORDER BY FactorDate DESC
+  ) AS FirstPart
+
+  UNION ALL
+
+  SELECT *
+  FROM (
+        SELECT TOP 25 StoreDraft.ID, NOSerial, FactorDate, BuyerID, ISNULL(P1.Name, '') + ' ' + ISNULL(p1.Surname, '') AS BuyerName, StoreDraft.VisitorID
+        , ISNULL(P2.Name, '') + ' ' + ISNULL(p2.Surname, '') AS VisitorName, Pursant
+        , (CASE WHEN EXISTS(SELECT ID FROM DocumentAccountingItems WHERE StoreDraftPayInfoID = StoreDraft.ID) THEN 1 ELSE 0 END) AS IsAlreadyPaid
+        , FactorTotalDiscount, StoreDraft.StoreID, (SELECT Stores.Title FROM Stores WHERE Stores.ID = StoreDraft.StoreID) AS StoreName
+        FROM StoreDraft
+          LEFT OUTER JOIN Personnel P1 ON StoreDraft.BuyerID = P1.ID  
+          LEFT OUTER JOIN Personnel P2 ON StoreDraft.VisitorID = P2.ID 
+          INNER JOIN StoreDraftItems ON StoreDraftItems.StoreDraftID = StoreDraft.ID
+          INNER JOIN StoreServices ON StoreServices.ID = StoreDraftItems.StoreServiceID
+          INNER JOIN StoreServiceDef ON StoreServiceDef.ID = StoreServices.StoreServiceDefID
+          INNER JOIN ServicePrice ON ServicePrice.ID = StoreServiceDef.ServicePriceID
+          INNER JOIN Service ON Service.ID = ServicePrice.ServiceID 
+        WHERE ISNULL(IsTemp, 0) != 1 AND (Service.Title LIKE N'%@Title%')
+  ) AS SecondPart
+  ORDER BY FactorDate DESC " />
+  <query n="saletypeauto" q="SELECT ID, Title, CONVERT(INT, IsDefault), Type, IsDiscount FROM SaleType WHERE Title LIKE N'%@Title%'" />
+  <query n="saletypebasebuyerauto" q="SELECT ID, Title, IsDefault, Type FROM SaleType
+                      WHERE @BuyerID IN (SELECT OtherID FROM GroupingMember
+                      WHERE GroupingID IN (SELECT ID FROM [GetAllGroupingChilds](SaleType.GroupingID))) AND Title LIKE N'%@Title%'" />
+  <query n="defaultsaletype" q="SELECT ID, Title FROM SaleType WHERE IsDefault = 1" />
+  <query n="constitemauto" q="SELECT ID, Title, Name FROM ConstItems WHERE Title LIKE N'%@Title%'"/>
+  <query n="enumvalueauto" q="SELECT ID, Title FROM EnumValues WHERE Title LIKE N'%@Title%'"/>
+  <query n="enumsauto" q="SELECT EnumValues.ID, EnumValues.Title FROM EnumValues INNER JOIN Enums ON EnumValues.EnumID=Enums.ID WHERE EnumValues.Title LIKE N'%@Title%'"/>
+  <query n="enumevalueauto" q="SELECT ID, Title FROM EnumValues WHERE Title LIKE N'%@Title%'"/>
+  <query n="visitorplanpersonauto" q="DECLARE @@FGroupingCode nvarchar(100), @@SGroupingCode nvarchar(100)
+SELECT  @@FGroupingCode = Code FROM Grouping WHERE ID IN (SELECT FGroupingID FROM DailyCustomers WHERE VisitorPlanDaysID = @VisitorPlanDaysID)
+SELECT  @@SGroupingCode = Code FROM Grouping WHERE ID IN (SELECT ISNULL(SGroupingID, FGroupingID) FROM DailyCustomers WHERE VisitorPlanDaysID = @VisitorPlanDaysID)
+SELECT DISTINCT ID, [dbo].[DisplayPerson](Personnel.ID, 0) AS Title
+         FROM Personnel WHERE Type=101 AND ID IN(SELECT OtherID FROM GroupingMember WHERE GroupingID IN(SELECT ID FROM Grouping WHERE Code LIKE @@FGroupingCode + '%' ))
+         AND ID IN(SELECT OtherID FROM GroupingMember WHERE GroupingID IN(SELECT ID FROM Grouping WHERE Code LIKE @@SGroupingCode + '%' ))
+         AND (Name + ' '+ Surname) LIKE N'%@Title%' "/>
+  <query n="browsepersonnelselectauto" q="
+         DECLARE  @@CurDate DATE, @@CurrentUserID INT, @@DailyCustomersID INT;
+         SET @@CurrentUserID = -1;
+         SET @@CurDate = GETDATE();
+         SELECT @@CurrentUserID = ISNULL(PersonnelID, -1) FROM Users WHERE ID = _UserID_
+         SELECT Personnel.ID, [dbo].[DisplayPerson](Personnel.ID, 0) AS Title
+         , ISNULL((SELECT SUM(ISNULL(Due, 0) - ISNULL(Owe, 0)) FROM DocumentAccountingItems
+            INNER JOIN DocumentAccounting ON DocumentAccounting.ID = DocumentAccountingItems.DocumentAccountingID WHERE DocumentAccounting.WorkflowStatus = 1 
+            AND PersonnelID=Personnel.ID
+            AND TreePath IN (SELECT TreePath FROM Trees WHERE PersonNeed=1)), 0) Remain
+         , Code, PCoding, PIdentify
+FROM Personnel WHERE 
+('@TreePath'='' 
+OR NOT EXISTS (SELECT ID FROM TreePersonnel WHERE TreePath='@TreePath') -- the Tree has no personnel
+OR EXISTS (SELECT ID FROM TreePersonnel WHERE TreePath='@TreePath' AND PersonnelID=Personnel.ID) -- the tree has this personnel
+)
+AND
+((Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%'
+OR PCoding LIKE N'%@Title%' OR PIdentify  LIKE N'%@Title%')" />
+  <query n="personnelwardauto" q="SELECT ID, Name FROM Ward WHERE Name LIKE N'%@Title%' AND (SectionType=9 OR SectionType=8) AND Enabled=1"/>
+  <query n="bankaccountautoforchecks" q="SELECT ID, BankName  AS BankAccountName  FROM BankAccount WHERE BankName LIKE N'%@Title%' AND Enabled=1 AND __PrOgrAmconD__ AND BankAccountType = 2" />
+  <query n="documentaccountingsearch" q="SELECT [No], DoComments, [dbo].[Greg2Shamsi](Date) FROM dbo.DocumentAccounting WHERE [No] LIKE N'%@Title%' 
+                                         OR DoComments LIKE N'%@Title%' OR ([dbo].[Greg2Shamsi](Date)) LIKE N'%@Title%'
+                                         ORDER BY No, Date"/>
+  <query n="documentaccountingsearchnew" q="SELECT ID, [No], DoComments FROM dbo.DocumentAccounting WHERE [No] LIKE N'%@Title%' OR DoComments LIKE N'%@Title%'
+                                            ORDER BY No, Date"/>
+  <query n="childtreesauto" q="
+         SELECT TreePath, dbo.TreePathToString(TreePath, 1) AS TopicName, PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         , NULL Child
+        , Trees.Owe, Trees.Due, Topic.Nature , dbo.TreePathToTopicTitle(TreePath), dbo.TreePathToProgramCode(TreePath) ProgramCode
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE ((TreePath LIKE (@ParentTreePath + '-%') OR (TreePath=@ParentTreePath AND NOT (Trees.CanHaveSubTree=1)))
+          AND (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%'))" />
+  <query n="equipmentauto" q="SELECT ID, FullName, Code, Title FROM EquipmentView WHERE FullName LIKE N'%@Title%' OR Code LIKE N'%@Title%'" />
+  <query n="equipmentchildsauto" q="SELECT ID, (ISNULL(Code, '') +' - '+ FullName), Code, Title FROM EquipmentView WHERE NOT ID IN (SELECT ISNULL(ParentID, 0) FROM Equipment) AND ((ISNULL(Code, '') +' - '+ FullName) LIKE N'%@Title%' OR Code LIKE N'%@Title%' OR Title LIKE N'%@Title%')" />
+  <query n="costcenterchildsauto" q="SELECT ID, (ISNULL(Code, '') +' - '+ FullName), Code, Name FROM CostCenterView WHERE NOT ID IN (SELECT ISNULL(ParentID, 0) FROM CostCenter) AND ((ISNULL(Code, '') +' - '+ FullName) LIKE N'%@Title%' OR Code LIKE N'%@Title%' OR Name LIKE N'%@Title%')" />
+  <query n="visitorplandyasauto" q="SELECT ID, [dbo].[GetPersianWeekDaysName](Weekdays) + ' - ' + [dbo].[Greg2Shamsi](VisitDate) + ' - ' + ISNULL(Comments, '')
+           AS Title FROM VisitorPlanDaysview WHERE VisitorPlanDaysview.VisitorPlanID = @VisitorPlanID 
+           AND VisitorPlanDaysview.NumOfCustomer > 0
+           AND ([dbo].[GetPersianWeekDaysName](Weekdays) + ' - ' + [dbo].[Greg2Shamsi](VisitDate) + ' - ' + ISNULL(Comments, '')) LIKE N'%@Title%'
+           ORDER BY VisitorPlanDaysview.VisitDate DESC" />
+  <query n="visitorplandyasautogregorian" q="SELECT ID, [dbo].[GetPersianWeekDaysName](Weekdays) + ' - ' + CONVERT(VARCHAR , VisitDate) + ' - ' + ISNULL(Comments, '')
+           AS Title FROM VisitorPlanDaysview WHERE VisitorPlanDaysview.VisitorPlanID = @VisitorPlanID 
+           AND VisitorPlanDaysview.NumOfCustomer > 0
+           AND ([dbo].[GetPersianWeekDaysName](Weekdays) + ' - ' + CONVERT(VARCHAR , VisitDate) + ' - ' + ISNULL(Comments, '')) LIKE N'%@Title%'
+           ORDER BY VisitorPlanDaysview.VisitDate DESC" />
+  <query n="accreporttreesauto" q="SELECT TreePath, dbo.TreePathToString(TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(TreePath) 
+         ,[dbo].[TreeHasChild](TreePath, Depth) Child
+        , Trees.Owe, Trees.Due, dbo.TreePathToTopicTitle(TreePath), dbo.TreePathToProgramCode(TreePath) ProgramCode, Topic.Nature, EquipmentNeed, CanHaveSubTree
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%') AND __PrOgrAmconD__ " />
+  <query n="storeauto" q="SELECT ID, Title AS Title  FROM Stores WHERE Title LIKE N'%@Title%' AND Enabled=1
+	AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		AND Roles.Access LIKE ('%;store_' + CONVERT(nvarchar(10), Stores.ID) + ';%'))
+    ORDER BY ISNULL(Enabled, 0) DESC " />
+  <query n="purchaserequestautos" q="SELECT ID, NOSerial , StoreID, StoreName FROM PurchaseRequestView WHERE PurchaseRequestView.ID NOT IN (SELECT PurchaseRequestID FROM Purchase WHERE NOT PurchaseRequestID IS NULL) AND NOSerial LIKE N'%@Title%'" />
+  <query n="groupingservicepriceauto" q="SELECT Top 30  ServicePrice.ID
+         , CAST(
+  CASE 
+      WHEN Supplier.IsDefault = 1
+          THEN Service.Title + ISNULL(ServicePrice.SIdentify, '') 
+      ELSE Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')
+  END AS nvarchar(2000)) AS Title
+    , Service.Code
+    , ServicePrice.Model
+    ,ServicePrice.TheLPBP BuyPrice
+, Service.UnitID
+, Units.Title UnitName
+, Supplier.CompanyName
+, CASE WHEN 0 >= ISNULL(ServicePrice.ProfitPercent, 0) THEN ISNULL(ServicePrice.FreeBase, 0) ELSE (ISNULL(ServicePrice.FreeBase, 0) * (1 + ISNULL(ServicePrice.ProfitPercent, 0) / 100)) END 
+ ,( SELECT SUM(StoreServiceDef.Income) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Income
+ ,  ( SELECT SUM(StoreServiceDef.Outcome) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Outcome
+ , ServicePrice.FreeBase, ISNULL(Service.Code, ISNULL(ServicePrice.SCoding, '') ) Coding
+ ,ServicePrice.TheLPSP SalePrice
+ ,ServicePrice.ProfitPercent, Service.Acronym
+FROM ServicePrice
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN Units ON Service.UnitID=Units.ID 
+LEFT JOIN Supplier ON ServicePrice.Model=Supplier.ID 
+--LEFT JOIN StoreServiceDef ON ServicePrice.ID = StoreServiceDef.ServicePriceID
+WHERE [Service].[Enabled] = 1 AND ((Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'
+ OR (Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')) LIKE N'%@Title%' OR Service.BarCode LIKE '%@Title%' OR Service.Acronym LIKE '%@Title%')
+ ORDER BY Title"/>
+<query n="storeusergroupingservicepriceauto" q="SELECT Top 30  ServicePrice.ID
+         , CAST(
+  CASE 
+      WHEN Supplier.IsDefault = 1
+          THEN Service.Title + ISNULL(ServicePrice.SIdentify, '') 
+      ELSE Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')
+  END AS nvarchar(2000)) AS Title
+    , Service.Code
+    , ServicePrice.Model
+    ,ServicePrice.TheLPBP BuyPrice
+, Service.UnitID
+, Units.Title UnitName
+, Supplier.CompanyName
+, CASE WHEN 0 >= ISNULL(ServicePrice.ProfitPercent, 0) THEN ISNULL(ServicePrice.FreeBase, 0) ELSE (ISNULL(ServicePrice.FreeBase, 0) * (1 + ISNULL(ServicePrice.ProfitPercent, 0) / 100)) END 
+ ,( SELECT SUM(StoreServiceDef.Income) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Income
+ ,  ( SELECT SUM(StoreServiceDef.Outcome) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Outcome
+ , ServicePrice.FreeBase, ISNULL(Service.Code, ISNULL(ServicePrice.SCoding, '') ) Coding
+ ,ServicePrice.TheLPSP SalePrice
+ ,ServicePrice.ProfitPercent, Service.Acronym
+FROM ServicePrice
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN Units ON Service.UnitID=Units.ID 
+LEFT JOIN Supplier ON ServicePrice.Model=Supplier.ID 
+--LEFT JOIN StoreServiceDef ON ServicePrice.ID = StoreServiceDef.ServicePriceID
+WHERE [Service].[Enabled] = 1 
+AND ServicePrice.ID IN (SELECT OtherID FROM GroupingMember WHERE GroupingID IN (SELECT * FROM [dbo].[GetAllGroupingChilds] (ISNULL((SELECT RelatedGroupID FROM Users WHERE ID = _UserID_), -1))))
+AND ((Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'
+ OR (Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')) LIKE N'%@Title%' OR Service.BarCode LIKE '%@Title%' OR Service.Acronym LIKE '%@Title%')
+ ORDER BY Title"/>
+  <query n="fishdeffieldauto" q="SELECT dbo.FishDefFieldsView.ID, FieldName, dbo.DeductionFields.ID AS DeductFieldID FROM FishDefFieldsView 
+                                 LEFT OUTER JOIN DeductionFields ON dbo.FishDefFieldsView.FieldID=dbo.DeductionFields.FieldID WHERE FieldName LIKE N'%@Title%'"/>
+  <query n="costcenterauto" q="SELECT ID, FullName, Code, Name FROM CostCenterView WHERE (FullName LIKE N'%@Title%' OR Code LIKE N'%@Title%')" />
+  <query n="returnfromvoidserialauto" q="SELECT ID, Serial FROM PayCheck WHERE [Status] = 11 AND BankAccountCheckID = '@BankAccountCheckID'
+            AND Serial LIKE N'%@Title%'" />
+  <query n="defaulttreesbanksauto" q="
+         DECLARE @@RialParentTreePath NVARCHAR(500),  @@RialPTreePath NVARCHAR(500)
+         DECLARE @@ArzParentTreePath NVARCHAR(500),  @@ArzPTreePath NVARCHAR(500)
+         
+         SET @@RialParentTreePath = dbo.GetSetting2('BankTreePath', __PrOgramiD__)
+         SET @@ArzParentTreePath = dbo.GetSetting2('ArzBankTreePath', __PrOgramiD__)
+
+        SET @@RialPTreePath = @@RialParentTreePath
+        --SET @@RialPTreePath = REVERSE(@@RialPTreePath);
+        --SET @@RialPTreePath = SUBSTRING(@@RialPTreePath,CHARINDEX('-', @@RialPTreePath) + 1,LEN(@@RialPTreePath))
+        --SET @@RialPTreePath = REVERSE(@@RialPTreePath);
+        
+        SET @@ArzPTreePath = @@ArzParentTreePath
+        --SET @@ArzPTreePath = REVERSE(@@ArzPTreePath);
+        --SET @@ArzPTreePath = SUBSTRING(@@ArzPTreePath,CHARINDEX('-', @@ArzPTreePath) + 1,LEN(@@ArzPTreePath))
+       -- SET @@ArzPTreePath = REVERSE(@@ArzPTreePath);
+       
+        IF @@RialParentTreePath IS NULL
+        SET @@RialParentTreePath = '';
+        IF @@ArzParentTreePath IS NULL
+        SET @@ArzParentTreePath = '';
+
+        SELECT TOP 1 TreePath, dbo.TreePathToString(TreePath, 1), dbo.TreePathToTopicCode(TreePath), dbo.TreePathToTopicTitle(TreePath)
+         , NULL Child, PersonNeed, ProjectNeed
+        , Trees.Owe, Trees.Due, Topic.Nature , dbo.TreePathToProgramCode(TreePath) ProgramCode
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](TreePath) = Topic.ID
+         WHERE (TreePath LIKE (@@RialParentTreePath + '-%') OR TreePath LIKE (@@RialPTreePath + '-%')
+            OR TreePath LIKE (@@ArzParentTreePath + '-%') OR TreePath LIKE (@@ArzPTreePath + '-%'))  AND (TreePath != @@RialParentTreePath) AND (TreePath != @@ArzParentTreePath)
+          --AND (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToCodes(TreePath, 1) LIKE N'%@Title%') 
+          AND __PrOgrAmconD__  AND [dbo].[TreeHasChild](TreePath, Depth) = 0" />
+  <query n="storeuserserviceauto" q="SELECT ServiceID, ServiceFullName FROM ServicePriceView
+            WHERE [dbo].[FindVendor] (ServicePriceView.ID) = _UserID_ AND ServiceFullName LIKE N'%@Title%' ORDER BY ServiceFullName"/>
+  <query n="cityauto" q="SELECT ID, Title FROM City WHERE ProvinceID = @ProvinceID AND Title LIKE N'%@Title%'"/>
+  <query n="groupadvertisementauto" q="SELECT ID, dbo.[CodeToString](Code, GroupingType) AS Title FROM Grouping WHERE GroupingType=4 AND dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' " />
+  <query n="servicefirstmodelandbaseunit" q="SELECT TOP 1 ServicePriceView.ID, ServicePriceView.ServiceFullName, ServiceView.UnitID, ServiceView.UnitName 
+           FROM ServicePriceView
+           INNER JOIN ServiceView ON ServiceView.ID=ServicePriceView.ServiceID 
+           LEFT JOIN Supplier ON ServicePriceView.Model=Supplier.ID 
+           WHERE ServiceView.ID = @ServiceID"/>
+  <query n="servicefirstmodelandallunit" q="SELECT TOP 1 ServicePriceView.ID, ServicePriceView.ServiceFullName, ServiceView.UnitID, ServiceView.UnitName 
+            , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = ServiceView.ID) AS GraterUnitContext
+            , (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = ServiceView.ID) AS MiddleUnitContext         
+           FROM ServicePriceView
+           INNER JOIN ServiceView ON ServiceView.ID=ServicePriceView.ServiceID 
+           LEFT JOIN Supplier ON ServicePriceView.Model=Supplier.ID 
+           WHERE ServiceView.ID = @ServiceID"/>
+  <query n="autoyears" q="DECLARE @@CurrentYear INT, @@FirstYear int;
+            SET @@CurrentYear = [dbo].[GetShamsiDateYear] (GETDATE())
+            SET @@FirstYear = @@CurrentYear - 45
+            DECLARE @@AutoYear TABLE ( Years int)
+            WHILE (@@CurrentYear >= @@FirstYear)
+            BEGIN
+            INSERT INTO @@AutoYear (Years) VALUES (@@FirstYear);
+            SET @@FirstYear = @@FirstYear + 1;
+            END
+            SELECT Years AS ID, Years AS Title FROM @@AutoYear WHERE Years LIKE '%@Title%' " />
+  <query n="theneighbourhoodauto" q="SELECT ID, Title FROM TheNeighbourhood WHERE CityID = @CityID AND Title LIKE N'%@Title%'"/>
+  <query n="returnunitsauto" q="
+       DECLARE @@MainUnitID INT;
+       SELECT @@MainUnitID = ISNULL(UnitID, -1) FROM ServiceView 
+       INNER JOIN ServicePriceView ON ServiceView.ID = ServicePriceView.ServiceID
+       INNER JOIN StoreServiceDef ON StoreServiceDef.ServicePriceID = ServicePriceView.ID 
+       INNER JOIN StoreServices ON StoreServices.StoreServiceDefID =StoreServiceDef.ID WHERE StoreServices.ID = @StoreServiceID
+       SELECT ID  UnitsID, Title  UnitsName, 0 CurrencyConverter FROM Units WHERE ID = @@MainUnitID" />
+
+  <query n="purchaserequestunitsauto" q="
+         DECLARE @@MainUnitID INT;
+         SELECT @@MainUnitID = ISNULL(UnitID, -1) FROM ServiceView 
+         INNER JOIN ServicePriceView ON ServiceView.ID = ServicePriceView.ServiceID WHERE ServicePriceView.ID = @ServicePriceID
+         --  SELECT ID  UnitsID, Title  UnitsName, 0 CurrencyConverter FROM Units WHERE ID = @@MainUnitID
+
+         SELECT UnitsID , UnitsName, CurrencyConverter FROM ServiceUnitsView 
+           WHERE ServiceID IN(SELECT ServiceView.ID FROM ServiceView 
+            INNER JOIN ServicePriceView ON ServiceView.ID = ServicePriceView.ServiceID
+            WHERE ServicePriceView.ID = @ServicePriceID
+           ) 
+          UNION
+          SELECT ID  UnitsID, Title  UnitsName, 0 CurrencyConverter FROM Units WHERE ID = @@MainUnitID
+         " />
+  <query n="documentaccountingsearchforreceivefromcustomer" q="SELECT ID, [No], DoComments FROM dbo.DocumentAccounting WHERE [No] LIKE N'%@Title%' OR DoComments LIKE N'%@Title%'"/>
+  <query n="calcpursantpersonauto" q="
+SELECT Personnel.ID, [dbo].[DisplayPerson](Personnel.ID, 0) AS Title
+         , Code, PCoding, PIdentify, Personnel.Nature
+FROM Personnel WHERE 
+Personnel.ID IN (SELECT OtherID FROM GroupingMember WHERE GroupingID  IN (SELECT * FROM [dbo].[GetAllGroupingChilds] (@GroupingID))) AND Enabled = 1 AND
+((Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%'
+OR PCoding LIKE N'%@Title%' OR PIdentify LIKE N'%@Title%')" />
+
+  <query n="orgunitauto" q="SELECT ID, Name, Code FROM WardView WHERE SectionType=10 AND (Name LIKE N'%@Title%' OR Code LIKE N'%@Title%')" />
+  <query n="rulegroupauto" q="SELECT ID, FullName, Code, Title FROM RuleGroupView WHERE ID NOT IN (SELECT ISNULL(ParentID, -1) FROM RuleGroup RG) AND (FullName LIKE N'%@Title%' OR Code LIKE N'%@Title%')" />
+  <query n="seatingauto" q="SELECT ID, FullName, Code, Title FROM SeatingView WHERE FullName LIKE N'%@Title%' OR Code LIKE N'%@Title%'" />
+  <query n="assetlevelauto" q="SELECT ID, Title FROM AssetLevel WHERE Title LIKE N'%@Title%'" />
+  <query n="accesstreesbanksauto" q="
+         DECLARE @@RialParentTreePath NVARCHAR(500),  @@RialPTreePath NVARCHAR(500)
+         DECLARE @@ArzParentTreePath NVARCHAR(500),  @@ArzPTreePath NVARCHAR(500)
+         
+         SET @@RialParentTreePath = dbo.GetSetting2('BankTreePath', __PrOgramiD__)
+         SET @@ArzParentTreePath = dbo.GetSetting2('ArzBankTreePath', __PrOgramiD__)
+
+        SET @@RialPTreePath = @@RialParentTreePath
+        SET @@RialPTreePath = REVERSE(@@RialPTreePath);
+        SET @@RialPTreePath = SUBSTRING(@@RialPTreePath,CHARINDEX('-', @@RialPTreePath) + 1,LEN(@@RialPTreePath))
+        SET @@RialPTreePath = REVERSE(@@RialPTreePath);
+        
+        SET @@ArzPTreePath = @@ArzParentTreePath
+        SET @@ArzPTreePath = REVERSE(@@ArzPTreePath);
+        SET @@ArzPTreePath = SUBSTRING(@@ArzPTreePath,CHARINDEX('-', @@ArzPTreePath) + 1,LEN(@@ArzPTreePath))
+        SET @@ArzPTreePath = REVERSE(@@ArzPTreePath);
+
+        SELECT Trees.TreePath, dbo.TreePathToString(Trees.TreePath, 1), PersonNeed, ProjectNeed, dbo.TreePathToTopicCode(Trees.TreePath) 
+         , NULL Child
+        , Trees.Owe, Trees.Due, Topic.Nature , dbo.TreePathToTopicTitle(Trees.TreePath), dbo.TreePathToProgramCode(Trees.TreePath) ProgramCode
+        FROM Trees
+         INNER JOIN Topic ON [dbo].[TreePathToProgramID](Trees.TreePath) = Topic.ID
+         INNER JOIN BankAccount ON Trees.TreePath = BankAccount.TreePath
+         WHERE (Trees.TreePath LIKE (@@RialParentTreePath + '-%') OR Trees.TreePath LIKE (@@RialPTreePath + '-%')
+            OR Trees.TreePath LIKE (@@ArzParentTreePath + '-%') OR Trees.TreePath LIKE (@@ArzPTreePath + '-%'))
+          AND (Trees.Shortcut LIKE N'%@Title%' OR dbo.TreePathToString(Trees.TreePath, 1) LIKE N'%@Title%' 
+          OR dbo.TreePathToCodes(Trees.TreePath, 1) LIKE N'%@Title%' OR dbo.TreePathToTopicTitle(Trees.TreePath) LIKE N'%@Title%') 
+          AND Topic.ProgramID IS NULL AND [dbo].[TreeHasChild](Trees.TreePath, Depth) = 0
+         AND EXISTS (SELECT RoleID FROM UserRole INNER JOIN Roles ON Roles.ID=UserRole.RoleID WHERE UserID=_UserID_
+		    AND Roles.Access LIKE ('%;bankaccount_' + CONVERT(nvarchar(10), BankAccount.ID) + ';%'))" />
+  <query n="storeuserworkscheduledaysauto" q="SELECT ID, [dbo].[GetPersianWeekDaysName](Weekdays) + ' - ' + [dbo].[Greg2Shamsi](VisitDate)
+           AS Title FROM StoreUserWorkScheduleDays WHERE storeuserworkscheduledays.StoreUserWorkScheduleID = @StoreUserWorkScheduleID 
+           AND ([dbo].[GetPersianWeekDaysName](Weekdays) + ' - ' + [dbo].[Greg2Shamsi](VisitDate)) LIKE N'%@Title%'
+           ORDER BY StoreUserWorkScheduleDays.VisitDate DESC" />
+
+  <query n="storeuserworkscheduledaysauto2" q="SELECT StoreUserWorkScheduleDays.ID, [dbo].[GetPersianWeekDaysName](StoreUserWorkScheduleDays.Weekdays) + ' - ' + [dbo].[Greg2Shamsi](StoreUserWorkScheduleDays.VisitDate)
+           AS Title FROM StoreUserWorkScheduleDays
+           LEFT OUTER JOIN StoreUserWorkSchedule ON StoreUserWorkScheduleDays.StoreUserWorkScheduleID = StoreUserWorkSchedule.ID
+           WHERE StoreUserWorkSchedule.UserID = _UserID_
+           AND CONVERT(DATE, StoreUserWorkScheduleDays.VisitDate) >=  CONVERT(DATE, GETDATE())
+           AND ([dbo].[GetPersianWeekDaysName](StoreUserWorkScheduleDays.Weekdays) + ' - ' + [dbo].[Greg2Shamsi](StoreUserWorkScheduleDays.VisitDate)) LIKE N'%@Title%'
+           ORDER BY StoreUserWorkScheduleDays.VisitDate" />
+  <query n="storeuserworkscheduledayhoursauto" q="SELECT ID, Title FROM StoreUserWorkScheduleDayHours
+           WHERE StoreUserWorkScheduleDayID = @StoreUserWorkScheduleDayID
+           AND Title LIKE N'%@Title%'" />
+  <query n="assetwardauto" q="SELECT ID, FullName FROM WardView WHERE FullName LIKE N'%@Title%' AND (SectionType=10) AND Enabled=1
+            AND ID NOT IN (SELECT ISNULL(W.ParentID, -1) FROM Ward W WHERE W.SectionType=10)"/>
+  <query n="assetgroupauto" q="SELECT ID, Title FROM AssetGroup WHERE Title LIKE N'%@Title%'"/>
+  <query n="storedraftassetauto" q="SELECT ID, NOSerial FROM StoreDraftView WHERE StoreDraftType = 5 AND NOSerial LIKE N'%@Title%'" />
+  <query n="requestautonotemp" q="SELECT ID, NOSerial + ' - ' + RequesterName FROM RequestView WHERE NOSerial + ' - ' + RequesterName LIKE N'%@Title%'
+            ORDER BY ID DESC " />
+  <query n="assetauto" q="SELECT ID, Title FROM Asset WHERE Title LIKE N'%@Title%'" />
+  <query n="discountcodeuserauto" q="SELECT ID, FullName FROM Users WHERE Users.ID IN (SELECT UserID FROM Basket) AND FullName LIKE N'%@Title%'" />
+  <query n="vendordiscountcodeuserauto" q="SELECT ID, FullName FROM Users WHERE Users.ID IN (SELECT UserID FROM Basket WHERE VendorID = _UserID_) AND FullName LIKE N'%@Title%'" />
+  <query n="metaspecificationauto" q="SELECT ID, Title FROM MetaSpecification WHERE Title LIKE N'%@Title%'" />
+  <query n="metaspecificationparentauto" q="SELECT ID, Title FROM MetaSpecification WHERE Title LIKE N'%@Title%' AND ParentID IS NULL" />
+  <query n="servicemetaauto" q="SELECT Distinct TOP 10 MetaSpecification.ID, MetaSpecification.Title FROM MetaSpecification
+                                INNER JOIN GroupingMeta ON MetaSpecification.ParentID=GroupingMeta.MetaID WHERE Title LIKE N'%@Title%'" />
+
+  <query n="rootstoredraftauto" q="SELECT ID, BuyerName + '_' + NOSerial , FactorDate, Comments FROM StoreDraftView WHERE ISNULL(RootStoreDraftID, 0) = 0
+                                 AND ISNULL(WorkflowStatus, 0) = 1 AND BuyerName + '_' + NOSerial LIKE N'%@Title%'" />
+  <query n="distagentauto" q="SELECT Personnel.ID, Personnel.Name+' '+ Personnel.SurName FROM Personnel WHERE Type=101 AND Personnel.ID IN (SELECT OtherID FROM GroupingMember WHERE GroupingID = CONVERT(int, dbo.GetSetting('DistAgentsGrouping'), 0))
+                                 AND Personnel.Name+' '+ Personnel.SurName LIKE N'%@Title%'" />
+  <query n="driverauto" q="SELECT Personnel.ID, Personnel.Name+' '+ Personnel.SurName FROM Personnel WHERE Type=101 AND Personnel.ID IN (SELECT OtherID FROM GroupingMember WHERE GroupingID = CONVERT(int, dbo.GetSetting('DriversGrouping'), 0))
+                                 AND Personnel.Name+' '+ Personnel.SurName LIKE N'%@Title%'" />
+  <query n="metaspecificationvalueauto" q="SELECT TOP 1000 ID, Value FROM MetaSpecificationValue WHERE Value LIKE N'%@Title%'" />
+  <query n="servicegrouplastlevelauto" q="SELECT ID, dbo.[CodeToString](Code, GroupingType) AS Title, GroupingType FROM Grouping WHERE GroupingType = 1 
+         AND Grouping.ID NOT IN(SELECT ISNULL(G.ParentID, 0) FROM Grouping G WHERE G.GroupingType = 1) 
+
+		-- AND ISNULL(HideOnTablet, 0) = 0
+
+   --      AND NOT EXISTS(SELECT ID FROM Grouping G WHERE Grouping.Code LIKE G.Code + '%' 
+		 --AND ISNULL(G.GroupingType, 0) = 1 AND ISNULL(G.HideOnTablet, 0) = 1 )
+
+         AND (dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' OR Code LIKE N'%@Title%') ORDER BY Code" />
+  <query n="fishfieldauto" q="SELECT ID, Title AS Title  FROM Fields WHERE Title LIKE N'%@Title%' AND Used IN (1,2) ORDER BY FieldShowType, Priority" />
+  <query n="orderfieldauto" q="SELECT ID, Title AS Title  FROM Fields WHERE Title LIKE N'%@Title%' AND Used IN (0,2) ORDER BY FieldShowType, Priority" />
+  <query n="customdescriptionauto" q="SELECT ID, Description AS Title  FROM CustomDescription WHERE Description LIKE N'%@Title%' AND Enabled=1" />
+  <query n="storehandlingitemauto" q="SELECT Count1, Count2, Count3, StoreHandlingItems.ID, (ISNULL(StoreServices.Income, 0) - ISNULL(StoreServices.Outcome, 0)) AS availability FROM StoreHandlingItems 
+LEFT OUTER JOIN StoreServices ON StoreHandlingItems.StoreServiceID = StoreServices.ID
+WHERE StoreServiceID=@StoreServiceID AND StoreHandlingID=@StoreHandlingID" />
+  <query n="insurancetypeauto" q="SELECT ID, CONVERT(nvarchar(255), Code) + ' ' + FullName, Code FROM InsuranceTypeView WHERE (CONVERT(nvarchar(255), Code) + ' ' + FullName) LIKE N'%@Title%' AND ID != @CurId" />
+  <query n="insurancetypeauto1" q="SELECT ID, CONVERT(nvarchar(255), Code) + ' ' + FullName, Code, ISNULL(Enabled, 0), ISNULL(InsurancePercent, 0) FROM InsuranceTypeView WHERE ISNULL(InsuranceKind, 0) = 0 AND (CONVERT(nvarchar(255), Code) + ' ' + FullName) LIKE N'%@Title%' AND ID NOT IN (SELECT ISNULL(IT.ParentID, -1) FROM InsuranceType IT)" />
+  <query n="insurancetypeauto2" q="SELECT ID, CONVERT(nvarchar(255), Code) + ' ' + FullName, Code, ISNULL(Enabled, 0), ISNULL(InsurancePercent, 0) FROM InsuranceTypeView WHERE ISNULL(InsuranceKind, 0) = 1 AND (CONVERT(nvarchar(255), Code) + ' ' + FullName) LIKE N'%@Title%' AND ID NOT IN (SELECT ISNULL(IT.ParentID, -1) FROM InsuranceType IT)" />
+  <query n="insurancetypeauto3" q="SELECT ID, CONVERT(nvarchar(255), Code) + ' ' + FullName, Code, ISNULL(Enabled, 0), ISNULL(InsurancePercent, 0) FROM InsuranceTypeView WHERE (CONVERT(nvarchar(255), Code) + ' ' + FullName) LIKE N'%@Title%' AND ID NOT IN (SELECT ISNULL(IT.ParentID, -1) FROM InsuranceType IT)" />
+  <query n="productionlineauto" q="SELECT ID, Title  FROM ProductionLine WHERE Title LIKE N'%@Title%'" />
+  <query n="salaryandoverheadauto" q="SELECT ID, Title  FROM SalaryAndOverhead WHERE Title LIKE N'%@Title%'" />
+  <query n="bomauto" q="SELECT ID, Title FROM BOM WHERE title  LIKE N'%@Title%' ORDER BY Title"/>
+  <query n="servicepriceautoall" q="SELECT Top 30  ServicePrice.ID
+         , CAST(Service.Title + ' - ' + ISNULL(Units.Title, '') AS nvarchar(2000)) AS Title
+    , Service.Code
+    , ServicePrice.Model
+    ,ServicePrice.TheLPBP BuyPrice
+, Service.UnitID
+, Units.Title UnitName
+, Supplier.CompanyName
+ , CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END 
+ ,( SELECT SUM(StoreServiceDef.Income) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Income
+ ,  ( SELECT SUM(StoreServiceDef.Outcome) FROM StoreServiceDef WHERE ServicePrice.ID = StoreServiceDef.ServicePriceID AND StoreServiceDef.StoreID NOT IN (SELECT ID FROM Stores 
+     where ISNULL(Stores.IsWaste, 0) = 1)) Outcome
+ , ServicePrice.FreeBase
+ , ISNULL(Service.Code
+ , ISNULL(ServicePrice.SCoding, '') ) Coding
+ ,ServicePrice.TheLPSP SalePrice
+ ,ServicePrice.ProfitPercent
+ , Service.Acronym
+ , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+ , ServicePrice.ConsumerPrice
+  , -1 AS ServiceVariateID
+, '' AS ServiceVarTitle
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+, Service.Pricing
+FROM ServicePrice
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN Units ON Service.UnitID=Units.ID 
+LEFT JOIN Supplier ON ServicePrice.Model=Supplier.ID 
+--LEFT JOIN StoreServiceDef ON ServicePrice.ID = StoreServiceDef.ServicePriceID
+WHERE [Service].[Enabled]= 1 AND (CAST(Service.Title + ' - ' + ISNULL(Units.Title, '') AS nvarchar(2000)) LIKE N'%@Title%'
+ OR (Service.Title + ' ' + CONVERT(nvarchar(255), Service.Code)) LIKE N'%@Title%'
+ OR (Service.Title + ' - ' + Supplier.CompanyName + ISNULL(ServicePrice.SIdentify, '')) LIKE N'%@Title%' OR Service.BarCode LIKE '%@Title%' OR Service.Acronym LIKE '%@Title%')
+ ORDER BY Title"/>
+  <query n="overheadauto" q="SELECT ID, Title FROM SalaryAndOverhead WHERE title  LIKE N'%@Title%' ORDER BY Title"/>
+  <query n="storeauto2" q="SELECT ID, Title AS Title  FROM Stores WHERE Title LIKE N'%@Title%' AND Enabled=1" />
+  <query n="doctorauto" q="SELECT ID, (ISNULL(Name, '') +' _ ' + ISNULL(DoctorNo, '')) AS Title, SpecialityType FROM Doctor WHERE (ISNULL(Name, '') +' _ ' + ISNULL(DoctorNo, '')) LIKE N'%@Title%'" />
+  <query n="Patientauto" q="SELECT ID, (ISNULL(PatientName, '') + ' _ ' + ISNULL(PatientNationalCode, '')) AS Title FROM Patient WHERE (ISNULL(PatientName, '') + ' _ ' + ISNULL(PatientNationalCode, '')) LIKE N'%@Title%'" />
+  <query n="servicecommissiontargetingauto" q="SELECT TargetAmount, VolumetricTargetAmount, ServiceCommissionTargeting.ID
+         FROM ServiceCommissionTargeting 
+         WHERE ServicePriceID=@ServicePriceID AND TargetingID=@TargetingID" />
+  <query n="pcposauto" q="SELECT ID, Name, PosType, TreePath, [dbo].[TreePathToTopicTitle](TreePath), dbo.TreePathToTopicCode(TreePath) FROM PcPos WHERE Name LIKE N'%@Title%'" />
+  <query n="tuitionpersonnelauto" q="SELECT Personnel.ID, ISNULL(Name, '') + ' ' + ISNULL(SurName, '') + ' _ ' + ISNULL(Loan.Title, ''), Loan.ID FROM Personnel
+         INNER JOIN Loan ON Loan.BorrowerID = Personnel.ID
+         WHERE Loan.LoanType = 2 AND (ISNULL(Name, '') + ' ' + ISNULL(SurName, '') + ' _ ' + ISNULL(Loan.Title, '')) LIKE N'%@Title%'" />
+  <query n="discounttypeauto" q="SELECT ID, Title, ISNULL(DiscountAmount, 0), ISNULL(DiscountFrom, 1) FROM DiscountType WHERE Title LIKE N'%@Title%'" />
+  <query n="specialtyauto" q="SELECT ID, Title FROM Specialty WHERE Title LIKE N'%@Title%'" />
+  <query n="personnelgroupparentauto" q="SELECT ID, Title AS Title  FROM @Table WHERE ParentGroupID IS NULL  AND Title LIKE N'%@Title%'" />
+  <query n="customssampleauto" q="SELECT DISTINCT TOP 50 -1 ID, SampleName AS Title FROM CustomsItem WHERE ISNULL(SampleName, '') != '' AND SampleName LIKE N'%@Title%'" />
+  <query n="customsproducingcountryauto" q="SELECT DISTINCT TOP 50 -1 ID, ProducingCountry AS Title FROM Customs WHERE ISNULL(ProducingCountry, '') != '' AND ProducingCountry LIKE N'%@Title%'" />
+  <query n="customsdriverauto" q="SELECT DISTINCT TOP 50 A.ID, A.DriverName FROM (SELECT  DISTINCT -1 ID, DriverName AS DriverName FROM Customs
+           UNION SELECT DISTINCT -1 ID, MCDriverName AS DriverName FROM CustomsMultiCarItem) A WHERE ISNULL(A.DriverName, '') != '' AND A.DriverName LIKE N'%@Title%'" />
+  <query n="customspilevarauto" q="SELECT DISTINCT TOP 50 -1 ID, PilevarName AS Title FROM Customs WHERE ISNULL(PilevarName, '') != '' AND PilevarName LIKE N'%@Title%'" />
+  <query n="customscompanyauto" q="SELECT DISTINCT TOP 50 -1 ID, CompanyName AS Title FROM Customs WHERE ISNULL(CompanyName, '') != '' AND CompanyName LIKE N'%@Title%'" />
+  <query n="customsdistinationauto" q="SELECT DISTINCT TOP 50 -1 ID, DistinationName AS Title FROM Customs WHERE ISNULL(DistinationName, '') != '' AND DistinationName LIKE N'%@Title%'" />
+  <query n="customscarnoauto" q="SELECT DISTINCT TOP 50 -1 ID, CarNo AS Title FROM Customs WHERE ISNULL(CarNo, '') != '' AND CarNo LIKE N'%@Title%'" />
+  <query n="customsconvoyauto" q="SELECT DISTINCT TOP 50 -1 ID, ConvoyName AS Title FROM Customs WHERE ISNULL(ConvoyName, '') != '' AND ConvoyName LIKE N'%@Title%'" />
+  <query n="customssamplenoauto" q="SELECT DISTINCT TOP 50 -1 ID, SampleNo AS Title FROM Customs WHERE ISNULL(SampleNo, '') != '' AND SampleNo LIKE N'%@Title%'" />
+  <query n="customsexitagentauto" q="SELECT DISTINCT TOP 50 -1 ID, ExitAgent AS Title FROM Customs WHERE ISNULL(ExitAgent, '') != '' AND ExitAgent LIKE N'%@Title%'" />
+  <query n="customssamplegroupauto" q="SELECT DISTINCT TOP 50 -1 ID, GroupName AS Title FROM CustomsItem WHERE ISNULL(GroupName, '') != '' AND GroupName LIKE N'%@Title%'" />
+  <query n="provinceauto" q="SELECT ID, Title FROM Province WHERE Title LIKE N'%@Title%'"/>
+  <query n="personnelcustomsauto" q="SELECT Personnel.ID, [dbo].[DisplayPerson](ID, 0) AS Title, Code FROM Personnel WHERE (Personnel.Name + ' ' + Personnel.Surname + ' ' + ISNULL(Code, '')) LIKE N'%@Title%' AND Personnel.Type=101
+         AND PersonnelGroupID = (SELECT TOP 1 ID FROM PersonnelGroup WHERE Code = @PersonnelGroupCode)" />
+  <query n="storeservicesautotransfer" q="DECLARE @@HideZero BIT, @@SalePriceDecimalRound INT, @@IsWasteDest BIT;
+    SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+    SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+    SELECT @@IsWasteDest=IsWaste FROM Stores WHERE ID=@DestStoreID
+    SELECT TOP 15
+    StoreServicesView.ID
+    , Service.Title
+    , ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END , @@SalePriceDecimalRound)
+    , ExpireDate
+    , StoreServicesView.Income
+    , StoreServicesView.Outcome
+    , UnitID
+    , (SELECT Title FROM Units WHERE ID = Service.UnitID) AS UnitName
+    , '' ModelName
+    , 0 SalesMancommission
+    , FreeBase
+    , ProfitPercent
+    --, ISNULL( [dbo].[GetServicePriceWithCurrencyPriceDifference](StoreServicesView.ID), ISNULL([dbo].[GetServiceCityBasePrice](ServicePrice.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE())
+	, ISNULL(ServicePrice.TheLPSP, ServicePrice.TheLPBP) SalePrice
+	--)) SalePrice
+    , Service.Code Coding
+    , ServicePrice.TheLPBP ByePrice
+    ,0 NotConfirmOutcome
+    --, (SELECT TOP 1 SalePrice FROM GroupingPrice
+	   -- WHERE ServicePriceID = ServicePrice.ID 
+	   -- AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] 
+	   -- ON GroupingMember.GroupingID=[Grouping].ID
+			 --    WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID))
+	, 0 GroupingSalePrice
+    , -1 ServiceVariateID
+    , '' ServiceVarTitle
+    , CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+    , 0 DefaultDiscount
+    , Service.IsVirtual
+    , (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+    , (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+    , Service.Pricing
+	, (CASE WHEN Service.ID IN (SELECT ServiceID FROM ServiceRelation) THEN 1 ELSE 0 END) AS HasRelatedService
+  , CONVERT(NVARCHAR(50), CONVERT(DATE, ExpireDate)) AS ExpireDateStirng
+  , Service.GenericCode
+  , StoreServiceDefView.StoreLayoutName
+	, ServicePrice.PricingSalePrice
+  , '' Title2
+  , Service.Comments
+  , Service.HasTechnicalRight
+    FROM StoreServicesView
+    LEFT OUTER JOIN StoreServiceDefView ON StoreServicesView.StoreServiceDefID = StoreServiceDefView.ID 
+    LEFT OUTER JOIN ServicePrice ON StoreServiceDefView.ServicePriceID = ServicePrice.ID 
+    LEFT OUTER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+   -- LEFT JOIN ServiceVariate ON Service.ID = ServiceVariate.ServiceID
+    WHERE Service.[Enabled] = 1 AND (@@HideZero = 0 OR (ISNULL(Service.IsVirtual, 0) = 1) OR (StoreServicesView.Income - StoreServicesView.Outcome) > 0)
+    AND (StoreServiceDefView.StoreID = @StoreID OR dbo.ToInt(@StoreID, 0) = 0)
+    --AND [dbo].[ShowStoreServiceBaseAvailability] (StoreServicesView.ID) = 1 
+	AND (@@IsWasteDest=1 OR CONVERT(DATE, StoreServicesView.ExpireDate) > CONVERT(DATE, GETDATE()))
+    AND ((Service.Title) LIKE N'%@Title%'
+    OR ISNULL(ServicePrice.TheLPSP, 0) LIKE N'%@Title%'
+    OR (Service.Title + '-'  + StoreServiceDefView.StoreTitle) LIKE N'%@Title%'
+    OR Service.GenericCode LIKE '%@Title%' OR Service.BarCode LIKE '' OR Service.Code LIKE '%@Title%')
+    ORDER BY ISNULL(Service.SellCounter, 0) DESC
+    ,  StoreServicesView.ExpireDate" s="" f=""/>
+
+  <query n="storeservicesbarcodeautotransfer" q="DECLARE @@HideZero BIT, @@SalePriceDecimalRound INT, @@IsWasteDest BIT;
+    SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+SELECT @@IsWasteDest=IsWaste FROM Stores WHERE ID=@DestStoreID
+BEGIN TRY 
+    DROP TABLE #StoreServicesBarcodeAutoTransfer
+END TRY
+BEGIN CATCH END CATCH
+CREATE TABLE #StoreServicesBarcodeAutoTransfer (ID INT, Title nvarchar(1000), SalePrice NUMERIC(18, 4), ExpireDate DateTime
+, Income FLOAT, Outcome FLOAT, UnitID INT, UnitName nvarchar(100), ModelName nvarchar(100), SalesMancommission FLOAT
+, FreeBase NUMERIC(18, 4), ProfitPercent FLOAT, TheLPSP NUMERIC(18, 4), Code NVARCHAR(100)
+, ByePrice NUMERIC(18, 4), NotConfirmOutcome FLOAT, GroupingSalePrice NUMERIC(18, 4)
+, ServiceVariateID INT, ServiceVarTitle nvarchar(1000), StoreName nvarchar(200), DefaultDiscount  NUMERIC(18, 4)
+, IsVirtual BIT, GraterUnitContext FLOAT, MiddleUnitContext FLOAT, Pricing INT, HasRelatedService INT, ExpireDateStirng nvarchar(200)
+, GenericCode nvarchar(200), StoreLayoutName nvarchar(200), PricingSalePrice NUMERIC(18, 4), Title2 nvarchar(1000)
+, Comments nvarchar(2000), HasTechnicalRight BIT);
+         
+INSERT INTO #StoreServicesBarcodeAutoTransfer
+SELECT 
+StoreServices.ID
+, Service.Title
+, ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END, @@SalePriceDecimalRound)
+, ExpireDate
+, StoreServices.Income
+, StoreServices.Outcome
+, UnitID
+, (SELECT Title FROM Units WHERE ID = Service.UnitID) AS UnitName
+, '' ModelName
+, 0 SalesMancommission
+, FreeBase
+, ProfitPercent
+, ISNULL(ServicePrice.TheLPSP, ServicePrice.TheLPBP) --ISNULL([dbo].[GetServiceCityBasePrice](ServicePrice.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE()), ServicePrice.TheLPSP) SalePrice
+, Service.Code --ISNULL(Service.Code, [dbo].[GetCoding](1, ServicePrice.ID )) Coding
+, ServicePrice.TheLPBP ByePrice
+, 0 NotConfirmOutcome -- not used
+--, (SELECT TOP 1 SalePrice FROM GroupingPrice
+	--WHERE ServicePriceID = ServicePrice.ID 
+	--AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] ON GroupingMember.GroupingID=[Grouping].ID
+			-- WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID)) GroupingSalePrice
+ , 0 GroupingSalePrice
+, -1 ServiceVariateID
+, '' ServiceVarTitle
+, CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+, 0 DefaultDiscount
+, Service.IsVirtual
+, (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+, Service.Pricing
+, (CASE WHEN Service.ID IN (SELECT ServiceID FROM ServiceRelation) THEN 1 ELSE 0 END) AS HasRelatedService
+, CONVERT(NVARCHAR(50), CONVERT(DATE, ExpireDate)) AS ExpireDateStirng
+, Service.GenericCode
+, StoreServiceDefView.StoreLayoutName
+, ServicePrice.PricingSalePrice
+, '' Title2
+, service.Comments
+, Service.HasTechnicalRight
+FROM StoreServices 
+INNER JOIN StoreServiceDefView ON StoreServices.StoreServiceDefID = StoreServiceDefView.ID 
+INNER JOIN ServicePrice ON StoreServiceDefView.ServicePriceID = ServicePrice.ID 
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN ServiceVariate ON Service.ID = ServiceVariate.ServiceID 
+WHERE Service.[Enabled] = 1 AND (@@HideZero = 0 OR (ISNULL(Service.IsVirtual, 0) = 1) OR (StoreServices.Income - StoreServices.Outcome) > 0)
+AND (StoreServiceDefView.StoreID = @StoreID OR dbo.ToInt(@StoreID, 0) = 0)
+AND (@@IsWasteDest=1 OR CONVERT(DATE, StoreServices.ExpireDate) > CONVERT(DATE, GETDATE()))
+AND (Service.BarCode = '@Title' OR ( ISNULL(Service.BarCode, '') != '' AND LEN(Service.BarCode) >= 13 AND Service.BarCode LIKE '%@Title%'))
+AND (SUBSTRING(REPLACE(CONVERT(DATE, StoreServices.ExpireDate), '-', ''), 1, 6) = @EDate OR @EDate = -1) --202303
+ORDER BY StoreServices.ExpireDate
+SELECT * FROM #StoreServicesBarcodeAutoTransfer
+WHERE (ISNULL(#StoreServicesBarcodeAutoTransfer.Income, 0) - ISNULL(#StoreServicesBarcodeAutoTransfer.Outcome, 0)) > 0  
+
+UNION ALL
+
+SELECT * FROM #StoreServicesBarcodeAutoTransfer
+WHERE 0 >= (ISNULL(#StoreServicesBarcodeAutoTransfer.Income, 0) - ISNULL(#StoreServicesBarcodeAutoTransfer.Outcome, 0)) " s="" f=""/>
+  <query n="storeservicesvariatebarcodeautotransfer" q="DECLARE @@HideZero BIT, @@SalePriceDecimalRound INT, @@IsWasteDest BIT;
+    SET @@HideZero = ISNULL(dbo.GetSetting('StoreDraftHideZeroService'), 0);
+SET @@SalePriceDecimalRound = ISNULL(CONVERT(INT, dbo.GetSetting('SalePriceDecimalRound'), 0), 0);
+SELECT @@IsWasteDest=IsWaste FROM Stores WHERE ID=@DestStoreID
+BEGIN TRY 
+    DROP TABLE #StoreServicesVariateBarcodeAutoTransfer
+END TRY
+BEGIN CATCH END CATCH
+CREATE TABLE #StoreServicesVariateBarcodeAutoTransfer (ID INT, Title nvarchar(1000), SalePrice NUMERIC(18, 4), ExpireDate DateTime
+, Income FLOAT, Outcome FLOAT, UnitID INT, UnitName nvarchar(100), ModelName nvarchar(100), SalesMancommission FLOAT
+, FreeBase NUMERIC(18, 4), ProfitPercent FLOAT, TheLPSP NUMERIC(18, 4), Code NVARCHAR(100)
+, ByePrice NUMERIC(18, 4), NotConfirmOutcome FLOAT, GroupingSalePrice NUMERIC(18, 4)
+, ServiceVariateID INT, ServiceVarTitle nvarchar(1000), StoreName nvarchar(200), DefaultDiscount  NUMERIC(18, 4)
+, IsVirtual BIT, GraterUnitContext FLOAT, MiddleUnitContext FLOAT, Pricing INT, HasRelatedService INT, ExpireDateStirng nvarchar(200)
+, GenericCode nvarchar(200), StoreLayoutName nvarchar(200), PricingSalePrice NUMERIC(18, 4), Title2 nvarchar(1000), Comments nvarchar(2000), HasTechnicalRight BIT);
+         
+INSERT INTO #StoreServicesVariateBarcodeAutoTransfer
+
+SELECT 
+StoreServices.ID
+, Service.Title
+, ROUND(CASE WHEN 0 >= ISNULL(ProfitPercent, 0) THEN ISNULL(FreeBase, 0) ELSE (ISNULL(FreeBase, 0) * (1 + ISNULL(ProfitPercent, 0) / 100)) END , @@SalePriceDecimalRound)
+, ExpireDate
+, StoreServices.Income
+, StoreServices.Outcome
+, UnitID
+, (SELECT Title FROM Units WHERE ID = Service.UnitID) AS UnitName
+,  '' ModelName
+, 0 SalesMancommission
+, FreeBase
+, ProfitPercent
+--, ISNULL([dbo].[GetServiceCityBasePrice](ServicePrice.ID, [dbo].[FindCityNameFromGroupingBuyerId](@BuyerID), GETDATE()), ServicePrice.TheLPSP) SalePrice
+  , ISNULL(ServicePrice.TheLPSP, ServicePrice.TheLPBP)
+--, ISNULL(Service.Code, [dbo].[GetCoding](1, ServicePrice.ID )) Coding
+, Service.Code Coding
+, ServicePrice.TheLPBP ByePrice
+, 0 NotConfirmOutcome -- not used
+--, (SELECT TOP 1 SalePrice FROM GroupingPrice
+--	WHERE ServicePriceID = ServicePrice.ID 
+--	AND GroupingID IN (SELECT GroupingID FROM GroupingMember INNER JOIN [Grouping] ON GroupingMember.GroupingID=[Grouping].ID
+--			 WHERE [Grouping].GroupingType = 0 AND OtherID = @BuyerID)) 
+, 0 GroupingSalePrice
+, ServiceVariate.ID
+, ServiceVariate.VarTitle
+, CASE WHEN dbo.ToInt(@StoreID, 0) = 0 THEN StoreServiceDefView.StoreTitle ELSE '' END AS StoreName
+, 0 DefaultDiscount
+, Service.IsVirtual
+, (SELECT MAX(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS GraterUnitContext
+, (SELECT MIN(ISNULL(CurrencyConverter, 0)) FROM ServiceUnits WHERE ServiceID = Service.ID) AS MiddleUnitContext
+, Service.Pricing
+, (CASE WHEN Service.ID IN (SELECT ServiceID FROM ServiceRelation) THEN 1 ELSE 0 END) AS HasRelatedService
+, CONVERT(NVARCHAR(50), CONVERT(DATE, ExpireDate)) AS ExpireDateStirng
+, Service.GenericCode
+, StoreServiceDefView.StoreLayoutName
+, ServicePrice.PricingSalePrice
+, '' Title2
+, Service.Comments
+, Service.HasTechnicalRight
+FROM StoreServices 
+INNER JOIN StoreServiceDefView ON StoreServices.StoreServiceDefID = StoreServiceDefView.ID 
+INNER JOIN ServicePrice ON StoreServiceDefView.ServicePriceID = ServicePrice.ID 
+INNER JOIN Service ON Service.ID=ServicePrice.ServiceID 
+LEFT JOIN ServiceVariate ON Service.ID = ServiceVariate.ServiceID
+WHERE Service.[Enabled] = 1 AND (@@HideZero = 0 OR (ISNULL(Service.IsVirtual, 0) = 1) OR (StoreServices.Income - StoreServices.Outcome) > 0)
+ AND (StoreServiceDefView.StoreID = @StoreID OR dbo.ToInt(@StoreID, 0) = 0)
+ AND (@@IsWasteDest=1 OR CONVERT(DATE, StoreServices.ExpireDate) > CONVERT(DATE, GETDATE()))
+ AND (ServiceVariate.VarBarCode = '@Title' OR (ISNULL(ServiceVariate.VarBarCode, '') != '' AND LEN(ServiceVariate.VarBarCode) >= 13 AND ServiceVariate.VarBarCode LIKE '%@Title%'))
+ AND (SUBSTRING(REPLACE(CONVERT(DATE, StoreServices.ExpireDate), '-', ''), 1, 6) = @EDate OR @EDate = -1) --202303
+ ORDER BY StoreServices.ExpireDate
+SELECT * FROM #StoreServicesVariateBarcodeAutoTransfer
+WHERE (ISNULL(#StoreServicesVariateBarcodeAutoTransfer.Income, 0) - ISNULL(#StoreServicesVariateBarcodeAutoTransfer.Outcome, 0)) > 0  
+
+UNION ALL
+
+SELECT * FROM #StoreServicesVariateBarcodeAutoTransfer
+WHERE 0 >= (ISNULL(#StoreServicesVariateBarcodeAutoTransfer.Income, 0) - ISNULL(#StoreServicesVariateBarcodeAutoTransfer.Outcome, 0))" s="" f=""/>
+  <query n="servicegroupingauto" q="SELECT Code, dbo.[CodeToString](Code, GroupingType) AS FullName
+             FROM Grouping WHERE ISNULL(GroupingType, 0) = 1 AND (dbo.[CodeToString](Code, GroupingType) LIKE N'%@Title%' OR Code LIKE N'%@Title%')"/>
+  <query n="servicetypeautobycode" q="SELECT Code, FullName FROM ServiceTypeView WHERE (FullName + ' ' + CONVERT(nvarchar(255), Code)) LIKE N'%@Title%' AND Enabled=1" />
+  <query n="bomcombinedauto" q="SELECT ID, Title FROM BOM WHERE Type=2 AND title LIKE N'%@Title%' ORDER BY Title"/>
+  <query n="starttaskautobyuser" q="SELECT ID, ISNULL(BtnTitle, Title) AS Title FROM Task 
+         WHERE (Task.State = 0 OR Task.State = 3) 
+          AND WorkflowID IN (SELECT ID FROM Workflow WHERE Workflow.Type=@Type AND Workflow.Active=1) 
+          AND EXISTS ( SELECT TaskViewer.ID FROM TaskViewer
+			      INNER JOIN Roles ON Roles.ID = TaskViewer.RoleID
+			      INNER JOIN UserRole ON UserRole.RoleID = Roles.ID
+			      INNER JOIN Users ON UserRole.UserID = Users.ID
+			      INNER JOIN Task T2 ON T2.ID = TaskViewer.TaskID
+			      INNER JOIN Workflow ON Workflow.ID = T2.WorkflowID 
+			      WHERE Users.ID = _UserID_ AND T2.ID = Task.ID AND Workflow.Type = @Type)
+		   AND Task.ID NOT IN (SELECT ISNULL(StoreDraftWorkflowTaskID, -1) FROM BOM)
+		   AND (Task.ID NOT IN (SELECT ISNULL(PurchaseWorkflowTaskID, -1) FROM BOM) OR Task.ItsForProduction=1)
+       AND ISNULL(BtnTitle, Title)  LIKE N'%@Title%'
+      ORDER BY ID " />
+	<query n="servicetaxpayerauto" q="SELECT ID, Title, ServiceTaxCode, ServiceTaxVat FROM Service WHERE Title LIKE N'%@Title%' OR ServiceTaxCode LIKE N'%@Title%' ORDER BY Title"/>
+	<query n="unittaxpayerauto" q="SELECT ID, Title, Code FROM Units WHERE Title LIKE N'%@Title%' OR Code LIKE N'%@Title%' ORDER BY Title"/>
+	<query n="unitsauto" q="SELECT ID, Title, Code FROM Units WHERE 
+		      (0 = ISNULL(__CloudAccountID__, 0) OR (0 != ISNULL(__CloudAccountID__, 0) AND Units.ID IN (SELECT ISNULL(UnitID, 0) FROM UnitTaxPayer WHERE Units.ID = UnitTaxPayer.UnitID AND __CloudAccountCondition__)))
+		      AND (Title LIKE N'%@Title%' OR Code LIKE N'%@Title%') ORDER BY Title"/>
+</queries>

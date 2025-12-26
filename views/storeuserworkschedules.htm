@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script src="../js/jquery-1.4.1-vsdoc.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/plugins.js" language="javascript" type="text/javascript"></script>
+    <script src="../js/JsFarsiCalendar.js" type="text/javascript" language="JavaScript"></script>
+    <script src="../js/site.js" language="javascript" type="text/javascript"></script>
+</head>
+
+<body>
+
+    <div id='bar'>
+    </div>
+    <!--<div class="filter-container">
+        <div id='filter' class="btn btn-xs btn-warning">
+            <span>Lang.FFilter</span>
+            <span class="popup-options-icon-filters"></span>
+        </div>
+    </div>-->
+    <!-- filter starts here -->
+    <!--<div id="filterDiv">
+        <div id='fValues'>
+            <label for="fVisitorName">Lang.Visitor</label><input type="text" id="fVisitorName" q='VisitorName'/><br/>
+        </div>
+        <div id='fComb'>
+            <label>Lang.FCombination</label>
+            <label for="fOr" class='radio'>OR</label><input type='radio' name='fCombination' value='or' id='fOr'/>
+            <label for="fAnd" class='radio'>AND</label><input type='radio' name='fCombination' value='and' id='fAnd' checked='checked'/>
+        </div>
+        <div class="fButtons">
+            <a id='fRefresh' href='#'>Lang.FFilter</a><a id='fClear' href='#'>Lang.Reset</a>
+        </div>
+    </div>
+    filter ends here
+    <div id="cmdsDiv" class='cmdDiv'>
+    </div>
+    <table id="flexi" style="display: none;">
+    </table>-->
+    <div id="VueTableDiv" class="hidden">
+        <table id="example" class="table table-striped table-bordered dt-responsive" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th class="all">#</th>
+                    <th class="all">Lang.Title</th>
+                    <th class="all"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="(ws, index) in workschedule">
+                    <td>{{index + 1}}</td>
+                    <td>{{ws.Title}}</td>
+                    <td class="text-left">
+                        <a v-on:click="loadDays(ws.ID)" class="btn btn-info btn-xs"><span class="glyphicon glyphicon-info-sign"></span> Lang.Days</a>
+                        <a v-on:click="editItem(ws.ID)" class='btn btn-info btn-xs' href="#"><span class="glyphicon glyphicon-edit"></span> Lang.Edit</a>
+                        <a v-on:click="deleteItem(ws.ID)" href="#" class="btn btn-danger btn-xs"><span class="glyphicon glyphicon-remove"></span> Lang.ColDel</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        $(document)
+            .ready(function () {
+                var wm = new Vue({
+                    el: '#example',
+                    data: {
+                        workschedule: []
+                    },
+                    created: function () {
+                        this.getSchedule();
+                    },
+                    watch: {
+                        workschedule: function (newData) {
+                            this.$nextTick(function () {
+                                // DOM is now updated
+                                // `this` is bound to the current instance
+                                $('#example')
+                                    .DataTable({
+                                        responsive: true,
+                                        retrieve: true,
+                                        dom: 'Bfltpr',
+                                        buttons: [
+                                            {
+                                                text: Lang.GBNew2,
+                                                action: function (e, dt, node, config) {
+                                                    doCommand(Lang.GBNew, this.getSchedule);
+                                                }
+                                            }
+                                        ]
+                                    });
+                            });
+                        }
+                    },
+                    methods: {
+                        getSchedule: function () {
+                            var autourl =
+                                'get.aspx?op=json&table=StoreUserWorkSchedule&qd=getalluserworkschedule' + appendTime();
+                            this.$http.get(autourl)
+                                .then(function (response) {
+                                    this.workschedule = response.data;
+                                });
+                        },
+                        deleteItem: function (id) {
+                            doCommand(Lang.ColDel, this.getSchedule, id);
+                        },
+                        editItem: function (id) {
+                            doCommand(Lang.Edit, this.getSchedule, id);
+                        },
+                        loadDays: function (id) {
+                            window.location.href = 'list.aspx?table=StoreUserWorkScheduleDays&id=' + id;
+                        }
+
+                    }
+                });
+                // show data table after data was bounded
+                $('#VueTableDiv').removeClass('hidden');
+                function doCommand(com, reloadFunc, ids) {
+                    //we have to because we need VisitorPlanID when we are in form
+                    //if (com == Lang.GBNew) {
+                    //    var id = getServerValue('storeuserworkscheduleinsert', 'StoreUserWorkSchedule');
+                    //    show(id);
+                    //    return;
+                    //}
+                    //if (com == Lang.RepeatPlan) {
+                    //    var id = getRowID(grid);
+                    //    if (id != -1) {
+                    //        var btns = getDefaultButtons();
+                    //        var op = "GetHtml";
+                    //        var _url = 'get.aspx?op=' + op + '&table=' + _Context.table + '&qd=' + _Context.query + '&view=visitorplanrepeat&VisitorPlanID=' + id + appendTime();
+                    //        showPopup(_url, repeatPlan, btns, '1%', null, true);
+                    //    }
+                    //    return;
+                    //}
+                    generalCommand_datatable(com, reloadFunc, show, ids);
+                }
+                function showcallback(v, m, f) {
+                    if (v === "Cancel") {
+                        wm.getSchedule();
+                    }
+                    return newShowcallback(v, m, f, 'storeuserworkscheduleupdate', 'storeuserworkscheduleinsert', _Context.table, '#subDetailForm', show);
+                }
+                function show(id, celDiv, successCallback) {
+                    _Context.id = id;
+                    var _url = 'get.aspx?op=GetHtml&table=' + _Context.table + '&qd=' + _Context.query + '&id=' + id + appendTime();
+                    showPopup(_url, showcallback, getDefaultButtons(false), null, successCallback);
+                }
+                function visitorPlanDaysDefination(celDiv, id) {
+                    $(celDiv).html('<a href="list.aspx?table=VisitorPlanDays&id=' + id + '"><img src="img/task_icon.jpg" /></a>');
+                }
+
+                function repeatPlan(v, m, f) {
+                    if (v == 'OK') {
+                        var more = '&VisitorPlanID=' + $('#VisitorPlanID').val() + '&RepeatStartDate=' + $('#RepeatStartDate').val() + '&Weekdays='
+                            + $('#Weekdays').val() + '&NumOfRepeat=' + $('#NumOfRepeat').val() + '&RepeatType=' + $('#RepeatType').val() + '&HolidayCopy=' + $('#HolidayCopy').is(":checked");
+                        runQuery('repeatplan', 'VisitorPlan', more);
+                        var title = $('.popupTitle').html();
+                        $('.popupTitle').html(Lang.RepeatSuccess);
+                        $('.popupTitle').animate({ 'background-color': '#f00' }, 1000, 'linear', function () { $('.popupTitle').animate({ 'background-color': '#00496F' }, 1000, 'linear'); $('.popupTitle').html(title); });
+                        return true;
+                    }
+                    return true;
+
+                }
+            });
+    </script>
+</body>
+</html>
